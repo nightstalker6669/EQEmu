@@ -621,6 +621,19 @@ The ladder pose, dialogue, timing and some placement and loot values are locally
 ## Server & tools
 
 <details>
+<summary>Rain of Fear defaults for fresh installs — Published in r47</summary>
+
+- **Fresh installs:** The matched PEQ seed sets Rain of Fear (19) as the default era and keeps the AA era cap enabled. Normal quest and mission prerequisites still apply. The 587 pinned quest scripts carry forward.
+- **Housing setup:** Both platform archives include the two missing geometry catalogs. The installation guide lists the original EQGs and maps operators supply locally.
+- **Verification:** A clean MariaDB 10.11 import and Linux startup passed with Login, World and two registered Zones. Representative AA ranks through Rain of Fear passed the server eligibility check, and a later-era rank was excluded. In-client AA grants remain untested.
+
+The full PEQ dump is for a new, empty database only. Importing it into an existing database replaces tables and can destroy player data.
+
+[Server r47](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r47-a1-d7ac36f9b3a6) · [Matching PEQ database](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-29-default-era) · [Clean-install verification](https://github.com/nightstalker6669/EQEmu-Database/blob/3043f613b8a6b0a00bd0233564a39881cdd9712e/releases/peq-rof2-2026-11-29-default-era/FRESH-INSTALL-VERIFICATION.json)
+
+</details>
+
+<details>
 <summary>EverForge — Published · 0.3.0</summary>
 
 A packaged server stack with our administration tools and persistent installations.
