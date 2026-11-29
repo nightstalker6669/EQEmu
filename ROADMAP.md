@@ -602,6 +602,22 @@ An inactive source package containing partisan and mercenary quest components.
 
 </details>
 
+<details>
+<summary>Valley of King Xorbb — Three Partisan quests in r46</summary>
+
+- **The Halfling Trail:** Earned and climbed the stock ladder, collected the Forest Note, descended to the live bat wave and completed the route.
+- **We Have to Go Deeper:** Completed all seven shelters, cooking and hand-ins, the Totem reveal and Facet loot, and the ring returns. Native checks showed the stock canvas tent, earned torch damage with shelter credit preserved, and the same crystal revealing its stock blue shard under the Totem and hiding again outside the aura.
+- **Escape From the Prison of Xorbb:** Defeated Sviir, followed the spirit, looted 15 lenses, defeated Syrkl, recovered the rings and key, opened both original cell doors, and returned both rings. The last hand-in earned Partisan of the Valley of King Xorbb.
+- **Rewards:** Native claims gave 225 platinum and 3 AA for each of the three quests. The two successors each awarded a reconstructed 1,768,176 normal XP based on the period level-98 report. The Halfling Trail has no configured normal XP pending evidence, and the achievement has no separate payout.
+
+**Verification limits.** An ordinary RoF2 player completed all three quests in order with scoped travel and combat assistance and resumed the same saved occurrences after fixes. The first Syrkl win had an early test-weapon riposte. A separate fight after ordinary respawn and full regeneration verified 3, 6 and 9 skulls at 80%, 50% and 30% with paced QA damage. Native play verified lens loot. In-stage lens lethality against an eligible skull was verified in isolation.
+
+The ladder pose, dialogue, timing and some placement and loot values are locally reconstructed. Stock tent and crystal models were observed in game. Historical tent variation by placement remains unverified. This entry covers the three Partisan quests and their 47 catalogued objectives.
+
+[Server r46](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r46-a1-05e03620ab8e) · [Matching database for fresh empty installs](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-28-xorbb-partisan) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/49435a986254cd8c02c6481a5df2ae7d5951ccec/releases/peq-rof2-2026-11-28-xorbb-partisan/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
 ## Server & tools
 
 <details>
