@@ -688,7 +688,10 @@ bool Object::HandleClick(Client* sender, const ClickObject_Struct* click_object)
 			// the client updates itself and takes care of sending "duplicate lore item" messages
 			auto item = m_inst->GetItem();
 			if (sender->CheckLoreConflict(item)) {
-				if (collectible_pool) {
+				// Owned Xorbb notes must leave existing bank custody intact.
+				const bool xorbb_quest_note = m_quest_ground_spawn && zone &&
+					zone->GetZoneID() == 753 && (item->ID == 66505 || item->ID == 66506);
+				if (collectible_pool || xorbb_quest_note) {
 					sender->Message(Chat::Yellow, "Duplicate lore item detected");
 					return false;
 				}

@@ -1,7 +1,8 @@
-<!-- previous-release: rof2-ci-r43-a1-107bfcc6c593 -->
+<!-- previous-release: rof2-ci-r45-a1-cda5550927b4 -->
 
-## Offline Bazaar stall recovery
-
-- Restores eligible RoF2 Offline Mode stalls, their remaining stock and their saved locations when the Bazaar loads after a server restart. A restored stall supports native browsing, counter purchases and cross-zone parcel purchases while the seller remains logged out.
-- Settles a recovered counter purchase in one transaction with the buyer's item and debit, seller proceeds, remaining stock and an idempotent receipt. Counter and parcel purchases compete for the same listing stock.
-- Binds a stall to the saved Trader Satchel and the exact Bazaar instance. Sold, withdrawn and unverified stock cannot be recreated from inventory. Ordinary Enter World reclaims the remaining seller stock and proceeds.
+- Enabled the three Valley of King Xorbb Partisan quests in order, from The Halfling Trail through Escape From the Prison of Xorbb.
+- Added the climbable Minotaur Ladder and Brantun’s Forest Note pickup to The Halfling Trail.
+- Restored the shelter, crystal, and prison encounters, including the original quest items and the three-task Partisan achievement.
+- Fixed minotaur shelters appearing as humans by using a stock Xorbb tent model.
+- Fixed the Visibility Totem’s model update and used a stock Xorbb crystal model for revealed multiphasic crystals.
+- Added a claim of 225 platinum and 3 AA to each quest. The two follow-up quests also award estimated normal experience based on the level-98 report.
