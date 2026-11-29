@@ -57,9 +57,11 @@ Build verified Rathe r2 with both utility forks on Linux amd64 Docker Compose. A
 
 ## Getting the pack
 
-For **Prophecy of Ro group progression through Theater of Blood**, choose the matching Linux x86-64 or Windows x64 package from the [server releases](https://github.com/nightstalker6669/EQEmu/releases) and follow the [installation guide](docs/rof2/INSTALL.md). Both packages use the same 304 pinned quest scripts and sanitized PEQ database input. The [standalone database release](https://github.com/nightstalker6669/EQEmu-Database/releases) and [native acceptance limits](docs/rof2/roadmap/PROPHECY-OF-RO.md) cover the same batch.
+Download the [r47 Linux x86-64 or Windows x64 runtime](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r47-a1-d7ac36f9b3a6) and follow the [installation guide](docs/rof2/INSTALL.md). **Rain of Fear is the default era for fresh r47 installs**, including AA eligibility through Rain of Fear. Normal quest and mission prerequisites still apply.
 
-This PoR release supports **fresh empty databases only**. Keep your existing player database intact and use your existing matched release for that installation. [Rathe r2 remains available](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r28-a1-c0e1f6ea2276).
+The bundled `database/full.sql` and [matching standalone PEQ dump](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-29-default-era) are **for new, empty databases only**. Importing the full dump into an existing database replaces tables and can destroy player data.
+
+For earlier releases, see the [Theater of Blood scope and native acceptance limits](docs/rof2/roadmap/PROPHECY-OF-RO.md) and the [Rathe r2 release](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r28-a1-c0e1f6ea2276).
 
 Development takes place on [`develop`](https://github.com/nightstalker6669/EQEmu/tree/develop). Release notes identify the source and content included in each downloadable package.
 

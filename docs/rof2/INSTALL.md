@@ -1,10 +1,12 @@
 # Install the RoF2 Restoration Pack
 
-For **Prophecy of Ro group progression through Theater of Blood**, use the matched server, quests and sanitized PEQ database input from the same release. See the [PoR scope and native acceptance limits](roadmap/PROPHECY-OF-RO.md). This batch supports fresh empty databases only.
+**Rain of Fear is the default era for fresh r47 installs.** The shipped rules allow AA eligibility through Rain of Fear. Normal quest and mission prerequisites still apply.
+
+**The r47 PEQ dump is for new, empty databases only.** Importing it over an existing database replaces tables and can destroy player data.
 
 ## Native Windows and Linux packages
 
-Choose the PoR release and download your platform ZIP and SHA-256 sidecar from the [server releases](https://github.com/nightstalker6669/EQEmu/releases). Verify the ZIP hash before extracting it and use its included platform `INSTALL.md` for the exact runtime dependencies. If you need a standalone database ZIP, select the matching Theater of Blood package from the [PEQ database releases](https://github.com/nightstalker6669/EQEmu-Database/releases).
+Download the platform ZIP and its SHA-256 sidecar from the [EQEmu r47 server release](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r47-a1-d7ac36f9b3a6). Verify the checksum before extracting, then use the archive's platform `INSTALL.md` for its runtime dependencies and detailed steps. The ZIP already includes the matched `database/full.sql`. If you need it separately, download the [matching r47 PEQ archive](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-29-default-era).
 
 | Host | ZIP | Launcher from `server/` |
 | --- | --- | --- |
@@ -15,14 +17,16 @@ Use Python 3.9 or newer and a MariaDB 10.11 client. Match the Linux ABI and syst
 
 ### Fresh installation
 
-1. Create a new empty latin1 MariaDB 10.11 database. Import the bundled `database/full.sql` with the MariaDB client. This dump replaces tables and is for an empty database only.
-2. In `server/`, copy `eqemu_config.json.example` and `login.json.example` to `eqemu_config.json` and `login.json`. Set your own database credentials, addresses and world key. Keep those files private.
-3. Supply authorized original RoF2 client resources and corresponding maps. Follow the archive's geometry installer instructions and install the maps under `server/maps/`.
-4. From `server/`, run `bin/shared_memory` on Linux or `bin\shared_memory.exe` on Windows to generate the target's shared data. If your database name differs from `peq`, set `EQEMU_DATABASE_NAME` to match. Start the platform launcher from the same directory.
+1. Create a **new, empty MariaDB 10.11 database** named `peq_full` with the `latin1_swedish_ci` collation. The bundled Housing activation is tied to that database name. Import `database/full.sql` with the MariaDB client using your private database credentials.
+2. In `server/`, copy `eqemu_config.json.example` and `login.json.example` to `eqemu_config.json` and `login.json`. Set the database name, credentials, addresses and world key. Keep those files private.
+3. Follow the archive's geometry import instructions using your authorized original RoF2 client resources. Supply the Housing EQGs, including `furniture06.eqg`, under `server/housing-test-assets/` and the matching neighborhood and interior collision maps under `server/maps/base/`. The archive's `INSTALL.md` identifies the Housing manifests that list the required files and digests.
+4. From `server/`, run `bin/shared_memory` on Linux or `bin\shared_memory.exe` on Windows. Set `EQEMU_DATABASE_NAME=peq_full` and start the platform launcher from that directory.
+
+The [clean-install verification](https://github.com/nightstalker6669/EQEmu-Database/blob/3043f613b8a6b0a00bd0233564a39881cdd9712e/releases/peq-rof2-2026-11-29-default-era/FRESH-INSTALL-VERIFICATION.json) covers the empty-database import, Linux server startup, and AA eligibility checks against the catalog and server rules. In-client AA grants remain untested.
 
 ### Existing installations
 
-Keep existing player databases and private configuration with their matched releases. This PoR batch has no supported in-place migration. The bundled SQL and the standalone PoR database ZIP are fresh-install inputs.
+Keep your player database and private configuration with your matched release. Use a separately reviewed additive migration plan for any upgrade. Both r47 copies of the full dump are fresh-install inputs.
 
 ## Historical Rathe r2 upgrade
 
@@ -38,7 +42,7 @@ Windows x64 and Linux x86-64 built, passed CI tests and published from [run 4418
 
 ## Historical source installation
 
-The following instructions document the earlier `rof2-integration` source workflow. See the [2026-11-06 combined release guide](RELEASE-2026-11-06.md) for its source provenance. Use the release steps above for the Rathe packages.
+The following instructions document the earlier `rof2-integration` source workflow. See the [2026-11-06 combined release guide](RELEASE-2026-11-06.md) for its source provenance. For the Rathe packages, use the historical Rathe r2 section above.
 
 ### Install `rof2-integration`
 
