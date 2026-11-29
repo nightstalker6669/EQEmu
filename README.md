@@ -25,6 +25,12 @@
 
 ***
 
+## RoF2 Restoration Pack
+
+**Rain of Fear is the default era for fresh r47 installs**, including AA eligibility through Rain of Fear. The matching PEQ dump is **for new, empty databases only**. Importing it into an existing database replaces tables and can destroy player data.
+
+[Download EQEmu r47 for Windows or Linux](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r47-a1-d7ac36f9b3a6) · [Matching PEQ database](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-29-default-era) · [RoF2 installation guide](https://github.com/nightstalker6669/EQEmu/blob/develop/docs/rof2/INSTALL.md)
+
 <p align="center">
 EQEmulator is a <b>passion-driven</b>, <b>open source server emulator</b> project dedicated to preserving and celebrating the legacy of a groundbreaking classic MMORPG.
 </p>
