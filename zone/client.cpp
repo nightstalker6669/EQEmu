@@ -4,7 +4,7 @@
 #include "common/sod_admission.h"
 #include "common/sod_reward_quote.h"
 #include "common/sod_faction_reward.h"
-#include "common/breeding_ancients.h"
+#include "common/rof_group_missions.h"
 #include "common/hot_group_missions.h"
 #include "fungal_item_operation_source.h"
 #include "dodh_spell_hail.h"
@@ -5824,15 +5824,15 @@ void Client::SendRespawnBinds()
 void Client::HandleLDoNOpen(NPC *target)
 {
 	const auto *hot_chest = target ? HouseOfThuleGroup::FindChest(target->GetNPCTypeID()) : nullptr;
-	const auto *breeding_chest = target ? BreedingAncients::FindChest(target->GetNPCTypeID()) : nullptr;
-	if (breeding_chest) {
+	const auto *rof_chest = target ? RofGroupMissions::FindChest(target->GetNPCTypeID()) : nullptr;
+	if (rof_chest) {
 		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
-		if (target->GetSpawnPointID() != breeding_chest->chest_spawn || !zone || !dz ||
-			!zone->GetInstanceID() || !zone->IsZone(BreedingAncients::ZoneID, dz->GetInstanceID()) ||
-			zone->GetInstanceVersion() != breeding_chest->version || GetSharedTaskId() <= 0 ||
+		if (target->GetSpawnPointID() != rof_chest->chest_spawn || !zone || !dz ||
+			!zone->GetInstanceID() || !zone->IsZone(rof_chest->zone, dz->GetInstanceID()) ||
+			zone->GetInstanceVersion() != rof_chest->version || GetSharedTaskId() <= 0 ||
 			dz->GetType() != DynamicZoneType::Mission || dz->IsExpired() ||
 			!dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
-			!IsTaskActivityActive(breeding_chest->task, breeding_chest->chest_activity)) {
+			!IsTaskActivityActive(rof_chest->task, rof_chest->chest_activity)) {
 			return;
 		}
 	}
@@ -5968,7 +5968,7 @@ void Client::HandleLDoNOpen(NPC *target)
                     target->GetNPCTypeID() == 356901)) &&
                 !target->GetEntityVariable("rof2_dodh_scene_actor").empty();
             const DodhCocoonOpen::ScopedOpen opened(
-                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || breeding_chest)
+                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || rof_chest)
                     ? target : nullptr, this);
             if (dodh_demi_chest) {
                 target->SetEntityVariable("dodh_demi:opened", std::to_string(CharacterID()));
@@ -5977,8 +5977,8 @@ void Client::HandleLDoNOpen(NPC *target)
 				if (hot_chest) {
 					UpdateTaskActivity(hot_chest->task, hot_chest->activity, 1);
 				}
-				if (breeding_chest) {
-					UpdateTaskActivity(breeding_chest->task, breeding_chest->chest_activity, 1);
+				if (rof_chest) {
+					UpdateTaskActivity(rof_chest->task, rof_chest->chest_activity, 1);
 				}
 			}
 		}

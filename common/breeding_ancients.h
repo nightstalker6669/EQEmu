@@ -28,6 +28,7 @@ constexpr uint32_t ZalikorTask = 3040492;
 struct Mission {
 	uint32_t task;
 	uint32_t dz_template;
+	uint32_t zone;
 	uint32_t version;
 	uint32_t requester_npc;
 	uint32_t requester_spawn;
@@ -37,8 +38,8 @@ struct Mission {
 };
 
 constexpr std::array<Mission, 2> Missions{{
-	{MissionTask, MissionTemplate, Version, GlimkarNPC, GlimkarSpawn, ChestNPC, ChestSpawn, ChestActivity},
-	{ZalikorTask, 920401, 22, 757047, 152281, 757989, 304102382, 6}
+	{MissionTask, MissionTemplate, ZoneID, Version, GlimkarNPC, GlimkarSpawn, ChestNPC, ChestSpawn, ChestActivity},
+	{ZalikorTask, 920401, ZoneID, 22, 757047, 152281, 757989, 304102382, 6}
 }};
 
 constexpr const Mission *FindMission(uint32_t task)

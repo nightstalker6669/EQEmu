@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r48-a1-7c71fdd3191e -->
+<!-- previous-release: rof2-ci-r49-a1-60161ec1831d -->
 
-- Added Zalikor’s Lair, a project-authored Breeding Grounds group mission from Eyska. The group leader must finish Foreman Sukar’s three Partisan quests and The Rise of the Ancients before requesting it.
-- Added seven mission objectives and a cache that opens after the required objectives are complete. Completion awards 150 platinum and 2 AA per eligible member and starts a six-hour replay lockout.
-- Added Zalikor’s Lair completion credit toward the Breeding Grounds Hero achievement.
+- Added The Battle for Rivervale, a project-authored group mission from Thistlebrush in the Valley of King Xorbb. The group leader must complete the three Xorbb Partisan quests and earn the Partisan achievement before requesting it.
+- Added seven courier-defense objectives and a supply cache that opens after the required objectives are complete. The cache awards one gear item and one Dreadmote.
+- Added The Battle for Rivervale as the first completion criterion for the Valley of King Xorbb Hero achievement.
