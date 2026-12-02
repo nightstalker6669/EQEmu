@@ -1,4 +1,5 @@
 #include "common/dodh_longshadow_admission.h"
+#include "common/breeding_ancients.h"
 #include "common/hot_group_missions.h"
 #include "common/sod_reward_quote.h"
 #include "fire_run_terminal_scene.h"
@@ -1183,6 +1184,12 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 	if (DodhLongshadowAdmission::Managed(task_id) &&
 		(request.group_type != SharedTaskRequestGroupType::Group ||
 		 !DodhLongshadowAdmission::EarnedPrerequisites(database, task_id, request.leader_id))) {
+		return false;
+	}
+	if (BreedingAncients::Managed(task_id) &&
+		(task_id != BreedingAncients::MissionTask || request.group_type != SharedTaskRequestGroupType::Group ||
+		 request.members.size() < 3 || request.members.size() > 6 ||
+		 !BreedingAncients::HasEarnedRequest(database, task_id, request.leader_id))) {
 		return false;
 	}
 	if (const auto *mission = HouseOfThuleGroup::Find(task_id)) {

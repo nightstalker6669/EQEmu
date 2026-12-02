@@ -4,6 +4,7 @@
 #include "common/sod_admission.h"
 #include "common/sod_reward_quote.h"
 #include "common/sod_faction_reward.h"
+#include "common/breeding_ancients.h"
 #include "common/hot_group_missions.h"
 #include "fungal_item_operation_source.h"
 #include "dodh_spell_hail.h"
@@ -5823,6 +5824,18 @@ void Client::SendRespawnBinds()
 void Client::HandleLDoNOpen(NPC *target)
 {
 	const auto *hot_chest = target ? HouseOfThuleGroup::FindChest(target->GetNPCTypeID()) : nullptr;
+	const bool breeding_chest = target && target->GetNPCTypeID() == BreedingAncients::ChestNPC;
+	if (breeding_chest) {
+		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+		if (target->GetSpawnPointID() != BreedingAncients::ChestSpawn || !zone || !dz ||
+			!zone->GetInstanceID() || !zone->IsZone(BreedingAncients::ZoneID, dz->GetInstanceID()) ||
+			zone->GetInstanceVersion() != BreedingAncients::Version || GetSharedTaskId() <= 0 ||
+			dz->GetType() != DynamicZoneType::Mission || dz->IsExpired() ||
+			!dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
+			!IsTaskActivityActive(BreedingAncients::MissionTask, BreedingAncients::ChestActivity)) {
+			return;
+		}
+	}
 	if (hot_chest) {
 		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
 		const auto run = GetSharedTaskId();
@@ -5955,13 +5968,18 @@ void Client::HandleLDoNOpen(NPC *target)
                     target->GetNPCTypeID() == 356901)) &&
                 !target->GetEntityVariable("rof2_dodh_scene_actor").empty();
             const DodhCocoonOpen::ScopedOpen opened(
-                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest)
+                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || breeding_chest)
                     ? target : nullptr, this);
             if (dodh_demi_chest) {
                 target->SetEntityVariable("dodh_demi:opened", std::to_string(CharacterID()));
             }
-			if (target->Death(this, 0, SPELL_UNKNOWN, EQ::skills::SkillHandtoHand) && hot_chest) {
-				UpdateTaskActivity(hot_chest->task, hot_chest->activity, 1);
+			if (target->Death(this, 0, SPELL_UNKNOWN, EQ::skills::SkillHandtoHand)) {
+				if (hot_chest) {
+					UpdateTaskActivity(hot_chest->task, hot_chest->activity, 1);
+				}
+				if (breeding_chest) {
+					UpdateTaskActivity(BreedingAncients::MissionTask, BreedingAncients::ChestActivity, 1);
+				}
 			}
 		}
 	}

@@ -1,4 +1,5 @@
 #include "dodh_longshadow_source.h"
+#include "common/breeding_ancients.h"
 #include "common/hot_group_missions.h"
 #include "dodh_cocoon_open_receipt.h"
 #include "dodh_draygun_heal.h"
@@ -2455,7 +2456,8 @@ bool NPC::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 }
 
 void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType attack_skill, bool avoidable, int8 buffslot, bool iBuffTic, eSpecialAttacks special) {
-	if (HouseOfThuleGroup::FindChest(GetNPCTypeID()) || BoundDestructibles::IsBlocked(this)) {
+	if (GetNPCTypeID() == BreedingAncients::ChestNPC ||
+		HouseOfThuleGroup::FindChest(GetNPCTypeID()) || BoundDestructibles::IsBlocked(this)) {
 		return;
 	}
 	if (spell_id == 0)
@@ -2496,7 +2498,7 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 
 bool NPC::Death(Mob* killer_mob, int64 damage, int32 spell, EQ::skills::SkillType attack_skill, KilledByTypes killed_by, bool is_buff_tic)
 {
-	if (HouseOfThuleGroup::FindChest(GetNPCTypeID()) &&
+	if ((GetNPCTypeID() == BreedingAncients::ChestNPC || HouseOfThuleGroup::FindChest(GetNPCTypeID())) &&
 		!DodhCocoonOpen::ScopedOpen::Matches(this, killer_mob)) {
 		return false;
 	}

@@ -5,14 +5,58 @@
       "Import full.sql into a fresh empty database with the matching runtime."
     ],
     "asset": {
-      "bytes": 38195112,
-      "name": "PEQ-RoF2-full-2026-11-29-default-era.zip",
-      "sha256": "2f5795b98556fae6359dd091fb03dc5c05b3450db51b0fc7b73004de1931e237",
-      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-11-29-default-era/PEQ-RoF2-full-2026-11-29-default-era.zip.sha256",
-      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-11-29-default-era/PEQ-RoF2-full-2026-11-29-default-era.zip"
+      "bytes": 38205096,
+      "name": "PEQ-RoF2-full-2026-12-02-breeding-ancients.zip",
+      "sha256": "e937ad8bbed48a087adaef515c640eb6fe5b8381a3c9ca09665801be804c1060",
+      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-breeding-ancients/PEQ-RoF2-full-2026-12-02-breeding-ancients.zip.sha256",
+      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-breeding-ancients/PEQ-RoF2-full-2026-12-02-breeding-ancients.zip"
     },
-    "base_database_release_tag": "peq-rof2-2026-11-28-xorbb-partisan",
+    "base_database_release_tag": "peq-rof2-2026-11-29-default-era",
     "cohort_source_binding": {
+      "breeding_ancients_native_source_files": [
+        {
+          "bytes": 1946,
+          "git_blob": "f64d9678e31b8ecbef2bb72a8adadf808cf01638",
+          "mode": "100644",
+          "path": "common/breeding_ancients.h",
+          "sha256": "9525b14eefbdfcefdbfe611b45555b1d28b6beaab75a87503daf4c8825882a8a"
+        },
+        {
+          "bytes": 103107,
+          "git_blob": "19e2270987317e2372f5c5f46bf6dbf31ee4a1e0",
+          "mode": "100644",
+          "path": "world/shared_task_manager.cpp",
+          "sha256": "d76c1652fd6ca52b8a12e72f51a5eae68af369c1581046462f2734ab9c09aeb7"
+        },
+        {
+          "bytes": 252225,
+          "git_blob": "d8ee19d703beb99796b70e31beb47bd247e1af77",
+          "mode": "100644",
+          "path": "zone/attack.cpp",
+          "sha256": "5b6c261b10ff72ebd0d2f0ed670247240dc07472e811c2789fc38e9e7f663751"
+        },
+        {
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
+          "mode": "100644",
+          "path": "zone/client.cpp",
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
+        },
+        {
+          "bytes": 155974,
+          "git_blob": "f4ce9d76b6c488e9532ffb427d729f2701e5ace4",
+          "mode": "100644",
+          "path": "zone/task_client_state.cpp",
+          "sha256": "7fe3836aecb4ac0d987a176cbc03a7241f9420f03c330b9627d7f10bc6968b3f"
+        },
+        {
+          "bytes": 75924,
+          "git_blob": "eb5bf212bc3cbaf9a2574092ef8244119173a23f",
+          "mode": "100644",
+          "path": "zone/task_manager.cpp",
+          "sha256": "b122a8668101ce83a5acf8303490ac52b7e9b9f99ab8c9d0cfd068a3f76998c0"
+        }
+      ],
       "collections_native_source_files": [
         {
           "bytes": 8641,
@@ -299,11 +343,11 @@
           "sha256": "02cdf549d84862fe6e6169f25c20b05d60e9cd668f2c06e27f2025f7c13ec373"
         },
         {
-          "bytes": 101947,
-          "git_blob": "001c96cf25abce75ea237dca50842c171ac5c13f",
+          "bytes": 103107,
+          "git_blob": "19e2270987317e2372f5c5f46bf6dbf31ee4a1e0",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "11803ef1abb869ce989d5a549f1e82df6594a61b5136e1f8d226f5f15bf18e2f"
+          "sha256": "d76c1652fd6ca52b8a12e72f51a5eae68af369c1581046462f2734ab9c09aeb7"
         },
         {
           "bytes": 69077,
@@ -327,18 +371,18 @@
           "sha256": "9c3539ed753a609249a16c4495d658dfb040c7244d5ecf5bbeb9a6e9d8c99ffa"
         },
         {
-          "bytes": 252087,
-          "git_blob": "dcecd90dac7831902902d49545c143d0eaefc432",
+          "bytes": 252225,
+          "git_blob": "d8ee19d703beb99796b70e31beb47bd247e1af77",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "0f341be8199f4bb1a1ea0d2eee802f6d9c90f2b85bd5393b7de72932504a7c9e"
+          "sha256": "5b6c261b10ff72ebd0d2f0ed670247240dc07472e811c2789fc38e9e7f663751"
         },
         {
-          "bytes": 511296,
-          "git_blob": "bc7c51a8c5a143bd735134fed8bbbff2e7959a8f",
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "9412e090c0b677b8e27a7500e0bcd7daf9e28b974f56e42e655600d977406807"
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
         },
         {
           "bytes": 123530,
@@ -439,18 +483,18 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155199,
-          "git_blob": "b709574defe1fbd8732030fc09c96a3403002e3b",
+          "bytes": 155974,
+          "git_blob": "f4ce9d76b6c488e9532ffb427d729f2701e5ace4",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "d59f267817f8feecb48640a59f2b1be8b2d5429843a8164fcf67b6ede4bc744b"
+          "sha256": "7fe3836aecb4ac0d987a176cbc03a7241f9420f03c330b9627d7f10bc6968b3f"
         },
         {
-          "bytes": 75574,
-          "git_blob": "f9e62c99e0002704787d6e6ec0c579854519b7a8",
+          "bytes": 75924,
+          "git_blob": "eb5bf212bc3cbaf9a2574092ef8244119173a23f",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "fc5068936f8b5a2aef1e91a501ec7a9f57a1117b1711d0691ccaee5be1d98660"
+          "sha256": "b122a8668101ce83a5acf8303490ac52b7e9b9f99ab8c9d0cfd068a3f76998c0"
         },
         {
           "bytes": 65576,
@@ -569,11 +613,11 @@
           "sha256": "01135799f1b86a7d8b05dce27b4e6bbf691332b0fe9ab8d3e44313c7116fa127"
         },
         {
-          "bytes": 511296,
-          "git_blob": "bc7c51a8c5a143bd735134fed8bbbff2e7959a8f",
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "9412e090c0b677b8e27a7500e0bcd7daf9e28b974f56e42e655600d977406807"
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
         },
         {
           "bytes": 123530,
@@ -732,11 +776,11 @@
           "sha256": "b9ddb72ea81c85f5e401d1b8476566cda12f196bffd76c26841e5fa082330b47"
         },
         {
-          "bytes": 511296,
-          "git_blob": "bc7c51a8c5a143bd735134fed8bbbff2e7959a8f",
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "9412e090c0b677b8e27a7500e0bcd7daf9e28b974f56e42e655600d977406807"
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
         },
         {
           "bytes": 123530,
@@ -781,8 +825,8 @@
           "sha256": "b85ade47947e23f4667a534df7ef198dcae8e33fc8c91b689b7fa693d70aa353"
         }
       ],
-      "preserved_prior_binding": "b1cb1e16d19a3f1393e8f9e4a90ce6e320bf049698aa6d5f533b37784d0d05e4",
-      "quest_projection_sha256": "06a472107a1f93176658e4c2881eae25d4b369bd46961f5f5dc7590c207791eb",
+      "preserved_prior_binding": "3f23c366df3ef3d136534b82002c76cc53bf0ebf7cfb28a0a60c9a1d8311419e",
+      "quest_projection_sha256": "853f22a6b8b711e1f7f4d8b3cef835ae5b942742592369ceea3ccb54ae63e7ab",
       "quest_root": "quests",
       "release_native_source_files": [
         {
@@ -1024,11 +1068,11 @@
           "sha256": "910e3961b6bd86fd598a9f35f0414809dfb100fd8dd615687dc85bd0d7d29526"
         },
         {
-          "bytes": 101947,
-          "git_blob": "001c96cf25abce75ea237dca50842c171ac5c13f",
+          "bytes": 103107,
+          "git_blob": "19e2270987317e2372f5c5f46bf6dbf31ee4a1e0",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "11803ef1abb869ce989d5a549f1e82df6594a61b5136e1f8d226f5f15bf18e2f"
+          "sha256": "d76c1652fd6ca52b8a12e72f51a5eae68af369c1581046462f2734ab9c09aeb7"
         },
         {
           "bytes": 21037,
@@ -1087,11 +1131,11 @@
           "sha256": "9c3539ed753a609249a16c4495d658dfb040c7244d5ecf5bbeb9a6e9d8c99ffa"
         },
         {
-          "bytes": 252087,
-          "git_blob": "dcecd90dac7831902902d49545c143d0eaefc432",
+          "bytes": 252225,
+          "git_blob": "d8ee19d703beb99796b70e31beb47bd247e1af77",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "0f341be8199f4bb1a1ea0d2eee802f6d9c90f2b85bd5393b7de72932504a7c9e"
+          "sha256": "5b6c261b10ff72ebd0d2f0ed670247240dc07472e811c2789fc38e9e7f663751"
         },
         {
           "bytes": 16748,
@@ -1122,11 +1166,11 @@
           "sha256": "b9ddb72ea81c85f5e401d1b8476566cda12f196bffd76c26841e5fa082330b47"
         },
         {
-          "bytes": 511296,
-          "git_blob": "bc7c51a8c5a143bd735134fed8bbbff2e7959a8f",
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "9412e090c0b677b8e27a7500e0bcd7daf9e28b974f56e42e655600d977406807"
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
         },
         {
           "bytes": 123530,
@@ -1325,18 +1369,18 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155199,
-          "git_blob": "b709574defe1fbd8732030fc09c96a3403002e3b",
+          "bytes": 155974,
+          "git_blob": "f4ce9d76b6c488e9532ffb427d729f2701e5ace4",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "d59f267817f8feecb48640a59f2b1be8b2d5429843a8164fcf67b6ede4bc744b"
+          "sha256": "7fe3836aecb4ac0d987a176cbc03a7241f9420f03c330b9627d7f10bc6968b3f"
         },
         {
-          "bytes": 75574,
-          "git_blob": "f9e62c99e0002704787d6e6ec0c579854519b7a8",
+          "bytes": 75924,
+          "git_blob": "eb5bf212bc3cbaf9a2574092ef8244119173a23f",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "fc5068936f8b5a2aef1e91a501ec7a9f57a1117b1711d0691ccaee5be1d98660"
+          "sha256": "b122a8668101ce83a5acf8303490ac52b7e9b9f99ab8c9d0cfd068a3f76998c0"
         },
         {
           "bytes": 135768,
@@ -1535,6 +1579,48 @@
           "mode": "100644",
           "path": "ashengate/v21/zone.lua",
           "sha256": "e73772b7fce8a27380a8ffd3fa219067f70f1da4760876782407a9ebe67daad4"
+        },
+        {
+          "bytes": 1702,
+          "git_blob": "6ebfa3d17a6e62317fc978af5c3782958e8d2961",
+          "mode": "100644",
+          "path": "breedinggrounds/v0/757003.lua",
+          "sha256": "85983b9e9e2a91c9e7529bc66d5c1e042856e8f8f79d892de1f69623e35b0ee8"
+        },
+        {
+          "bytes": 273,
+          "git_blob": "1aa8f103930641bde0e711d3da9f4bafe2d32c09",
+          "mode": "100644",
+          "path": "breedinggrounds/v0/757017.lua",
+          "sha256": "cc8aeb3079c3965b4f9039145b2541c29e102f0cfc8196d221a20d016b9b5f1d"
+        },
+        {
+          "bytes": 312,
+          "git_blob": "bb5e3e1baa7a1a1b003d7adc3ffac2f126d490f6",
+          "mode": "100644",
+          "path": "breedinggrounds/v0/757035.lua",
+          "sha256": "3f1e5c3a40dfa56484614cbd3bf6be06a9a5e198342f37a710960d7051f6bfcc"
+        },
+        {
+          "bytes": 504,
+          "git_blob": "5360e60d3b6095260f95606b28e474de5b7b876b",
+          "mode": "100644",
+          "path": "breedinggrounds/v0/757047.lua",
+          "sha256": "ac9c0b18edb3ec1f643c50eabfdd4971a29cd3a2669ac64ddf31d687d787c1cc"
+        },
+        {
+          "bytes": 1412,
+          "git_blob": "25acee2547dc5e52b684ba78afe09c5b5d5341b4",
+          "mode": "100644",
+          "path": "breedinggrounds/v0/757053.lua",
+          "sha256": "5969e0ddff5acdbe83b512b6277d0464169976f2e13f07c4fb483114dc1c4a61"
+        },
+        {
+          "bytes": 1045,
+          "git_blob": "8f7ff634b90cf144711f0f7dea67659260cc1502",
+          "mode": "100644",
+          "path": "breedinggrounds/v21/757980.lua",
+          "sha256": "416f3de31b1c7ae8dceef463d4c58c32278b7e6d7dc9a5240e6647e5dcedd60f"
         },
         {
           "bytes": 208,
@@ -8118,12 +8204,12 @@
           "sha256": "da3f5d1d94333733e5d4cc4abae15c513243a0bc8d376d13d642ea8d5a7be11f"
         },
         {
-          "bytes": 101947,
-          "git_blob": "001c96cf25abce75ea237dca50842c171ac5c13f",
+          "bytes": 103107,
+          "git_blob": "19e2270987317e2372f5c5f46bf6dbf31ee4a1e0",
           "kind": "native_source",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "11803ef1abb869ce989d5a549f1e82df6594a61b5136e1f8d226f5f15bf18e2f"
+          "sha256": "d76c1652fd6ca52b8a12e72f51a5eae68af369c1581046462f2734ab9c09aeb7"
         },
         {
           "bytes": 7615,
@@ -8142,20 +8228,20 @@
           "sha256": "dfc4216e5770bf44e97b979f3daf4048c89e60b444b02d3c096de38bc7b3898c"
         },
         {
-          "bytes": 252087,
-          "git_blob": "dcecd90dac7831902902d49545c143d0eaefc432",
+          "bytes": 252225,
+          "git_blob": "d8ee19d703beb99796b70e31beb47bd247e1af77",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "0f341be8199f4bb1a1ea0d2eee802f6d9c90f2b85bd5393b7de72932504a7c9e"
+          "sha256": "5b6c261b10ff72ebd0d2f0ed670247240dc07472e811c2789fc38e9e7f663751"
         },
         {
-          "bytes": 511296,
-          "git_blob": "bc7c51a8c5a143bd735134fed8bbbff2e7959a8f",
+          "bytes": 512179,
+          "git_blob": "5ab2cadea132d5a5e8490ddc122d88025e16d56a",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "9412e090c0b677b8e27a7500e0bcd7daf9e28b974f56e42e655600d977406807"
+          "sha256": "a20d263668ef18b55b2cc5866f26a48aa250f5ef1abbbd0326a85ee66f1511db"
         },
         {
           "bytes": 123530,
@@ -8590,20 +8676,20 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155199,
-          "git_blob": "b709574defe1fbd8732030fc09c96a3403002e3b",
+          "bytes": 155974,
+          "git_blob": "f4ce9d76b6c488e9532ffb427d729f2701e5ace4",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "d59f267817f8feecb48640a59f2b1be8b2d5429843a8164fcf67b6ede4bc744b"
+          "sha256": "7fe3836aecb4ac0d987a176cbc03a7241f9420f03c330b9627d7f10bc6968b3f"
         },
         {
-          "bytes": 75574,
-          "git_blob": "f9e62c99e0002704787d6e6ec0c579854519b7a8",
+          "bytes": 75924,
+          "git_blob": "eb5bf212bc3cbaf9a2574092ef8244119173a23f",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "fc5068936f8b5a2aef1e91a501ec7a9f57a1117b1711d0691ccaee5be1d98660"
+          "sha256": "b122a8668101ce83a5acf8303490ac52b7e9b9f99ab8c9d0cfd068a3f76998c0"
         },
         {
           "bytes": 109279,
@@ -8718,7 +8804,7 @@
           "sha256": "e305076a4d4a571c32c41e9ad1deb9d1081032d6d0484fe5de5da229a5190165"
         }
       ],
-      "source_manifest_sha256": "5df3501b3fe92d869be69be3bd8aad1ee508d35d3c265c5f4e2c27edee85c158",
+      "source_manifest_sha256": "9a00124239b83e8d1ac07a15fb68786c67ec36fd9a5d530b3f8edbeb5e957ce3",
       "xorbb_partisan_native_source_files": [
         {
           "bytes": 36862,
@@ -8730,9 +8816,12 @@
       ]
     },
     "database_repository": "nightstalker6669/EQEmu-Database",
-    "database_source_capture_commit": "49435a986254cd8c02c6481a5df2ae7d5951ccec",
+    "database_source_capture_commit": "3043f613b8a6b0a00bd0233564a39881cdd9712e",
     "existing_volume_upgrade": {
-      "supported": false
+      "delivery": "Separate guarded sibling asset on the database release.",
+      "from_release_tag": "peq-rof2-2026-11-29-default-era",
+      "full_seed_replay": false,
+      "supported": true
     },
     "format": "eqemu-darkhollow-normal-database-release-v1",
     "fresh_install": {
@@ -8740,7 +8829,7 @@
       "assembled_with": "10.11.19",
       "base_tables": 504,
       "bots_version": 0,
-      "composition": "Published r46 seed followed by the fresh-install Rain of Fear default era rule.",
+      "composition": "Published r47 seed followed by the verified Breeding Grounds Partisan and Rise content member.",
       "custom_version": 0,
       "empty_private_player_and_operation_tables_preserved": true,
       "full_dump_replaces_tables": true,
@@ -8755,71 +8844,42 @@
       "views": 1
     },
     "future_update_policy": "A futurematchedDBversion requires a separately validatedwholecohort sanitizedrelease and explicitcommitted source/tag/assetdigest pin; never silently mutableLatest/latestDB, partialrank/itemexports, or old945-only pin for newcohort. ActualCIfailure corrections gather allvisible errors in one batch.",
-    "matched_server_integration_parent": "162ece6e320e493a323eac7707be1a77f045ae0c",
+    "matched_server_integration_parent": "8d5d915330f0cebd762deb780ff2c00ff925099b",
     "native_acceptance_scope": {
-      "isolated_verified": {
-        "lens": "The live run verified lens loot. A completed lens click killing an eligible owned skull was verified in the LuaJIT harness: actual stage, correct consumed cast, correct caster and target, live encounter ownership, range and LOS are required; stale or repeated callbacks cannot kill another skull.",
-        "recovery": "Targeted tests covered the Forest Note-to-ground bat transition, rescue ring resumption with real nested-bucket behavior, and saved Syrkl ID rotation with stale-wave rejection."
+      "cash_rewards_cp": {
+        "3040488": 187500,
+        "3040489": 337500,
+        "3040490": 225000,
+        "3040491_per_player": 450000
       },
-      "native_dev": {
-        "claims": {
-          "Escape From the Prison of Xorbb": {
-            "aa_points": 3,
-            "normal_xp": 1768176,
-            "platinum": 225
-          },
-          "The Halfling Trail": {
-            "aa_points": 3,
-            "normal_xp": 0,
-            "platinum": 225
-          },
-          "We Have to Go Deeper": {
-            "aa_points": 3,
-            "normal_xp": 1768176,
-            "platinum": 225
-          },
-          "verification": "Native earned reward selection and exact saved deltas. Each claim kept one earned completion occurrence and closed its choice."
-        },
-        "deeper": "Completed all seven shelters, cooking and hand-ins, native Totem reveal and Facet loot, ring returns, and the final hand-in.",
-        "presentation": "Native RoF2 rendered an original shelter as a canvas tent and the earned torch damaged another original shelter with the seven-credit objective unchanged. The same multiphasic crystal showed the stock blue shard under the Totem and returned to its hidden race outside the aura.",
-        "prison": "Defeated Sviir, followed the spirit, looted fifteen objective lenses, defeated Syrkl, recovered the rings and key, opened the two original cell doors, and returned both rings. The final hand-in earned Partisan of the Valley of King Xorbb.",
-        "progression": "A clean ordinary player profile accepted and completed all three quests in order on the May client. Testing used scoped travel and combat assistance and resumed the same saved quest occurrences after fixes.",
-        "syrkl": "The first successful defeat triggered an early test-weapon riposte. In a separate encounter after the original spawn naturally respawned and regenerated to full health, normal player engagement and nonlethal paced QA damage verified three, six and nine actual skulls on the 80%, 50% and 30% crossings.",
-        "trail": "Earned and climbed the stock ladder, picked up the actual Forest Note, descended to the live bat wave and completed the remaining objectives."
+      "implementation_limits": [
+        "Scenes and placements are project-authored on the existing zone map.",
+        "GM staging and an existing QA mallet shortened incidental travel and combat. Native task actions earned the recorded credit.",
+        "Cache item pools are sourced. Local selection weights are reconstructed.",
+        "Regular XP, optional challenges, Zalikor’s Lair and full Hero rewards are outside this release."
+      ],
+      "native": [
+        "An ordinary RoF2 character earned all three ordered Foreman Sukar tasks and completed Breeding Grounds Partisan.",
+        "One three-player party entered the separate version-21 instance through Glimkar and completed all seven objectives. The early cache attempt was refused.",
+        "All three members received the quest reward, six-hour replay timer, and Rise of the Ancients Hero component. Hero remained incomplete.",
+        "The field cache yielded one Quake Fist and one Median Dreadmote. Both persisted in the looter inventory after return and normal camp."
+      ],
+      "predecessor_qualifications": {
+        "sha256": "1dc7213cd6be532fd5ef6f0b06b8bd3db933171eedb1d27f58cb97853ea0732b",
+        "tag": "peq-rof2-2026-11-29-default-era"
       },
-      "reconstruction_limits": {
-        "experience": "The two follow-up quests use a fixed 1,768,176 normal XP estimate based on the reported period 2–3% at level 98. The value is the lower 2% of the local level 98-to-99 span of 88,408,832, rounded down. Halfling Trail normal XP remains pending original evidence. The parent achievement has no separate configured payout.",
-        "install": "Paired fresh-empty database and server runtime. Existing public releases and native client files remain separate.",
-        "scenes": "The ladder pose, authored dialogue, encounter timing and some placement and loot parameters are local reconstructions. Native scene evidence covers the verified public RoF2 route.",
-        "stock_appearance": "The tent uses a stock Xorbb variant chosen for its fit. Original per-placement tent variations are unverified. Revealed crystals use the stock Xorbb CRS shard. The stock zone does not import the Hydra Crystal actor used by the prior local candidate."
-      },
-      "scope": {
-        "achievement_completion_criteria": [
-          23242,
-          23243,
-          23244
-        ],
-        "achievement_id": 2075325,
-        "catalog_objectives": 47,
-        "client": "May 10, 2013 Rain of Fear 2",
-        "task_ids": [
-          3040474,
-          3040475,
-          3040476
-        ],
-        "zone": "Valley of King Xorbb public version 0"
-      }
+      "release": "Breeding Grounds Partisan and The Rise of the Ancients"
     },
-    "native_gameplay_acceptance": "RoF2 native Xorbb Partisan chain, three durable reward claims, shelter and crystal presentation, and Syrkl waves. See NATIVE-QUALIFICATIONS.json for exact scope.",
+    "native_gameplay_acceptance": "RoF2 native Breeding Grounds Partisan and one three-player authored Rise mission. See NATIVE-QUALIFICATIONS.json.",
     "payload_inventory": {
       "all_member_sha256_file": "SHA256SUMS",
-      "full_sql_bytes": 309439250,
+      "full_sql_bytes": 309481844,
       "housing_json_member_count": 331,
       "housing_json_prefix": "housing-runtime-content/",
       "housing_profile_bindings": "housing-runtime-content/PROFILE-BINDINGS.json",
       "housing_profile_bindings_sha256": "4d6c3533a882ce79ef790caa08a781a1994d56ac3d9c58a8459bb9e1ac9b73b2",
       "identical_SQL_and_Housing_bytes_required": true,
-      "payload_member_count": 557
+      "payload_member_count": 558
     },
     "preserved_mercenary_cohort_source_binding": {
       "SQL_sha256": "6ad8f950c178e9c1d84658387c521dc33695572fd8926c30a711aff44e50790f",
@@ -8830,15 +8890,15 @@
       "manifest_sha256": "78710b4716455c626cc62189cca8eacd252d2ce796adc018c0b4dd18657aace9",
       "source_base_commit": "c642eb178b8a0a9881812c2b3d3f188acb1217d8"
     },
-    "publication_parent_database_commit": "49435a986254cd8c02c6481a5df2ae7d5951ccec",
+    "publication_parent_database_commit": "b05bb932b73cf94286739c2e0c282fdd4c1400d2",
     "qualification_documents": [
       "NATIVE-QUALIFICATIONS.json",
       "CHANGELOG.md",
       "SOURCE-MANIFEST.json"
     ],
-    "release_tag": "peq-rof2-2026-11-29-default-era",
+    "release_tag": "peq-rof2-2026-12-02-breeding-ancients",
     "required_code_boundary": {
-      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages.",
+      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages.",
       "completed_actor_source_commit": "3ed26770e83e0881efadcfa93e382aff9fc626b9",
       "completed_mercenary_feature_commit": "5178edd73a4204f863b298fa9328e19205da5f56",
       "external_operator_resources": "Authenticated original RoF2 archives/maps and matching server quests/opcodes; generate fresh target shared memory normally."
@@ -8919,24 +8979,24 @@
       "BASE-VERGALID-R2-README.md": "3be6fe0bc5c6ba6a4608a43ea830b52d050aae69f89386dd57996df7c46aa2f0",
       "BASE-VERGALID-R2-SOURCE-CONTENT-BINDING.json": "5843bfb561555ee2906b79ec8a36575ddc1e345c5be6ed5f6d882ee256754f51",
       "BASE-VERGALID-R2-SOURCE-MANIFEST.json": "41bbe1aa648bc432a6f287fdb8171df78ac70684fd6c753f25b479f1d0d99b07",
-      "CANONICAL-SEED-COMPOSITION.json": "4492e06ff0da08b7bc32637f0a8b91fd1f3c83f154592ca2ab68509692929676",
-      "CHANGELOG.md": "7de8ab24e0ad8c2cfd543a78795b51d68224089682aa0252a86fbb00dc1bcdfc",
+      "CANONICAL-SEED-COMPOSITION.json": "1f58584a4cf455e05e363a89c58424e266f5f478364b497149929863fbe0b3fa",
+      "CHANGELOG.md": "7503c8eb2e071c010b724c5aef28b456badea1de136b8125fa286b74b2c6c276",
       "COMPLETED-RECIPE-UPDATES.json": "fdf459a6bef7e90351d3db5c983e30920205876a990aa144b5779a4c242d25e0",
-      "FRESH-INSTALL-VERIFICATION.json": "526ddafd02b0686744aafbef82c4ea54f9026cc87af024533455c173636402fb",
+      "FRESH-INSTALL-VERIFICATION.json": "f1cf8afffd265124b543b254464cad8f65b322fba5d3da5cc557aa2bc884aeac",
       "KITHICOR-STATIC-CONTENT.json": "5b043982b23b74f4f857724b6baf1ff0611bb88ce348f32f15f3f6230462ffc5",
       "MERCENARY86-100-CONTENT.json": "27a9d180e6a66320ae9877cd763341f6579d0a1a8a66ac6fc23c26fb9dc15c16",
-      "NATIVE-QUALIFICATIONS.json": "1dc7213cd6be532fd5ef6f0b06b8bd3db933171eedb1d27f58cb97853ea0732b",
-      "README.md": "24a2e543114fb5115bfabdd6bb368161fa302dac24015668161eb9a4cf84a4d3",
-      "SHA256SUMS": "e4068bdb3f4e326e46d59c3433a5a70f320f960c9c6501daf38241e15183c1c1",
+      "NATIVE-QUALIFICATIONS.json": "712004818e4659a117dc1b312638ebda73422c889adefc9408cc37aeb62a5fcf",
+      "README.md": "aca13258b9d41e0a41d91e62469090b0c7b4a2adf05443121f1715d545b5cd5e",
+      "SHA256SUMS": "c3222de5af224221b42372186dfe67f1d64437cda1856fd298950f88011ed254",
       "SOD-OCEANGREEN-CONTENT.json": "5a5757e1c4631af375b87b6c69794d9e72ebc8cc91c832144d8359bb2b5454c2",
-      "SOURCE-CONTENT-BINDING.json": "3f23c366df3ef3d136534b82002c76cc53bf0ebf7cfb28a0a60c9a1d8311419e",
-      "SOURCE-MANIFEST.json": "5df3501b3fe92d869be69be3bd8aad1ee508d35d3c265c5f4e2c27edee85c158",
+      "SOURCE-CONTENT-BINDING.json": "123a0529da73395f21b1285a841b305169c4ab4a50539d9aa02be15f81f4749f",
+      "SOURCE-MANIFEST.json": "9a00124239b83e8d1ac07a15fb68786c67ec36fd9a5d530b3f8edbeb5e957ce3",
       "TABLE-INVENTORY.json": "4b6bf5895d88556b7ce4ecb2bf44a55deef3b766782c5c93304ff688204ec36e",
       "VALIDATION.json": "f9da8bf1f8bc7ab959ca0bee13e9b4aaa47a530b3f6a46e5e429d85b3d522ff2",
       "VICTUAL-CLASS-FEATURE-DELTA.json": "1220253988a07ff5ef833759b947c33b4bcc56cad20195f94366cd510df7ffaf",
       "client-data/rof2/dbstr_us.append.txt": "71f93726675b66a45496e61f42994a691ab6663a326f92497627d37f6f42dfec",
       "client-data/rof2/spells_us.append.txt": "428a6b92ba8887c8d117746c2f9bc192a6429b7fd2c6c46438005442b351b7d6",
-      "full.sql": "ad4f410cf8e74d41eaf9de06d6a0d5b18d476c1f618e6d6a04db4bb309bd16dd",
+      "full.sql": "c5924fd7a31c7cab821d5f0e4291c9fdf050209318bd6ed7e57cdf9d10a0caf1",
       "migrations/001_offline_parcel_checkout.sql": "b330b22ed6971346f120d205fd93b4a3f67e5eb5a0ffc6cd5c85aa9a3f2a754a",
       "migrations/002_offline_trader_restart.sql": "84ba2b96fe0878056039bf3a1e08b79ad9bd5a887c77582c2024064e47414843",
       "migrations/10-MAY-SLAYER-CORE-ENABLE.sql": "09c1c0fd5a81e718d3d206e19d5d245de12ba777e22ffaa3bbb10a268d20c657",
@@ -9046,6 +9106,7 @@
       "migrations/rathe/RATHE-STATIC-CONTENT.json": "afc4b2a6bb98a02ef47e03cf56b6de12a312cbb99cba37ff6bc1b7d53e3bead6",
       "migrations/rathe/README.md": "ca296832726f905da0bcf2f015d2e1a614ab9bb9fee872d13c54b35e653d0c6a",
       "migrations/rathe/UPGRADE-CONTRACT.json": "e2f5502817d97f6d1fe668b5199256fc4d4383c688cef7b5f8af1601855ee746",
+      "migrations/rof2-breeding-ancients/BREEDING-ANCIENTS.sql": "991cb7404d1f4a4aaf11bebbb6ee5c38ccacb6c2647ae88b80b1a91ebc446bb2",
       "migrations/rof2-collections/00-ROF2-COLLECTIONS-CATALOG-AND-ARENA.sql": "1b05eb77b345b42e17b1eebc5904de2a757793175ab5aab406b99dc5eb0b9c47",
       "migrations/rof2-collections/10-ROF2-COLLECTIONS-GROUND.sql": "52b518fb93fd5589ea4d85459da63ffecba335ddd156bca537a39206d7af7cf3",
       "migrations/rof2-guild-banners/00-GUILD-BANNERS-PRELIMINARY.sql": "d12e906a8e64936cd928300452730f781c9456218b395e9a4c232b03d564a851",
@@ -9129,18 +9190,18 @@
         }
       }
     },
-    "source_commit": "3043f613b8a6b0a00bd0233564a39881cdd9712e",
+    "source_commit": "f8923fd78366e8f91bbc56231ff9f8de837e67a6",
     "source_commit_role": "Exact public PEQ database release commit. The server integration parent and CI checkout are pinned separately.",
     "source_repository": "nightstalker6669/EQEmu",
     "verification_basis": {
-      "base_full_sql_sha256": "3232c686b342b7e1a24c18313cfafd5410edda03392062a0206b591e93844b46",
-      "clean_install_qualification_sha256": "526ddafd02b0686744aafbef82c4ea54f9026cc87af024533455c173636402fb",
-      "full_sql_sha256": "ad4f410cf8e74d41eaf9de06d6a0d5b18d476c1f618e6d6a04db4bb309bd16dd",
+      "base_full_sql_sha256": "ad4f410cf8e74d41eaf9de06d6a0d5b18d476c1f618e6d6a04db4bb309bd16dd",
+      "full_sql_sha256": "c5924fd7a31c7cab821d5f0e4291c9fdf050209318bd6ed7e57cdf9d10a0caf1",
       "migration_member_count": 1,
-      "status": "Isolated clean installation using exact prior runtime and fresh SQL successor. Inherited native gameplay qualifications preserved."
+      "public_qualification_sha256": "712004818e4659a117dc1b312638ebda73422c889adefc9408cc37aeb62a5fcf",
+      "status": "Published r47 seed with one native-accepted guarded member."
     }
   },
-  "database_contract_sha256": "faa5892afe41f7beea52e8fd87abc9c36e384e486b3ca086d6132875a0530bb1",
+  "database_contract_sha256": "e8ffcf2f8f924aad2602d4379c9645eaac919c24449145f25cd6d2967aa174fd",
   "format": "eqemu-ci-runtime-release-inputs-v1",
   "future_updates": "Change these explicit committed source/asset/hash pins only after owner-reviewed sanitized releases/portable content are ready; never discover mutable Latest as an input.",
   "geometry_catalogs": [
@@ -9183,6 +9244,12 @@
       "ashengate/v21/default.lua": "c8cf02276089f431f6d15dd90dabf754889c9510d5ddad9548cbb8b933c94c9d",
       "ashengate/v21/player.lua": "10c8ba6e816d6437ce1218eb2f3085dc75bdd653a54c2ffb2709f73f67697e7a",
       "ashengate/v21/zone.lua": "e73772b7fce8a27380a8ffd3fa219067f70f1da4760876782407a9ebe67daad4",
+      "breedinggrounds/v0/757003.lua": "85983b9e9e2a91c9e7529bc66d5c1e042856e8f8f79d892de1f69623e35b0ee8",
+      "breedinggrounds/v0/757017.lua": "cc8aeb3079c3965b4f9039145b2541c29e102f0cfc8196d221a20d016b9b5f1d",
+      "breedinggrounds/v0/757035.lua": "3f1e5c3a40dfa56484614cbd3bf6be06a9a5e198342f37a710960d7051f6bfcc",
+      "breedinggrounds/v0/757047.lua": "ac9c0b18edb3ec1f643c50eabfdd4971a29cd3a2669ac64ddf31d687d787c1cc",
+      "breedinggrounds/v0/757053.lua": "5969e0ddff5acdbe83b512b6277d0464169976f2e13f07c4fb483114dc1c4a61",
+      "breedinggrounds/v21/757980.lua": "416f3de31b1c7ae8dceef463d4c58c32278b7e6d7dc9a5240e6647e5dcedd60f",
       "chelsithreborn/763960.lua": "c42f453ca9201eb5f56d4e96db9394151c74e8d0425289078220be826e35495b",
       "chelsithreborn/763961.lua": "8dc32833f9df6e13c9bc80293f8d4ef37d73f3f9c8053e087c5420fd33e3298b",
       "chelsithreborn/763962.lua": "8dc32833f9df6e13c9bc80293f8d4ef37d73f3f9c8053e087c5420fd33e3298b",

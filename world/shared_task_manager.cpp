@@ -1,5 +1,6 @@
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_admission.h"
+#include "common/breeding_ancients.h"
 #include "common/hot_group_missions.h"
 #include "common/sod_message_admission.h"
 #include "sod_original_transform_world.h"
@@ -249,6 +250,23 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			!requester || !requester->Server() || requester->Server()->GetZoneID() != prerequisite->zone ||
 			requester->Server()->GetInstanceID() != 0 ||
 			!HouseOfThuleGroup::HasEarnedTasks(*m_database, requested_character_id, prerequisite->required)) {
+			return;
+		}
+	}
+	if (BreedingAncients::Managed(requested_task_id)) {
+		const auto &templates = dynamic_zone_manager.GetTemplates();
+		const auto mission_template = templates.find(BreedingAncients::MissionTemplate);
+		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		if (requested_task_id != BreedingAncients::MissionTask || task.id != requested_task_id ||
+			task.type != TASK_TYPE_SHARED || task.dz_template_id != BreedingAncients::MissionTemplate ||
+			mission_template == templates.end() || mission_template->second.zone_id != BreedingAncients::ZoneID ||
+			mission_template->second.zone_version != BreedingAncients::Version ||
+			!npc_type_id || requested_character_id != request.leader_id || !requester || !requester->Server() ||
+			requester->Server()->GetZoneID() != BreedingAncients::ZoneID ||
+			requester->Server()->GetInstanceID() != 0 ||
+			request.group_type != SharedTaskRequestGroupType::Group ||
+			request.members.size() < 3 || request.members.size() > 6 ||
+			!BreedingAncients::HasEarnedRequest(*m_database, requested_task_id, requested_character_id)) {
 			return;
 		}
 	}

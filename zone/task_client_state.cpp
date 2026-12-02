@@ -1,6 +1,7 @@
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_travel.h"
 #include "common/dodh_longshadow_admission.h"
+#include "common/breeding_ancients.h"
 #include "common/hot_group_missions.h"
 #include "dodh_longshadow_source.h"
 #include "common/shared_core/dodh_longshadow_sources.h"
@@ -3848,6 +3849,20 @@ void ClientTaskState::AcceptNewTask(
 	if (!client->m_requesting_shared_task && !PorGroupAdmission::AllowsRequest(
 			*client, task_id, entity_list.GetNPCByID(npc_entity_id), zone)) return;
 	if (!client->m_requesting_shared_task) {
+		if (BreedingAncients::Managed(task_id)) {
+			auto* giver = entity_list.GetNPCByID(npc_entity_id);
+			const auto expected_type = task_id == BreedingAncients::MissionTask ? TaskType::Shared : TaskType::Quest;
+			if (task->type != expected_type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
+				!BreedingAncients::IsRequester(task_id, zone->GetZoneID(), zone->GetInstanceVersion(),
+					zone->GetInstanceID(), giver->GetNPCTypeID(), giver->GetSpawnPointID()) ||
+				!BreedingAncients::HasEarnedRequest(database, task_id, client->CharacterID())) {
+				return;
+			}
+			const auto distance = giver->CalculateDistance(client);
+			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+				return;
+			}
+		}
 		if (const auto *prerequisite = HouseOfThuleGroup::FindAuthoredPrerequisite(task_id)) {
 			auto *giver = entity_list.GetNPCByID(npc_entity_id);
 			const auto expected_type = HouseOfThuleGroup::IsSharedPrerequisite(task_id)
