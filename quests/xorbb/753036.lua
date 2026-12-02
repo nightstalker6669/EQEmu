@@ -1,4 +1,5 @@
 local rivervale = 3040493
+local return_mission = 3040494
 
 local function can_request_rivervale(client)
     if not client:HasCompletedAchievement(2075325) then
@@ -44,6 +45,38 @@ local function rivervale_say(e)
     end
 end
 
+local function return_say(e)
+    local client = e.other
+    if not client or not client.valid or eq.get_zone_id() ~= 753 or
+        eq.get_zone_instance_version() ~= 0 or eq.get_zone_instance_id() ~= 0 or
+        e.self:GetSpawnPointID() ~= 155845 then
+        return
+    end
+
+    local message = tostring(e.message or ''):lower()
+    local active = client:IsTaskActive(return_mission)
+    local earned = can_request_rivervale(client) and client:IsTaskCompleted(rivervale)
+    if message == "small" and not active then
+        if earned then
+            eq.task_selector({return_mission})
+        else
+            e.self:Say("Bring me word from the Rivervale courier first. The work for Brantun and Barleyburr must also be done.")
+        end
+    elseif message == "enter" and active then
+        if client:GetSharedTaskInstanceID(return_mission, 753, 22) ~= 0 then
+            client:MovePCDynamicZone(753, 22)
+        else
+            e.self:Say("Your group has no passage to the watch post.")
+        end
+    elseif message:match("^hail") then
+        if active then
+            e.self:Say("Say " .. eq.say_link("enter", false, "enter") .. " to reach the watch post.")
+        elseif earned then
+            e.self:Say("A " .. eq.say_link("small", false, "small") .. " party can get past the sentries along the ridge.")
+        end
+    end
+end
+
 -- Compose only with a reviewed predecessor; unknown callbacks need a merge.
 local previous_say=event_say
 function event_say(e)
@@ -51,6 +84,7 @@ function event_say(e)
  if previous_say then old=previous_say(e)end
  require('achievement_quest_xorbb').say(e)
  rivervale_say(e)
+ return_say(e)
  return old
 end
 

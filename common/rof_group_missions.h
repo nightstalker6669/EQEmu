@@ -4,42 +4,64 @@
 
 namespace RofGroupMissions {
 
-constexpr BreedingAncients::Mission Rivervale{
-	3040493, 920402, 753, 21, 753036, 155845, 753988, 304102394, 6
-};
+constexpr std::array<BreedingAncients::Mission, 3> XorbbMissions{{
+	{3040493, 920402, 753, 21, 753036, 155845, 753988, 304102394, 6},
+	{3040494, 920403, 753, 22, 753036, 155845, 753994, 304102410, 6},
+	{3040495, 920404, 753, 23, 753191, 156118, 753999, 304102415, 6}
+}};
+constexpr uint32_t RivervaleTask = XorbbMissions[0].task;
+constexpr uint32_t ReturnTask = XorbbMissions[1].task;
+constexpr uint32_t GemsTask = XorbbMissions[2].task;
+
+constexpr const BreedingAncients::Mission *FindXorbbMission(uint32_t task)
+{
+	for (const auto &mission : XorbbMissions) {
+		if (mission.task == task) {
+			return &mission;
+		}
+	}
+	return nullptr;
+}
 
 constexpr bool Managed(uint32_t task)
 {
-	return task == Rivervale.task || BreedingAncients::Managed(task);
+	return FindXorbbMission(task) || BreedingAncients::Managed(task);
 }
 
 constexpr const BreedingAncients::Mission *FindMission(uint32_t task)
 {
-	return task == Rivervale.task ? &Rivervale : BreedingAncients::FindMission(task);
+	const auto *mission = FindXorbbMission(task);
+	return mission ? mission : BreedingAncients::FindMission(task);
 }
 
 constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 {
-	return npc_type == Rivervale.chest_npc ? &Rivervale : BreedingAncients::FindChest(npc_type);
+	for (const auto &mission : XorbbMissions) {
+		if (mission.chest_npc == npc_type) {
+			return &mission;
+		}
+	}
+	return BreedingAncients::FindChest(npc_type);
 }
 
 constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint32_t instance,
 	uint32_t npc_type, uint32_t spawn)
 {
-	if (task != Rivervale.task) {
+	const auto *mission = FindXorbbMission(task);
+	if (!mission) {
 		return BreedingAncients::IsRequester(task, zone, version, instance, npc_type, spawn);
 	}
-	return zone == Rivervale.zone && version == 0 && instance == 0 &&
-		npc_type == Rivervale.requester_npc && spawn == Rivervale.requester_spawn;
+	return zone == mission->zone && version == 0 && instance == 0 &&
+		npc_type == mission->requester_npc && spawn == mission->requester_spawn;
 }
 
 inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
 {
-	if (task != Rivervale.task) {
+	if (!FindXorbbMission(task)) {
 		return BreedingAncients::HasEarnedRequest(db, task, character_id);
 	}
-	if (!character_id) {
-		return false;
+	if (!character_id || task == GemsTask) {
+		return character_id != 0;
 	}
 
 	auto earned = db.QueryDatabase(fmt::format(
@@ -48,7 +70,19 @@ inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
 		"(SELECT COUNT(DISTINCT t.taskid) FROM completed_tasks t WHERE t.charid = a.character_id "
 		"AND t.taskid IN (3040474,3040475,3040476) AND t.activityid = -1 AND t.completedtime > 0) = 3",
 		character_id), false);
-	return earned.Success() && earned.RowCount() == 1;
+	if (!earned.Success() || earned.RowCount() != 1) {
+		return false;
+	}
+	if (task != ReturnTask) {
+		return true;
+	}
+
+	auto rivervale = db.QueryDatabase(fmt::format(
+		"SELECT 1 FROM completed_shared_tasks st "
+		"JOIN completed_shared_task_members sm ON sm.shared_task_id = st.id "
+		"WHERE st.task_id = {} AND st.accepted_time IS NOT NULL AND st.completion_time >= st.accepted_time "
+		"AND sm.character_id = {} LIMIT 1", RivervaleTask, character_id), false);
+	return rivervale.Success() && rivervale.RowCount() == 1;
 }
 
 } // namespace RofGroupMissions

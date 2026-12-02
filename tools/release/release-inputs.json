@@ -5,13 +5,13 @@
       "Import full.sql into a fresh empty database with the matching runtime."
     ],
     "asset": {
-      "bytes": 38222312,
-      "name": "PEQ-RoF2-full-2026-12-02-battle-for-rivervale.zip",
-      "sha256": "cfb7a5c5fb4701e3151a46f47ccaaa9003a83368879afa85535716b57e7a2d6a",
-      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-battle-for-rivervale/PEQ-RoF2-full-2026-12-02-battle-for-rivervale.zip.sha256",
-      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-battle-for-rivervale/PEQ-RoF2-full-2026-12-02-battle-for-rivervale.zip"
+      "bytes": 38233599,
+      "name": "PEQ-RoF2-full-2026-12-02-xorbb-hero.zip",
+      "sha256": "552b614d984fe5960f0b707da9804ccd6c7498e9013a104ef3eeb8af8064f651",
+      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-xorbb-hero/PEQ-RoF2-full-2026-12-02-xorbb-hero.zip.sha256",
+      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-xorbb-hero/PEQ-RoF2-full-2026-12-02-xorbb-hero.zip"
     },
-    "base_database_release_tag": "peq-rof2-2026-12-02-zalikors-lair",
+    "base_database_release_tag": "peq-rof2-2026-12-02-battle-for-rivervale",
     "cohort_source_binding": {
       "breeding_ancients_native_source_files": [
         {
@@ -825,8 +825,8 @@
           "sha256": "b85ade47947e23f4667a534df7ef198dcae8e33fc8c91b689b7fa693d70aa353"
         }
       ],
-      "preserved_prior_binding": "b013a4265a680ddc22c0760e57c6aa6e76b05d32a5d23cc1d1163bb560d8016e",
-      "quest_projection_sha256": "860a3df9a5b898221374a6a2b0aba0a7cfd9b47db42a757e94c3a805dd46f565",
+      "preserved_prior_binding": "7fb387aeb5b48edb0a6eec1c71a6e30c0e201f4ff12d0d22490ac64b7b9f4b3e",
+      "quest_projection_sha256": "f7bc38202e6026773c203373583833cbb6781f8760eac5c8c8eb8b794b5c4a37",
       "quest_root": "quests",
       "release_native_source_files": [
         {
@@ -5354,11 +5354,11 @@
           "sha256": "aea833e637a9030ccd6ae8969b66704b0cae154e543694921a4a7973c384bfb0"
         },
         {
-          "bytes": 2148,
-          "git_blob": "dd88f2ea8e6c5bbb1431a0a03ba5856d6c2cd81b",
+          "bytes": 3542,
+          "git_blob": "10a3a3273542cd9e94f86a384819892d103bbc2f",
           "mode": "100644",
           "path": "xorbb/753036.lua",
-          "sha256": "c23b8160599f8946dafa5d796c1fe3b332a638d3d11e4e677eb170912f39e608"
+          "sha256": "4fd913a51b7b022470910d3b3ecf2094a80e3b46ce1765d4b491410f02362959"
         },
         {
           "bytes": 357,
@@ -5464,6 +5464,13 @@
           "mode": "100644",
           "path": "xorbb/753190.lua",
           "sha256": "5a1cde1017c6f686905d468594ac6487fe1be84e630f79d096c34cdb521af0b4"
+        },
+        {
+          "bytes": 1146,
+          "git_blob": "cfe1be83921f685c3e65978d39a05ce8355b660b",
+          "mode": "100644",
+          "path": "xorbb/753191.lua",
+          "sha256": "c18b005043b415afe3bb378dedfc208db7f4b9775cc3c25fb3fa9eddc03e08b0"
         },
         {
           "bytes": 133,
@@ -5590,6 +5597,20 @@
           "mode": "100644",
           "path": "xorbb/v21/753985.lua",
           "sha256": "a7add8e0a5c18200248f935c712193b2af74b28afc90167566e9737fce0090fd"
+        },
+        {
+          "bytes": 1071,
+          "git_blob": "de298ce5157875a6265e6e32d3ee57c416f32d00",
+          "mode": "100644",
+          "path": "xorbb/v22/753990.lua",
+          "sha256": "28c52193c5b1c56808b2e209f3c40290130769733c48f6787fcda4213b7ccb8f"
+        },
+        {
+          "bytes": 1088,
+          "git_blob": "aa3ef3d213849d034961c9cec86ba1454d463910",
+          "mode": "100644",
+          "path": "xorbb/v23/753995.lua",
+          "sha256": "bef03eede22e3364c5ce060774bccb4fbbb394743f3c72ce84700dc486db4b97"
         }
       ],
       "required_source_files": [
@@ -8827,11 +8848,11 @@
           "sha256": "b9aeb9a811965403d46966e22e342130986f45ffd68e3fbc008ad554fbe13020"
         },
         {
-          "bytes": 1740,
-          "git_blob": "63b2582fe7829de557f9bd02752aeb32c11895fe",
+          "bytes": 2885,
+          "git_blob": "92d2c60282651ffe9cda5383577d321dba9d43a0",
           "mode": "100644",
           "path": "common/rof_group_missions.h",
-          "sha256": "e7e9fd4ed3b9bd4b96519c7c47b5b1046186b1c8ba6ee2aafccfd01e5902ea9c"
+          "sha256": "8024467de16cb68dce48ed1b57979989fc17bc4c70bf6508db0b13e39da99a55"
         },
         {
           "bytes": 103104,
@@ -8869,7 +8890,16 @@
           "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
         }
       ],
-      "source_manifest_sha256": "8e519aaa208420bf7f07cbcc0bb7805b9e622b97d32cda0f21f405daf2e55446",
+      "source_manifest_sha256": "625a52bdf0953eeefcfe9d816d79ae83899939db5497c524c79995c919e313d6",
+      "xorbb_hero_native_source_files": [
+        {
+          "bytes": 2885,
+          "git_blob": "92d2c60282651ffe9cda5383577d321dba9d43a0",
+          "mode": "100644",
+          "path": "common/rof_group_missions.h",
+          "sha256": "8024467de16cb68dce48ed1b57979989fc17bc4c70bf6508db0b13e39da99a55"
+        }
+      ],
       "xorbb_partisan_native_source_files": [
         {
           "bytes": 36862,
@@ -8925,10 +8955,10 @@
       ]
     },
     "database_repository": "nightstalker6669/EQEmu-Database",
-    "database_source_capture_commit": "0c03d1f0472be3dc21f8f9fcadf286ea98587e41",
+    "database_source_capture_commit": "167f4f469ca15a233a61074cb23fda1920e2526d",
     "existing_volume_upgrade": {
       "delivery": "Separate guarded sibling asset on the database release.",
-      "from_release_tag": "peq-rof2-2026-12-02-zalikors-lair",
+      "from_release_tag": "peq-rof2-2026-12-02-battle-for-rivervale",
       "full_seed_replay": false,
       "supported": true
     },
@@ -8938,7 +8968,7 @@
       "assembled_with": "10.11.19",
       "base_tables": 504,
       "bots_version": 0,
-      "composition": "Published r49 seed followed by the verified Rivervale content member.",
+      "composition": "Published r50 seed followed by the verified combined Xorbb Hero content member.",
       "custom_version": 0,
       "empty_private_player_and_operation_tables_preserved": true,
       "full_dump_replaces_tables": true,
@@ -8953,33 +8983,33 @@
       "views": 1
     },
     "future_update_policy": "A futurematchedDBversion requires a separately validatedwholecohort sanitizedrelease and explicitcommitted source/tag/assetdigest pin; never silently mutableLatest/latestDB, partialrank/itemexports, or old945-only pin for newcohort. ActualCIfailure corrections gather allvisible errors in one batch.",
-    "matched_server_integration_parent": "60161ec1831d15045f46e64982d3edf7889c22b1",
+    "matched_server_integration_parent": "9b7e60661fb6678b5e73ed784599a89b1bb7a5a3",
     "native_acceptance_scope": {
-      "implementation_limits": "Project-authored encounter and dialogue on existing terrain. Seven documented gear identities and four Dreadmotes with local weights. Exact original regular XP, coin and AA values unverified. Other missions and optional achievements outside this release.",
+      "implementation_limits": "Original project-authored encounters and dialogue on retained Xorbb terrain. Existing qualified gear/mote identities and local weights. Exact original completion coin, AA and XP unverified and unset; optional challenges outside scope.",
       "native": {
-        "admission": "Unqualified ordinary group leader denied at stock Thistlebrush. Earned Partisan lead and regular party admitted via native request and go.",
-        "chest": "Early native Open refused. Valid Open yielded Rorce’s Spike of Frenzied Swings 132929 and Lesser Dreadmote 76551. The looter retained both items after relog. Repeat Open yielded nothing extra.",
-        "custody": "Ordinary return, camps and relogs verified all three. Four loose expired NoRent samples naturally removed on login. Prior Partisan, Rise and Zalikor history, inventory custody and rewards otherwise retained.",
-        "instance": "Existing Xorbb terrain 753/v21, one three-member shared occurrence with all seven saved objectives.",
-        "method": "Native client request, access, quest actions, loot and return. Dev QA staging and incidental combat accelerated by authorized QA tools.",
-        "reward": "First Hero component only on each member; two later required components and full Hero remained incomplete. Six-hour replay timer observed. Direct coin, AA and XP payouts unset."
+        "custody": "Six-hour replay timers and both archives, exact loot, all Hero credit persisted after ordinary public exits, camps and relog. Protected Xorbb Partisan and Rivervale archive/timers and prior history retained. No repeat grants. All fixtures normally offline.",
+        "encounters": "Seven real saved objectives for each of three members in both missions. Native cache early and repeat Open refused extra loot or progress. Find cache yielded Ear Pendant of the Pauper and Lesser Dreadmote. Return cache yielded Tail of Corpsehide and Greater Dreadmote.",
+        "find": "Unflagged-for-Partisan/Return requester accepted by Shimsham; completed in 753/v23. Bloodstone10019 and Star Ruby10032 on the intended guard corpses only; kills did not credit the Loot objectives.",
+        "hero": "Find-first verified sequences 1 and 3 with full Hero zero for all; after Return all three achieved complete Hero on real earned components.",
+        "method": "Actual native request, admission, progress, loot, exit and relog with authorized QA travel and combat pacing.",
+        "return": "Rivervale-only requester denied by Thistlebrush; true Partisan and Rivervale leader succeeded; completed in 753/v22."
       },
       "predecessor_qualifications": {
-        "sha256": "44138b4521650beee91b697502226d14bbe1600eae7770382adab082d38d7bd9",
-        "tag": "peq-rof2-2026-12-02-zalikors-lair"
+        "sha256": "2331a80c1a834115564e53b58ddd8956553e2b8cbb8018d59c07cf5db6e9b347",
+        "tag": "peq-rof2-2026-12-02-battle-for-rivervale"
       },
-      "release": "The Battle for Rivervale"
+      "release": "Xorbb Hero"
     },
-    "native_gameplay_acceptance": "RoF2 native Thistlebrush admission, seven authored Rivervale objectives, chest loot and first Hero component. See NATIVE-QUALIFICATIONS.json.",
+    "native_gameplay_acceptance": "RoF2 native access, objectives, cache and earned Hero checks for the two authored Xorbb missions. See NATIVE-QUALIFICATIONS.json.",
     "payload_inventory": {
       "all_member_sha256_file": "SHA256SUMS",
-      "full_sql_bytes": 309559421,
+      "full_sql_bytes": 309630358,
       "housing_json_member_count": 331,
       "housing_json_prefix": "housing-runtime-content/",
       "housing_profile_bindings": "housing-runtime-content/PROFILE-BINDINGS.json",
       "housing_profile_bindings_sha256": "4d6c3533a882ce79ef790caa08a781a1994d56ac3d9c58a8459bb9e1ac9b73b2",
       "identical_SQL_and_Housing_bytes_required": true,
-      "payload_member_count": 560
+      "payload_member_count": 561
     },
     "preserved_mercenary_cohort_source_binding": {
       "SQL_sha256": "6ad8f950c178e9c1d84658387c521dc33695572fd8926c30a711aff44e50790f",
@@ -8990,15 +9020,15 @@
       "manifest_sha256": "78710b4716455c626cc62189cca8eacd252d2ce796adc018c0b4dd18657aace9",
       "source_base_commit": "c642eb178b8a0a9881812c2b3d3f188acb1217d8"
     },
-    "publication_parent_database_commit": "0c03d1f0472be3dc21f8f9fcadf286ea98587e41",
+    "publication_parent_database_commit": "167f4f469ca15a233a61074cb23fda1920e2526d",
     "qualification_documents": [
       "NATIVE-QUALIFICATIONS.json",
       "CHANGELOG.md",
       "SOURCE-MANIFEST.json"
     ],
-    "release_tag": "peq-rof2-2026-12-02-battle-for-rivervale",
+    "release_tag": "peq-rof2-2026-12-02-xorbb-hero",
     "required_code_boundary": {
-      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages.",
+      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage.",
       "completed_actor_source_commit": "3ed26770e83e0881efadcfa93e382aff9fc626b9",
       "completed_mercenary_feature_commit": "5178edd73a4204f863b298fa9328e19205da5f56",
       "external_operator_resources": "Authenticated original RoF2 archives/maps and matching server quests/opcodes; generate fresh target shared memory normally."
@@ -9079,24 +9109,24 @@
       "BASE-VERGALID-R2-README.md": "3be6fe0bc5c6ba6a4608a43ea830b52d050aae69f89386dd57996df7c46aa2f0",
       "BASE-VERGALID-R2-SOURCE-CONTENT-BINDING.json": "5843bfb561555ee2906b79ec8a36575ddc1e345c5be6ed5f6d882ee256754f51",
       "BASE-VERGALID-R2-SOURCE-MANIFEST.json": "41bbe1aa648bc432a6f287fdb8171df78ac70684fd6c753f25b479f1d0d99b07",
-      "CANONICAL-SEED-COMPOSITION.json": "318d771eb538b577d74e90b8f98ce608e77444669c7f7035c8060485cbebdb03",
-      "CHANGELOG.md": "2138ff01dbec5409c1b2f6fbc755dba094d83114a094b3f041b76294f6f29dbd",
+      "CANONICAL-SEED-COMPOSITION.json": "5e981b6943da4664180a0510b97e7b90cb424d7a3fe3421fa7f57de1e0f85cc6",
+      "CHANGELOG.md": "d76e965058b111e879c64b9e47288860b5fb9a63516904873a36e8471a3b66ce",
       "COMPLETED-RECIPE-UPDATES.json": "fdf459a6bef7e90351d3db5c983e30920205876a990aa144b5779a4c242d25e0",
-      "FRESH-INSTALL-VERIFICATION.json": "f143d4800399fd41fa97e71b8780a93b96a49c2a2cff943c6b9295396c075a2e",
+      "FRESH-INSTALL-VERIFICATION.json": "9c6db26682a7b5afbb6b31fc30f3d96d83d792d5114375ec29251d32e3e81459",
       "KITHICOR-STATIC-CONTENT.json": "5b043982b23b74f4f857724b6baf1ff0611bb88ce348f32f15f3f6230462ffc5",
       "MERCENARY86-100-CONTENT.json": "27a9d180e6a66320ae9877cd763341f6579d0a1a8a66ac6fc23c26fb9dc15c16",
-      "NATIVE-QUALIFICATIONS.json": "2331a80c1a834115564e53b58ddd8956553e2b8cbb8018d59c07cf5db6e9b347",
-      "README.md": "85608991b92a536281712a85a696eb304bec8b7d8050f5b28785e646a2911bfa",
-      "SHA256SUMS": "1ae133909ef66491df5d19a7aadacabdf42cb78e3552d86e94c8a0418c83c3f4",
+      "NATIVE-QUALIFICATIONS.json": "aa17e2380033b7d66104060b67b3846d09b31364384cee18f454adbe1b18115f",
+      "README.md": "2c29d21c1eb3a00aaf30b86d980499c1b96fcc03403ec530057bf98cf05849b6",
+      "SHA256SUMS": "0f1e1ab34291f84c11239e8dc9430ae4f25ae24e0ef29478b154c74e055642a9",
       "SOD-OCEANGREEN-CONTENT.json": "5a5757e1c4631af375b87b6c69794d9e72ebc8cc91c832144d8359bb2b5454c2",
-      "SOURCE-CONTENT-BINDING.json": "7fb387aeb5b48edb0a6eec1c71a6e30c0e201f4ff12d0d22490ac64b7b9f4b3e",
-      "SOURCE-MANIFEST.json": "8e519aaa208420bf7f07cbcc0bb7805b9e622b97d32cda0f21f405daf2e55446",
+      "SOURCE-CONTENT-BINDING.json": "3fe64a3df5fc20f8fd846a6995241c20089ce385ab71869d950b23afc3a5c7eb",
+      "SOURCE-MANIFEST.json": "625a52bdf0953eeefcfe9d816d79ae83899939db5497c524c79995c919e313d6",
       "TABLE-INVENTORY.json": "4b6bf5895d88556b7ce4ecb2bf44a55deef3b766782c5c93304ff688204ec36e",
       "VALIDATION.json": "f9da8bf1f8bc7ab959ca0bee13e9b4aaa47a530b3f6a46e5e429d85b3d522ff2",
       "VICTUAL-CLASS-FEATURE-DELTA.json": "1220253988a07ff5ef833759b947c33b4bcc56cad20195f94366cd510df7ffaf",
       "client-data/rof2/dbstr_us.append.txt": "71f93726675b66a45496e61f42994a691ab6663a326f92497627d37f6f42dfec",
       "client-data/rof2/spells_us.append.txt": "428a6b92ba8887c8d117746c2f9bc192a6429b7fd2c6c46438005442b351b7d6",
-      "full.sql": "dd2fdeb52656b6f2c63b16aae605925aa4012ea24294160268469c60bc6dbc46",
+      "full.sql": "30e365cd529b61670c14f4a1de5c3c41fd38b258ab2e8cd9280ce5c2051953c9",
       "migrations/001_offline_parcel_checkout.sql": "b330b22ed6971346f120d205fd93b4a3f67e5eb5a0ffc6cd5c85aa9a3f2a754a",
       "migrations/002_offline_trader_restart.sql": "84ba2b96fe0878056039bf3a1e08b79ad9bd5a887c77582c2024064e47414843",
       "migrations/10-MAY-SLAYER-CORE-ENABLE.sql": "09c1c0fd5a81e718d3d206e19d5d245de12ba777e22ffaa3bbb10a268d20c657",
@@ -9223,6 +9253,7 @@
       "migrations/rof2-may-collections/90-MAY-PUBLIC-ZONE-ACCESS-CONTINUATION.sql": "8d04db60da92dff5619c622c1fe021120bcf830f9669fd93f40767d47d5c404d",
       "migrations/rof2-may-collections/95-MAY-PUBLIC-THEATER-ADMISSION.sql": "670fe10e1a83a94d46c0d377a7d443e722f5eb983fc408232cafd1f0aa66a39f",
       "migrations/rof2-rivervale/RIVERVALE.sql": "988c16b7b28eed3f71ab582c9e424f8501c44141d701f18cff2c73130660120f",
+      "migrations/rof2-xorbb-hero/XORBB-HERO.sql": "781d254aa1bdd38e46705d86fc66be6d19344c5b9e8fd804634e0f75d9e6bbb7",
       "migrations/rof2-zalikor/ZALIKOR.sql": "bf6808cbd36e2c2f58f838b0480ca873498750dd3ec28283f666fbe552c33ec6",
       "migrations/tss-ashengate-wings/00-ASHENGATE-PROGRESSION-SCHEMA.sql": "642f29406bdf2cbd2dd98f327a877f12052f0ab09348ea5d00482cc1120c6629",
       "migrations/tss-ashengate-wings/10-ASHENGATE-VERGALID-SIDE-TASKS.sql": "91409c0f070cdea6951f39c9ecbbb1be2c2293138fa8b348adfa6034de9264ba",
@@ -9292,18 +9323,18 @@
         }
       }
     },
-    "source_commit": "167f4f469ca15a233a61074cb23fda1920e2526d",
+    "source_commit": "70349894efae062488e693dbe6d3b3626c172c13",
     "source_commit_role": "Exact public PEQ database release commit. The server integration parent and CI checkout are pinned separately.",
     "source_repository": "nightstalker6669/EQEmu",
     "verification_basis": {
-      "base_full_sql_sha256": "033ae302ccb45364cd3f4bf038d9b13401f656b4f807f19cbe0f739ef8ae3b90",
-      "full_sql_sha256": "dd2fdeb52656b6f2c63b16aae605925aa4012ea24294160268469c60bc6dbc46",
+      "base_full_sql_sha256": "dd2fdeb52656b6f2c63b16aae605925aa4012ea24294160268469c60bc6dbc46",
+      "full_sql_sha256": "30e365cd529b61670c14f4a1de5c3c41fd38b258ab2e8cd9280ce5c2051953c9",
       "migration_member_count": 1,
-      "public_qualification_sha256": "2331a80c1a834115564e53b58ddd8956553e2b8cbb8018d59c07cf5db6e9b347",
-      "status": "Published r49 seed with one native-accepted guarded member."
+      "public_qualification_sha256": "aa17e2380033b7d66104060b67b3846d09b31364384cee18f454adbe1b18115f",
+      "status": "Published r50 seed with one native-accepted guarded member."
     }
   },
-  "database_contract_sha256": "50f77ebee014db2afd7a7efdb7f4250e76a56825cda7d2ccd348b66277b8db1c",
+  "database_contract_sha256": "07b70b0c17a41186ada201231ebb0912b8c9a1bc7e638d3d8c77644c10068cf3",
   "format": "eqemu-ci-runtime-release-inputs-v1",
   "future_updates": "Change these explicit committed source/asset/hash pins only after owner-reviewed sanitized releases/portable content are ready; never discover mutable Latest as an input.",
   "geometry_catalogs": [
@@ -9885,7 +9916,7 @@
       "westkorlachc/v6/encounters/rof2_dodh_widdlethorpe_scene.lua": "5c0f6faf470bc156e3851a42f35d12f0ac394431a67a95d4544342aaa5a51abb",
       "westkorlachc/v6/player.lua": "2884413f1b2c56c75dc9aa3fc9c3a51eb64f908685b747a06ad607821d3c5755",
       "westkorlachc/v6/zone.lua": "aea833e637a9030ccd6ae8969b66704b0cae154e543694921a4a7973c384bfb0",
-      "xorbb/753036.lua": "c23b8160599f8946dafa5d796c1fe3b332a638d3d11e4e677eb170912f39e608",
+      "xorbb/753036.lua": "4fd913a51b7b022470910d3b3ecf2094a80e3b46ce1765d4b491410f02362959",
       "xorbb/753051.lua": "9dff386ea569b0e2fee5bacee84c30ba9bad91bfdb19f3ea0614d6fdc3e13884",
       "xorbb/753081.lua": "2803c654bceb89e510b29f5dbbeb75e6fc7f4162607f420f1320e382d426a933",
       "xorbb/753086.lua": "0afaea9a699a32ec5c707430cdc6ebb4ec72d8655358d8fd2c1ee369d82a6d85",
@@ -9901,6 +9932,7 @@
       "xorbb/753179.lua": "5a1cde1017c6f686905d468594ac6487fe1be84e630f79d096c34cdb521af0b4",
       "xorbb/753182.lua": "5a1cde1017c6f686905d468594ac6487fe1be84e630f79d096c34cdb521af0b4",
       "xorbb/753190.lua": "5a1cde1017c6f686905d468594ac6487fe1be84e630f79d096c34cdb521af0b4",
+      "xorbb/753191.lua": "c18b005043b415afe3bb378dedfc208db7f4b9775cc3c25fb3fa9eddc03e08b0",
       "xorbb/753197.lua": "5a1cde1017c6f686905d468594ac6487fe1be84e630f79d096c34cdb521af0b4",
       "xorbb/753203.lua": "66fbf0b951e8aca9dfd10bbc7b6385a00cc98bae8a8afbc7c672ceb8ffade17e",
       "xorbb/753204.lua": "66fbf0b951e8aca9dfd10bbc7b6385a00cc98bae8a8afbc7c672ceb8ffade17e",
@@ -9918,7 +9950,9 @@
       "xorbb/753902.lua": "d62685da4ccf444be7e0bbc698204f6d4083a20c33ddb6401e63b33fd3387f08",
       "xorbb/753903.lua": "1e5328f0263855ab5148554786af22e45e64aaef5148b4e1a550223f10a88a9c",
       "xorbb/player_v0.lua": "adcfeaab245d83785ab0a67b0b6e951f318328b14b0d47e55bf5de98d3088583",
-      "xorbb/v21/753985.lua": "a7add8e0a5c18200248f935c712193b2af74b28afc90167566e9737fce0090fd"
+      "xorbb/v21/753985.lua": "a7add8e0a5c18200248f935c712193b2af74b28afc90167566e9737fce0090fd",
+      "xorbb/v22/753990.lua": "28c52193c5b1c56808b2e209f3c40290130769733c48f6787fcda4213b7ccb8f",
+      "xorbb/v23/753995.lua": "bef03eede22e3364c5ce060774bccb4fbbb394743f3c72ce84700dc486db4b97"
     },
     "root": "quests"
   },
