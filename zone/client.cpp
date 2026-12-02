@@ -5824,15 +5824,15 @@ void Client::SendRespawnBinds()
 void Client::HandleLDoNOpen(NPC *target)
 {
 	const auto *hot_chest = target ? HouseOfThuleGroup::FindChest(target->GetNPCTypeID()) : nullptr;
-	const bool breeding_chest = target && target->GetNPCTypeID() == BreedingAncients::ChestNPC;
+	const auto *breeding_chest = target ? BreedingAncients::FindChest(target->GetNPCTypeID()) : nullptr;
 	if (breeding_chest) {
 		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
-		if (target->GetSpawnPointID() != BreedingAncients::ChestSpawn || !zone || !dz ||
+		if (target->GetSpawnPointID() != breeding_chest->chest_spawn || !zone || !dz ||
 			!zone->GetInstanceID() || !zone->IsZone(BreedingAncients::ZoneID, dz->GetInstanceID()) ||
-			zone->GetInstanceVersion() != BreedingAncients::Version || GetSharedTaskId() <= 0 ||
+			zone->GetInstanceVersion() != breeding_chest->version || GetSharedTaskId() <= 0 ||
 			dz->GetType() != DynamicZoneType::Mission || dz->IsExpired() ||
 			!dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
-			!IsTaskActivityActive(BreedingAncients::MissionTask, BreedingAncients::ChestActivity)) {
+			!IsTaskActivityActive(breeding_chest->task, breeding_chest->chest_activity)) {
 			return;
 		}
 	}
@@ -5978,7 +5978,7 @@ void Client::HandleLDoNOpen(NPC *target)
 					UpdateTaskActivity(hot_chest->task, hot_chest->activity, 1);
 				}
 				if (breeding_chest) {
-					UpdateTaskActivity(BreedingAncients::MissionTask, BreedingAncients::ChestActivity, 1);
+					UpdateTaskActivity(breeding_chest->task, breeding_chest->chest_activity, 1);
 				}
 			}
 		}

@@ -23,11 +23,49 @@ constexpr uint32_t GlimkarSpawn = 152300;
 constexpr uint32_t ChestNPC = 757984;
 constexpr uint32_t ChestSpawn = 304102370;
 constexpr int ChestActivity = 6;
+constexpr uint32_t ZalikorTask = 3040492;
+
+struct Mission {
+	uint32_t task;
+	uint32_t dz_template;
+	uint32_t version;
+	uint32_t requester_npc;
+	uint32_t requester_spawn;
+	uint32_t chest_npc;
+	uint32_t chest_spawn;
+	int chest_activity;
+};
+
+constexpr std::array<Mission, 2> Missions{{
+	{MissionTask, MissionTemplate, Version, GlimkarNPC, GlimkarSpawn, ChestNPC, ChestSpawn, ChestActivity},
+	{ZalikorTask, 920401, 22, 757047, 152281, 757989, 304102382, 6}
+}};
+
+constexpr const Mission *FindMission(uint32_t task)
+{
+	for (const auto &mission : Missions) {
+		if (mission.task == task) {
+			return &mission;
+		}
+	}
+	return nullptr;
+}
+
+constexpr const Mission *FindChest(uint32_t npc_type)
+{
+	for (const auto &mission : Missions) {
+		if (mission.chest_npc == npc_type) {
+			return &mission;
+		}
+	}
+	return nullptr;
+}
+
 constexpr std::array<uint32_t, 3> PersonalTasks{RescueTask, SurveyTask, BaitTask};
 
 constexpr bool Managed(uint32_t task)
 {
-	return task >= RescueTask && task <= MissionTask;
+	return task >= RescueTask && task <= ZalikorTask;
 }
 
 constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint32_t instance,
@@ -36,9 +74,10 @@ constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint3
 	if (!Managed(task) || zone != ZoneID || version != 0 || instance != 0) {
 		return false;
 	}
-	return task == MissionTask
-		? npc_type == GlimkarNPC && spawn == GlimkarSpawn
-		: npc_type == SukarNPC && spawn == SukarSpawn;
+	if (const auto *mission = FindMission(task)) {
+		return npc_type == mission->requester_npc && spawn == mission->requester_spawn;
+	}
+	return npc_type == SukarNPC && spawn == SukarSpawn;
 }
 
 inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
@@ -46,7 +85,8 @@ inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
 	if (!Managed(task) || !character_id) {
 		return false;
 	}
-	const std::vector<uint32_t> required(PersonalTasks.begin(), PersonalTasks.begin() + (task - RescueTask));
+	const auto end = FindMission(task) ? PersonalTasks.end() : PersonalTasks.begin() + (task - RescueTask);
+	const std::vector<uint32_t> required(PersonalTasks.begin(), end);
 	if (required.empty()) {
 		return true;
 	}
@@ -55,8 +95,19 @@ inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
 		"SELECT COUNT(DISTINCT taskid) FROM completed_tasks WHERE charid = {} "
 		"AND activityid = -1 AND completedtime > 0 AND taskid IN ({})",
 		character_id, Strings::Join(required, ",")), false);
-	return completion.Success() && completion.RowCount() == 1 &&
-		SharedTaskAdmission::Number(completion.begin()[0]) == required.size();
+	if (!completion.Success() || completion.RowCount() != 1 ||
+		SharedTaskAdmission::Number(completion.begin()[0]) != required.size()) {
+		return false;
+	}
+	if (task != ZalikorTask) {
+		return true;
+	}
+	auto rise = db.QueryDatabase(fmt::format(
+		"SELECT 1 FROM completed_shared_tasks st "
+		"JOIN completed_shared_task_members m ON m.shared_task_id = st.id "
+		"WHERE st.task_id = {} AND st.accepted_time IS NOT NULL AND st.completion_time >= st.accepted_time "
+		"AND m.character_id = {} LIMIT 1", MissionTask, character_id), false);
+	return rise.Success() && rise.RowCount() == 1;
 }
 
 } // namespace BreedingAncients

@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r47-a1-d7ac36f9b3a6 -->
+<!-- previous-release: rof2-ci-r48-a1-7c71fdd3191e -->
 
-- Added three Breeding Grounds Partisan quests from Foreman Sukar: A Chilling Rescue, Treading Lightly, and Eggs as Bait. Completing all three earns Partisan credit and unlocks the group mission for the group leader.
-- Added The Rise of the Ancients, a project-authored group mission in a separate Breeding Grounds instance, with a six-hour replay lockout, a completion reward, and a cache containing one gear item and one Dreadmote.
-- Added completion credit for The Rise of the Ancients toward the Hero achievement.
+- Added Zalikor’s Lair, a project-authored Breeding Grounds group mission from Eyska. The group leader must finish Foreman Sukar’s three Partisan quests and The Rise of the Ancients before requesting it.
+- Added seven mission objectives and a cache that opens after the required objectives are complete. Completion awards 150 platinum and 2 AA per eligible member and starts a six-hour replay lockout.
+- Added Zalikor’s Lair completion credit toward the Breeding Grounds Hero achievement.

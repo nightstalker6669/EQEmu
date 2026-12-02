@@ -1187,7 +1187,7 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 		return false;
 	}
 	if (BreedingAncients::Managed(task_id) &&
-		(task_id != BreedingAncients::MissionTask || request.group_type != SharedTaskRequestGroupType::Group ||
+		(!BreedingAncients::FindMission(task_id) || request.group_type != SharedTaskRequestGroupType::Group ||
 		 request.members.size() < 3 || request.members.size() > 6 ||
 		 !BreedingAncients::HasEarnedRequest(database, task_id, request.leader_id))) {
 		return false;

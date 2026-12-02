@@ -3851,7 +3851,7 @@ void ClientTaskState::AcceptNewTask(
 	if (!client->m_requesting_shared_task) {
 		if (BreedingAncients::Managed(task_id)) {
 			auto* giver = entity_list.GetNPCByID(npc_entity_id);
-			const auto expected_type = task_id == BreedingAncients::MissionTask ? TaskType::Shared : TaskType::Quest;
+			const auto expected_type = BreedingAncients::FindMission(task_id) ? TaskType::Shared : TaskType::Quest;
 			if (task->type != expected_type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
 				!BreedingAncients::IsRequester(task_id, zone->GetZoneID(), zone->GetInstanceVersion(),
 					zone->GetInstanceID(), giver->GetNPCTypeID(), giver->GetSpawnPointID()) ||

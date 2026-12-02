@@ -255,12 +255,16 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 	}
 	if (BreedingAncients::Managed(requested_task_id)) {
 		const auto &templates = dynamic_zone_manager.GetTemplates();
-		const auto mission_template = templates.find(BreedingAncients::MissionTemplate);
+		const auto *mission = BreedingAncients::FindMission(requested_task_id);
+		if (!mission) {
+			return;
+		}
+		const auto mission_template = templates.find(mission->dz_template);
 		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
-		if (requested_task_id != BreedingAncients::MissionTask || task.id != requested_task_id ||
-			task.type != TASK_TYPE_SHARED || task.dz_template_id != BreedingAncients::MissionTemplate ||
+		if (task.id != requested_task_id ||
+			task.type != TASK_TYPE_SHARED || task.dz_template_id != mission->dz_template ||
 			mission_template == templates.end() || mission_template->second.zone_id != BreedingAncients::ZoneID ||
-			mission_template->second.zone_version != BreedingAncients::Version ||
+			mission_template->second.zone_version != mission->version ||
 			!npc_type_id || requested_character_id != request.leader_id || !requester || !requester->Server() ||
 			requester->Server()->GetZoneID() != BreedingAncients::ZoneID ||
 			requester->Server()->GetInstanceID() != 0 ||

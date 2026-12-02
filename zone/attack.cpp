@@ -2456,7 +2456,7 @@ bool NPC::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 }
 
 void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType attack_skill, bool avoidable, int8 buffslot, bool iBuffTic, eSpecialAttacks special) {
-	if (GetNPCTypeID() == BreedingAncients::ChestNPC ||
+	if (BreedingAncients::FindChest(GetNPCTypeID()) ||
 		HouseOfThuleGroup::FindChest(GetNPCTypeID()) || BoundDestructibles::IsBlocked(this)) {
 		return;
 	}
@@ -2498,7 +2498,7 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 
 bool NPC::Death(Mob* killer_mob, int64 damage, int32 spell, EQ::skills::SkillType attack_skill, KilledByTypes killed_by, bool is_buff_tic)
 {
-	if ((GetNPCTypeID() == BreedingAncients::ChestNPC || HouseOfThuleGroup::FindChest(GetNPCTypeID())) &&
+	if ((BreedingAncients::FindChest(GetNPCTypeID()) || HouseOfThuleGroup::FindChest(GetNPCTypeID())) &&
 		!DodhCocoonOpen::ScopedOpen::Matches(this, killer_mob)) {
 		return false;
 	}
