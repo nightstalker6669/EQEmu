@@ -673,6 +673,17 @@ The fieldwork, dialogue, encounters, and loot weights are project-authored. QA a
 
 </details>
 
+<details>
+<summary>Grelleth’s Palace — Partisan and Hero in r54</summary>
+
+Reena’s six shared Partisan tasks are **Rise of the Swinetor**, **Dirty Tactics**, **Double Trouble**, **Halt of Decay**, **Raw Aggression**, and **The Art of War**. Ain offers **The Machinations of Kotul** and **The Queen’s Decree** as the two Hero missions. A three-player May 2013 RoF2 group used the ordinary Shard’s Landing portal and completed all eight tasks and their 43 objectives. Native checks covered earned admission, early cache denial, loot, six-hour mission replay timers, and Hero credit that persisted after relog.
+
+The group received 1,200 platinum per member across the chain. Double Trouble’s cash reward and regular XP remain unset, and the release makes no separate AA award claim. Fieldwork, dialogue, and encounters are project-authored, and cache weights are local. QA assisted travel and combat. Optional challenges and the raid are outside this release.
+
+[Server r54](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r54-a1-fa570755c390) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-grelleths-palace) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/071580667d3ab922e2ede7e6960d7db11a17b89e/releases/peq-rof2-2026-12-02-grelleths-palace/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
