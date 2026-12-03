@@ -2,6 +2,7 @@
 
 #include "breeding_ancients.h"
 #include "evantil_progression.h"
+#include "grelleth_progression.h"
 
 namespace RofGroupMissions {
 
@@ -41,6 +42,9 @@ constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 		if (mission.chest_npc == npc_type) {
 			return &mission;
 		}
+	}
+	if (const auto *grelleth = GrellethProgression::FindChest(npc_type)) {
+		return grelleth;
 	}
 	const auto *evantil = EvantilProgression::FindChest(npc_type);
 	return evantil ? evantil : BreedingAncients::FindChest(npc_type);

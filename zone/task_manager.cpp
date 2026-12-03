@@ -1194,6 +1194,11 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 		 !EvantilProgression::HasEarnedRequest(database, task_id, request.leader_id))) {
 		return false;
 	}
+	if (GrellethProgression::FindRequester(task_id) &&
+		(!GrellethProgression::AllowsRoster(task_id, request) ||
+		 !GrellethProgression::HasEarnedRequest(database, task_id, request.leader_id))) {
+		return false;
+	}
 	if (RofGroupMissions::Managed(task_id) &&
 		(!RofGroupMissions::FindMission(task_id) || request.group_type != SharedTaskRequestGroupType::Group ||
 		 request.members.size() < 3 || request.members.size() > 6 ||

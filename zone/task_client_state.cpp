@@ -3863,6 +3863,20 @@ void ClientTaskState::AcceptNewTask(
 				return;
 			}
 		}
+		if (const auto *requester = GrellethProgression::FindRequester(task_id)) {
+			auto *giver = entity_list.GetNPCByID(npc_entity_id);
+			if (task->type != TaskType::Shared || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
+				zone->GetZoneID() != GrellethProgression::Zone || zone->GetInstanceID() != 0 ||
+				zone->GetInstanceVersion() != 0 || giver->GetNPCTypeID() != requester->npc ||
+				giver->GetSpawnPointID() != requester->spawn ||
+				!GrellethProgression::HasEarnedRequest(database, task_id, client->CharacterID())) {
+				return;
+			}
+			const auto distance = giver->CalculateDistance(client);
+			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+				return;
+			}
+		}
 		if (RofGroupMissions::Managed(task_id)) {
 			auto* giver = entity_list.GetNPCByID(npc_entity_id);
 			const auto expected_type = RofGroupMissions::FindMission(task_id) ? TaskType::Shared : TaskType::Quest;

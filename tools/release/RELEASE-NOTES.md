@@ -1,5 +1,4 @@
-<!-- previous-release: rof2-ci-r52-a1-9bb972073981 -->
+<!-- previous-release: rof2-ci-r53-a1-efafbf284b81 -->
 
-- Added Evantil's Partisan chain: Fun with Fungus, What a Mess, Forbidden Fruit, and Searching for a Cure, with earned offers, objective credit, and Partisan achievement progress.
-- Added the Fear Not and Heart of the Oak group missions with earned admission, reward caches, six-hour replay timers, and Hero of Evantil achievement progress.
-- Added the quest dialogue, fieldwork, and mission encounters for the Evantil chain, including Yioan in Beasts’ Domain.
+- Added six shared Grelleth’s Palace Partisan tasks from Reena: Rise of the Swinetor, Dirty Tactics, Double Trouble, Halt of Decay, Raw Aggression, and The Art of War.
+- Added The Machinations of Kotul and The Queen’s Decree, two group missions from Ain with earned admission, caches, six-hour replay timers, and Hero of Grelleth’s Palace achievement progress.
