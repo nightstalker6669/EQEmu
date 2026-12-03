@@ -684,6 +684,19 @@ The group received 1,200 platinum per member across the chain. Double Trouble’
 
 </details>
 
+<details>
+<summary>Chapterhouse of the Fallen — Partisan and Hero in r55</summary>
+
+**Infiltrating the Burning Dead**, **Operation**, and **Dead Gnomes Tell No Tales... Or Do They?** form the Partisan chain. **Undead Maintenance**, **Breaking Bones**, and **Organ Trail** provide required credit for Infiltrating. Native QA verified the existing Chapterhouse portal from Shard’s Landing, the Burning Dead disguise gate, completion of all six personal tasks, the Operation item, and persistence of the issued robe.
+
+Holy Defender Ioris offers **Run, You Fools!** and **A Matter of Life and Death**. A three-player May 2013 RoF2 group verified the earned request and entry gates, 40 objectives across the full batch, gated caches, ordinary mission exits, six-hour replay timers, and Hero credit that persisted after relog.
+
+The dialogue, fieldwork, encounters, and loot weights are project-authored. QA assisted positioning and combat. The test used the ordinary Chapterhouse portal after staging at Shard’s Landing because the inherited Grelleth return portal failed during setup. Regular XP, fixed AA, child-task payouts, optional challenges, and the raid remain outside the verified scope.
+
+[Server r55](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r55-a1-0fa5f8174e3b) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-03-chapterhouse-of-the-fallen) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/14258600711e303fc7c62bf5dc619cefd53cc791/releases/peq-rof2-2026-12-03-chapterhouse-of-the-fallen/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
