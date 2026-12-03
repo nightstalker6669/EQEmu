@@ -697,6 +697,21 @@ The dialogue, fieldwork, encounters, and loot weights are project-authored. QA a
 
 </details>
 
+<details>
+<summary>May 2013 Rain of Fear — Six-zone Partisan and Hero progression in r56</summary>
+
+The release adds 29 tasks across Chelsith Reborn, Plane of Shadow, Shard’s Landing, East Wastes: Zeixshi-Kar’s Awakening, Kael Drakkel: The King’s Madness, and Crystal Caverns: Fragment of Fear. It adds 17 Partisan tasks and two Hero missions per zone. Shard’s Landing retains its existing Partisan progress. Sleepless Nights also accepts completion of the six main tasks recorded in the period walkthrough. Dispelling the Shadows requires the Plane of Shadow chain and Breaking the Seal, plus Champions of the People and The Return of King Xorbb.
+
+**Aggregate achievements.** Lesser Hero uses its nine existing zone Hero prerequisites. Hero of the Shadow of Fear uses the existing Chelsith Reborn and Plane of Shadow Hero prerequisites. Two testers earned Lesser Hero. A third remained incomplete without all required prior Hero credit. All three earned Hero of the Shadow of Fear after completing both qualifying zone Hero achievements.
+
+**Implementation scope.** The encounters, dialogue, surveys, and placements are project-authored. In Kael, a qualifying Frost Giant Commoner kill can earn enough Dragon Death Keep merit for the mission gate, with a bounded award that stops at eligibility. East Wastes uses the existing dormant fear crystal as an entry route after assignment, with spoken entry still available. The original click actor is unconfirmed. Cash is configured for 21 tasks. The other eight cash awards, numeric regular XP, and fixed AA are unset. Cache gear and Dreadmotes use named catalog items with local weights. Raids, Mercenary progression, optional challenges, and July Heart of Fear are outside scope.
+
+May RoF2 testing covered all 29 tasks and 144 objectives across 13 personal quests, four public shared quests, and 12 group missions. It verified earned admission, six-hour replay timers, both bonus progression items, and saved outcomes after relog. QA verified ordinary East Wastes and Crystal Caverns crossings during this pass. Chelsith and Plane of Shadow retain earlier portal verification. This run used directed staging for those zones and for incidental Kael travel. All 12 mission entries and exits were native. QA assisted selected travel and combat. Unassisted traversal and encounter difficulty remain outside this verification.
+
+[Server r56](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r56-a1-60dafd6d87fe) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-03-rof-partisan-hero) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/b8df5526acb0f038bdec1a115aac56e4153852db/releases/peq-rof2-2026-12-03-rof-partisan-hero/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
