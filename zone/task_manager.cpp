@@ -1199,6 +1199,12 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 		 !GrellethProgression::HasEarnedRequest(database, task_id, request.leader_id))) {
 		return false;
 	}
+	if (const auto *route = FinalRofProgression::Find(task_id)) {
+		if (!FinalRofProgression::AllowsRoster(*route, request) ||
+			!FinalRofProgression::HasEarnedRequest(database, task_id, request.leader_id)) {
+			return false;
+		}
+	}
 	if (RofGroupMissions::Managed(task_id) &&
 		(!RofGroupMissions::FindMission(task_id) || request.group_type != SharedTaskRequestGroupType::Group ||
 		 request.members.size() < 3 || request.members.size() > 6 ||

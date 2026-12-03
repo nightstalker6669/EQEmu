@@ -296,6 +296,26 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			return;
 		}
 	}
+	if (const auto *route = FinalRofProgression::Find(requested_task_id)) {
+		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		if (task.id != requested_task_id || task.type != TASK_TYPE_SHARED || !npc_type_id ||
+			request.leader_id != requested_character_id || !requester || !requester->Server() ||
+			requester->Server()->GetZoneID() != route->zone || requester->Server()->GetInstanceID() != 0 ||
+			!FinalRofProgression::AllowsRoster(*route, request) ||
+			!FinalRofProgression::HasEarnedRequest(*m_database, requested_task_id, requested_character_id)) {
+			return;
+		}
+		if (const auto *mission = FinalRofProgression::FindMission(requested_task_id)) {
+			const auto &templates = dynamic_zone_manager.GetTemplates();
+			const auto entry = templates.find(mission->dz_template);
+			if (task.dz_template_id != mission->dz_template || entry == templates.end() ||
+				entry->second.zone_id != mission->zone || entry->second.zone_version != mission->version) {
+				return;
+			}
+		} else if (task.dz_template_id != 0) {
+			return;
+		}
+	}
 	if (RofGroupMissions::Managed(requested_task_id)) {
 		const auto &templates = dynamic_zone_manager.GetTemplates();
 		const auto *mission = RofGroupMissions::FindMission(requested_task_id);

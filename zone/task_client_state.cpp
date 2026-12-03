@@ -3877,6 +3877,29 @@ void ClientTaskState::AcceptNewTask(
 				return;
 			}
 		}
+		if (const auto *route = FinalRofProgression::Find(task_id)) {
+			auto *giver = entity_list.GetNPCByID(npc_entity_id);
+			const auto expected_type = route->kind == FinalRofProgression::Kind::Personal
+				? TaskType::Quest : TaskType::Shared;
+			if (task->type != expected_type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
+				zone->GetZoneID() != route->zone || zone->GetInstanceVersion() != 0 || zone->GetInstanceID() != 0 ||
+				giver->GetNPCTypeID() != route->requester_npc || giver->GetSpawnPointID() != route->requester_spawn) {
+				return;
+			}
+			const auto distance = giver->CalculateDistance(client);
+			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+				return;
+			}
+			if (task_id >= FinalRofProgression::FirstKael && task_id < FinalRofProgression::Traitors &&
+				client->GetModCharacterFactionLevel(FinalRofProgression::DragonDeathKeep) <
+				RuleI(Faction, IndifferentlyFactionMinimum)) {
+				client->Message(Chat::Yellow, "You need better standing with Dragon Death Keep for this assignment.");
+				return;
+			}
+			if (!FinalRofProgression::HasEarnedRequest(database, task_id, client->CharacterID())) {
+				return;
+			}
+		}
 		if (RofGroupMissions::Managed(task_id)) {
 			auto* giver = entity_list.GetNPCByID(npc_entity_id);
 			const auto expected_type = RofGroupMissions::FindMission(task_id) ? TaskType::Shared : TaskType::Quest;

@@ -3,6 +3,7 @@
 #include "breeding_ancients.h"
 #include "chapterhouse_progression.h"
 #include "evantil_progression.h"
+#include "final_rof_progression.h"
 #include "grelleth_progression.h"
 
 namespace RofGroupMissions {
@@ -52,6 +53,9 @@ constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 	}
 	if (const auto *chapterhouse = ChapterhouseProgression::FindChest(npc_type)) {
 		return chapterhouse;
+	}
+	if (const auto *final_rof = FinalRofProgression::FindChest(npc_type)) {
+		return final_rof;
 	}
 	const auto *evantil = EvantilProgression::FindChest(npc_type);
 	return evantil ? evantil : BreedingAncients::FindChest(npc_type);
