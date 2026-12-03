@@ -1,4 +1,4 @@
-<!-- previous-release: rof2-ci-r53-a1-efafbf284b81 -->
+<!-- previous-release: rof2-ci-r54-a1-fa570755c390 -->
 
-- Added six shared Grelleth’s Palace Partisan tasks from Reena: Rise of the Swinetor, Dirty Tactics, Double Trouble, Halt of Decay, Raw Aggression, and The Art of War.
-- Added The Machinations of Kotul and The Queen’s Decree, two group missions from Ain with earned admission, caches, six-hour replay timers, and Hero of Grelleth’s Palace achievement progress.
+- Added the Chapterhouse of the Fallen Partisan chain: Infiltrating the Burning Dead, Operation, and Dead Gnomes Tell No Tales... Or Do They?, including the required Undead Maintenance, Breaking Bones, and Organ Trail tasks.
+- Added Run, You Fools! and A Matter of Life and Death, two group missions from Holy Defender Ioris with earned admission, reward caches, and Chapterhouse Hero achievement credit.

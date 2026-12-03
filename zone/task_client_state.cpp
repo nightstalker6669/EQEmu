@@ -3880,6 +3880,15 @@ void ClientTaskState::AcceptNewTask(
 		if (RofGroupMissions::Managed(task_id)) {
 			auto* giver = entity_list.GetNPCByID(npc_entity_id);
 			const auto expected_type = RofGroupMissions::FindMission(task_id) ? TaskType::Shared : TaskType::Quest;
+			if (const auto *requester = ChapterhouseProgression::FindRequester(task_id)) {
+				const auto stage = requester->infiltration_activity;
+				const bool needs_disguise = stage >= 0 || task_id == ChapterhouseProgression::Operation ||
+					task_id == ChapterhouseProgression::DeadGnomes;
+				if ((needs_disguise && !client->FindBuff(ChapterhouseProgression::Disguise)) ||
+					(stage >= 0 && !IsTaskActivityActive(ChapterhouseProgression::Infiltrating, stage))) {
+					return;
+				}
+			}
 			if (task->type != expected_type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
 				!RofGroupMissions::IsRequester(task_id, zone->GetZoneID(), zone->GetInstanceVersion(),
 					zone->GetInstanceID(), giver->GetNPCTypeID(), giver->GetSpawnPointID()) ||

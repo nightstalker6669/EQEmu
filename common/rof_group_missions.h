@@ -1,6 +1,7 @@
 #pragma once
 
 #include "breeding_ancients.h"
+#include "chapterhouse_progression.h"
 #include "evantil_progression.h"
 #include "grelleth_progression.h"
 
@@ -27,12 +28,15 @@ constexpr const BreedingAncients::Mission *FindXorbbMission(uint32_t task)
 
 constexpr bool Managed(uint32_t task)
 {
-	return FindXorbbMission(task) || BreedingAncients::Managed(task);
+	return FindXorbbMission(task) || ChapterhouseProgression::FindRequester(task) || BreedingAncients::Managed(task);
 }
 
 constexpr const BreedingAncients::Mission *FindMission(uint32_t task)
 {
-	const auto *mission = FindXorbbMission(task);
+	if (const auto *mission = FindXorbbMission(task)) {
+		return mission;
+	}
+	const auto *mission = ChapterhouseProgression::FindMission(task);
 	return mission ? mission : BreedingAncients::FindMission(task);
 }
 
@@ -46,6 +50,9 @@ constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 	if (const auto *grelleth = GrellethProgression::FindChest(npc_type)) {
 		return grelleth;
 	}
+	if (const auto *chapterhouse = ChapterhouseProgression::FindChest(npc_type)) {
+		return chapterhouse;
+	}
 	const auto *evantil = EvantilProgression::FindChest(npc_type);
 	return evantil ? evantil : BreedingAncients::FindChest(npc_type);
 }
@@ -53,6 +60,10 @@ constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint32_t instance,
 	uint32_t npc_type, uint32_t spawn)
 {
+	if (const auto *requester = ChapterhouseProgression::FindRequester(task)) {
+		return zone == ChapterhouseProgression::Zone && version == 0 && instance == 0 &&
+			npc_type == requester->npc_type && spawn == requester->spawn;
+	}
 	const auto *mission = FindXorbbMission(task);
 	if (!mission) {
 		return BreedingAncients::IsRequester(task, zone, version, instance, npc_type, spawn);
@@ -63,6 +74,9 @@ constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint3
 
 inline bool HasEarnedRequest(Database &db, uint32_t task, uint32_t character_id)
 {
+	if (ChapterhouseProgression::FindRequester(task)) {
+		return ChapterhouseProgression::HasEarnedRequest(db, task, character_id);
+	}
 	if (!FindXorbbMission(task)) {
 		return BreedingAncients::HasEarnedRequest(db, task, character_id);
 	}
