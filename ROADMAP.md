@@ -618,6 +618,61 @@ The ladder pose, dialogue, timing and some placement and loot values are locally
 
 </details>
 
+<details>
+<summary>The Breeding Grounds — Partisan and The Rise of the Ancients in r48</summary>
+
+Foreman Sukar’s **A Chilling Rescue**, **Treading Lightly**, and **Eggs as Bait** earn Partisan and unlock the group leader’s request for **The Rise of the Ancients**. A three-player RoF2 group completed all seven mission objectives. The cache required objective completion, and all three players earned the Rise Hero component and received a six-hour replay timer. The cache loot persisted after return and camp.
+
+The mission uses project-authored scenes and placements, with local loot weights. QA assisted incidental travel and combat. Original regular XP and optional challenges remain unverified.
+
+[Server r48](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r48-a1-7c71fdd3191e) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-breeding-ancients) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/f8923fd78366e8f91bbc56231ff9f8de837e67a6/releases/peq-rof2-2026-12-02-breeding-ancients/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
+<details>
+<summary>The Breeding Grounds — Zalikor’s Lair in r49</summary>
+
+Eyska offers **Zalikor’s Lair** to a qualified leader after Sukar’s three Partisan quests and Rise. Native QA checked the gate, all seven objectives, the cache, 150 platinum and 2 AA per eligible member, and a six-hour replay timer. Both Hero components persisted after relog.
+
+The instance route, dialogue, combat tuning, and loot weights are project-authored. QA assisted incidental travel and combat. Original regular XP remains unset.
+
+[Server r49](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r49-a1-60161ec1831d) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-zalikors-lair) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/0c03d1f0472be3dc21f8f9fcadf286ea98587e41/releases/peq-rof2-2026-12-02-zalikors-lair/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
+<details>
+<summary>Valley of King Xorbb — The Battle for Rivervale in r50</summary>
+
+A leader who has earned Xorbb Partisan can request **The Battle for Rivervale** from Thistlebrush. Native QA checked the leadership gate, seven courier-defense objectives, the gated supply cache, the first Hero component, and a six-hour replay timer. Cache loot persisted after relog. Direct completion coin, AA, and XP are unset.
+
+The encounter and dialogue are project-authored on existing terrain, with local loot weights. QA assisted staging and incidental combat.
+
+[Server r50](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r50-a1-9b7e60661fb6) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-battle-for-rivervale) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/167f4f469ca15a233a61074cb23fda1920e2526d/releases/peq-rof2-2026-12-02-battle-for-rivervale/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
+<details>
+<summary>Valley of King Xorbb — Remaining Hero missions in r51</summary>
+
+**The Return of King Xorbb** uses Thistlebrush’s earned progression gate. **Find the Gems… Or Die!** is independently available from Shimsham. Its two sample gems require looting the intended corpses. A three-player group earned all objectives and cache loot for both missions. With Rivervale already earned, all three players completed Xorbb Hero, and their credit and six-hour replay timers persisted after relog.
+
+The encounters and dialogue are project-authored on existing terrain. QA assisted travel and combat. Original completion coin, AA, XP, and optional challenges remain outside the verified scope.
+
+[Server r51](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r51-a1-635a2bb15cb1) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-xorbb-hero) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/70349894efae062488e693dbe6d3b3626c172c13/releases/peq-rof2-2026-12-02-xorbb-hero/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
+<details>
+<summary>Evantil, the Vile Oak — Partisan and Hero in r53</summary>
+
+**Fun with Fungus**, **What a Mess**, **Forbidden Fruit**, and **Searching for a Cure** form the Evantil Partisan chain. Native QA completed the shared and personal tasks and verified the ordinary no-key crossing from Evantil to Beasts’ Domain and Yioan’s request. A three-player group completed **Fear Not** and **Heart of the Oak**, verified earned admission, caches, cash rewards, six-hour replay timers, and persistent Hero credit.
+
+The fieldwork, dialogue, encounters, and loot weights are project-authored. QA assisted selected canopy and instance travel and used a QA combat tool. Unassisted traversal and difficulty remain unverified. Regular XP and the What a Mess payout remain unset. Optional challenges and the raid are outside this release.
+
+[Server r53](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r53-a1-efafbf284b81) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-evantil) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/6700959e4477501000c553f0d585f2d4994257c7/releases/peq-rof2-2026-12-02-evantil/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
 ## Server & tools
 
 <details>
@@ -632,6 +687,17 @@ The full PEQ dump is for a new, empty database only. Importing it into an existi
 [Server r47](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r47-a1-d7ac36f9b3a6) · [Matching PEQ database](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-11-29-default-era) · [Clean-install verification](https://github.com/nightstalker6669/EQEmu-Database/blob/3043f613b8a6b0a00bd0233564a39881cdd9712e/releases/peq-rof2-2026-11-29-default-era/FRESH-INSTALL-VERIFICATION.json)
 
 </details>
+
+<details>
+<summary>Public zone access — Nine staff thresholds corrected in r52</summary>
+
+The matched PEQ release removes the staff-status requirement from the public base versions of Jewel of Atiiki, Bloodmoon Keep, Thalassius, Fungal Forest, Kernagir, Lichen Creep, Volska’s Husk, Brell’s Temple, and the Convorteum. Fresh and populated upgrade checks verified the nine rows and 73 protected controls. Existing level, expansion, flag, and instance rules still apply. Some zones still lack a working public entrance.
+
+[Server r52](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r52-a1-9bb972073981) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-02-public-zone-access) · [Verification scope](https://github.com/nightstalker6669/EQEmu-Database/blob/fb58040bacb0d20230ed21c778fadf7960f094f3/releases/peq-rof2-2026-12-02-public-zone-access/NATIVE-QUALIFICATIONS.json)
+
+</details>
+
+**Database installation and upgrades.** Import the full seed only into a new, empty database. For compatible existing databases, use the guarded standalone MariaDB or EverForge procedures for the matching release pair. [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
 
 <details>
 <summary>EverForge — Published · 0.3.0</summary>
