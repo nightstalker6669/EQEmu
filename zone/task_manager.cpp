@@ -1186,6 +1186,14 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 		 !DodhLongshadowAdmission::EarnedPrerequisites(database, task_id, request.leader_id))) {
 		return false;
 	}
+	if (EvantilProgression::FindRequester(task_id) &&
+		(!EvantilProgression::IsShared(task_id) || request.group_type == SharedTaskRequestGroupType::Raid ||
+		 request.members.empty() || request.members.size() > 6 ||
+		 (EvantilProgression::FindMission(task_id) &&
+		  (request.group_type != SharedTaskRequestGroupType::Group || request.members.size() < 3)) ||
+		 !EvantilProgression::HasEarnedRequest(database, task_id, request.leader_id))) {
+		return false;
+	}
 	if (RofGroupMissions::Managed(task_id) &&
 		(!RofGroupMissions::FindMission(task_id) || request.group_type != SharedTaskRequestGroupType::Group ||
 		 request.members.size() < 3 || request.members.size() > 6 ||

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "breeding_ancients.h"
+#include "evantil_progression.h"
 
 namespace RofGroupMissions {
 
@@ -41,7 +42,8 @@ constexpr const BreedingAncients::Mission *FindChest(uint32_t npc_type)
 			return &mission;
 		}
 	}
-	return BreedingAncients::FindChest(npc_type);
+	const auto *evantil = EvantilProgression::FindChest(npc_type);
+	return evantil ? evantil : BreedingAncients::FindChest(npc_type);
 }
 
 constexpr bool IsRequester(uint32_t task, uint32_t zone, uint32_t version, uint32_t instance,

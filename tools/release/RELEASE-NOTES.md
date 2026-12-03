@@ -1,3 +1,5 @@
-<!-- previous-release: rof2-ci-r51-a1-635a2bb15cb1 -->
+<!-- previous-release: rof2-ci-r52-a1-9bb972073981 -->
 
-- Removed the staff-only entry requirement from nine public base zones: Jewel of Atiiki, Bloodmoon Keep, Thalassius, Fungal Forest, Kernagir, Lichen Creep, Volska’s Husk, Brell’s Temple, and the Convorteum. Some of these zones still lack a working public entrance.
+- Added Evantil's Partisan chain: Fun with Fungus, What a Mess, Forbidden Fruit, and Searching for a Cure, with earned offers, objective credit, and Partisan achievement progress.
+- Added the Fear Not and Heart of the Oak group missions with earned admission, reward caches, six-hour replay timers, and Hero of Evantil achievement progress.
+- Added the quest dialogue, fieldwork, and mission encounters for the Evantil chain, including Yioan in Beasts’ Domain.

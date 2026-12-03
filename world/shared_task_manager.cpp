@@ -253,6 +253,28 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			return;
 		}
 	}
+	if (const auto *giver = EvantilProgression::FindRequester(requested_task_id)) {
+		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		if (!EvantilProgression::IsShared(requested_task_id) || task.id != requested_task_id ||
+			task.type != TASK_TYPE_SHARED || !npc_type_id || requested_character_id != request.leader_id ||
+			!requester || !requester->Server() || requester->Server()->GetZoneID() != giver->zone ||
+			requester->Server()->GetInstanceID() != 0 || request.group_type == SharedTaskRequestGroupType::Raid ||
+			request.members.empty() || request.members.size() > 6 ||
+			!EvantilProgression::HasEarnedRequest(*m_database, requested_task_id, requested_character_id)) {
+			return;
+		}
+		if (const auto *mission = EvantilProgression::FindMission(requested_task_id)) {
+			const auto &templates = dynamic_zone_manager.GetTemplates();
+			const auto zone_template = templates.find(mission->dz_template);
+			if (task.dz_template_id != mission->dz_template || zone_template == templates.end() ||
+				zone_template->second.zone_id != mission->zone || zone_template->second.zone_version != mission->version ||
+				request.group_type != SharedTaskRequestGroupType::Group || request.members.size() < 3) {
+				return;
+			}
+		} else if (task.dz_template_id != 0) {
+			return;
+		}
+	}
 	if (RofGroupMissions::Managed(requested_task_id)) {
 		const auto &templates = dynamic_zone_manager.GetTemplates();
 		const auto *mission = RofGroupMissions::FindMission(requested_task_id);

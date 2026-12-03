@@ -3849,6 +3849,20 @@ void ClientTaskState::AcceptNewTask(
 	if (!client->m_requesting_shared_task && !PorGroupAdmission::AllowsRequest(
 			*client, task_id, entity_list.GetNPCByID(npc_entity_id), zone)) return;
 	if (!client->m_requesting_shared_task) {
+		if (const auto *requester = EvantilProgression::FindRequester(task_id)) {
+			auto *giver = entity_list.GetNPCByID(npc_entity_id);
+			const auto type = EvantilProgression::IsShared(task_id) ? TaskType::Shared : TaskType::Quest;
+			if (task->type != type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
+				zone->GetZoneID() != requester->zone || zone->GetInstanceID() != 0 || zone->GetInstanceVersion() != 0 ||
+				giver->GetNPCTypeID() != requester->npc || giver->GetSpawnPointID() != requester->spawn ||
+				!EvantilProgression::HasEarnedRequest(database, task_id, client->CharacterID())) {
+				return;
+			}
+			const auto distance = giver->CalculateDistance(client);
+			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+				return;
+			}
+		}
 		if (RofGroupMissions::Managed(task_id)) {
 			auto* giver = entity_list.GetNPCByID(npc_entity_id);
 			const auto expected_type = RofGroupMissions::FindMission(task_id) ? TaskType::Shared : TaskType::Quest;

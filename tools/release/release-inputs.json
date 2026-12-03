@@ -5,13 +5,13 @@
       "Import full.sql into a fresh empty database with the matching runtime."
     ],
     "asset": {
-      "bytes": 38234304,
-      "name": "PEQ-RoF2-full-2026-12-02-public-zone-access.zip",
-      "sha256": "c348331998992cdc409e42cd6c0f3405103e669f0a9c348a93e31f4f3b3a0bff",
-      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-public-zone-access/PEQ-RoF2-full-2026-12-02-public-zone-access.zip.sha256",
-      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-public-zone-access/PEQ-RoF2-full-2026-12-02-public-zone-access.zip"
+      "bytes": 38250169,
+      "name": "PEQ-RoF2-full-2026-12-02-evantil.zip",
+      "sha256": "fa82ea361db506329f4410cf76a4558fe24ced72a1836c7ead675fb48e4fbc41",
+      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-evantil/PEQ-RoF2-full-2026-12-02-evantil.zip.sha256",
+      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-02-evantil/PEQ-RoF2-full-2026-12-02-evantil.zip"
     },
-    "base_database_release_tag": "peq-rof2-2026-12-02-xorbb-hero",
+    "base_database_release_tag": "peq-rof2-2026-12-02-public-zone-access",
     "cohort_source_binding": {
       "breeding_ancients_native_source_files": [
         {
@@ -22,11 +22,11 @@
           "sha256": "b9aeb9a811965403d46966e22e342130986f45ffd68e3fbc008ad554fbe13020"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 252224,
@@ -43,18 +43,18 @@
           "sha256": "4c25aaeba21e4f36d4daf193c3562f2f5f2f6aa6ff32246925079e363c7af73c"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         }
       ],
       "collections_native_source_files": [
@@ -106,6 +106,43 @@
           "mode": "100644",
           "path": "zone/client_packet.cpp",
           "sha256": "720aa0e684498c8936a1be484621784b36a6b71b37e81519317d29ed1a149f5f"
+        }
+      ],
+      "evantil_native_source_files": [
+        {
+          "bytes": 2990,
+          "git_blob": "45df54b72368e475188bae13af84bc25c1451264",
+          "mode": "100644",
+          "path": "common/evantil_progression.h",
+          "sha256": "28d66799c3960353d55f9fd797ac4f553404461851b0c754829e7926b1d3332a"
+        },
+        {
+          "bytes": 3002,
+          "git_blob": "ca26706569573db6d10e660669179e04a9d241f8",
+          "mode": "100644",
+          "path": "common/rof_group_missions.h",
+          "sha256": "c3753eb6bfc490778e741dc76593fb8403ed11f9dae00fee1fd72d83945e5128"
+        },
+        {
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
+          "mode": "100644",
+          "path": "world/shared_task_manager.cpp",
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
+        },
+        {
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
+          "mode": "100644",
+          "path": "zone/task_client_state.cpp",
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
+        },
+        {
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
+          "mode": "100644",
+          "path": "zone/task_manager.cpp",
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         }
       ],
       "guild_banners_native_source_files": [
@@ -343,11 +380,11 @@
           "sha256": "02cdf549d84862fe6e6169f25c20b05d60e9cd668f2c06e27f2025f7c13ec373"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 69077,
@@ -483,18 +520,18 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         },
         {
           "bytes": 65576,
@@ -825,8 +862,8 @@
           "sha256": "b85ade47947e23f4667a534df7ef198dcae8e33fc8c91b689b7fa693d70aa353"
         }
       ],
-      "preserved_prior_binding": "3fe64a3df5fc20f8fd846a6995241c20089ce385ab71869d950b23afc3a5c7eb",
-      "quest_projection_sha256": "f7bc38202e6026773c203373583833cbb6781f8760eac5c8c8eb8b794b5c4a37",
+      "preserved_prior_binding": "c333deb4394b7f2cb5826201df55930881b787706d8e7479931da61b09be85a7",
+      "quest_projection_sha256": "8f6cc45fb8ce8181946602cbff1e25af581dd11ed608d7febc7b5d41f70535af",
       "quest_root": "quests",
       "release_native_source_files": [
         {
@@ -1068,11 +1105,11 @@
           "sha256": "910e3961b6bd86fd598a9f35f0414809dfb100fd8dd615687dc85bd0d7d29526"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 21037,
@@ -1369,18 +1406,18 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         },
         {
           "bytes": 135768,
@@ -1579,6 +1616,13 @@
           "mode": "100644",
           "path": "ashengate/v21/zone.lua",
           "sha256": "e73772b7fce8a27380a8ffd3fa219067f70f1da4760876782407a9ebe67daad4"
+        },
+        {
+          "bytes": 70,
+          "git_blob": "44e2c78ef3da5db66f90b5672fc04b9b046de52a",
+          "mode": "100644",
+          "path": "beastdomain/v0/728985.lua",
+          "sha256": "5692698fb24ee32fc38e16b93679d4c36b43812541f3ff0d9fde377b9ce79be5"
         },
         {
           "bytes": 1702,
@@ -2351,6 +2395,41 @@
           "sha256": "bac5d8b8f0e70fde7dc0c78a00396003dc3f66627f5f9b693027f349448d91f2"
         },
         {
+          "bytes": 81,
+          "git_blob": "58a3a6ff02c13304107ebf8566ceb6ad1202f61e",
+          "mode": "100644",
+          "path": "eviltree/v0/758027.lua",
+          "sha256": "e2da5f43724b96f6470e63e9a21e3cbcaa7bb2b7eaf94194b23fb31a39bbe631"
+        },
+        {
+          "bytes": 81,
+          "git_blob": "48c203788c31f6141c88893f5db6de505d508c21",
+          "mode": "100644",
+          "path": "eviltree/v0/758052.lua",
+          "sha256": "9c40f1f0f5376567915c372e86e6a1337de2f3c142228539ea54e75637d361d8"
+        },
+        {
+          "bytes": 81,
+          "git_blob": "b5ab23c8098fc427bfdccddbf27a04df633b589e",
+          "mode": "100644",
+          "path": "eviltree/v0/758061.lua",
+          "sha256": "d16d94d2771b21847c3045ecd5614190280c98f42254fcbc3147b4e12f20db7e"
+        },
+        {
+          "bytes": 218,
+          "git_blob": "254d870592caa822bb25f63bad7ca22a1e12f952",
+          "mode": "100644",
+          "path": "eviltree/v21/758985.lua",
+          "sha256": "216a3276230b97f580947cd64649e96feac8eb4cfadc9c89b1bcc366ced74807"
+        },
+        {
+          "bytes": 206,
+          "git_blob": "3930a0eb9e738eb97232f683e91aaa5fb809ab1a",
+          "mode": "100644",
+          "path": "eviltree/v22/758990.lua",
+          "sha256": "abb2553d098df6041dbbbe674fb21d4e049c9edc00d274a663dec76daf07bf4e"
+        },
+        {
           "bytes": 108,
           "git_blob": "8cb27ed301ee7927c2a89642043091f14d149ec7",
           "mode": "100644",
@@ -2923,6 +3002,13 @@
           "mode": "100644",
           "path": "lua_modules/achievement_quest_xorbb_supplies.lua",
           "sha256": "ab4fae2e0a19ebb0743b0cff9ab3d535721803674367b0f7aee458d78a5f7c58"
+        },
+        {
+          "bytes": 4841,
+          "git_blob": "5d617a11755ff997bb741643b6ec609f50d1baa9",
+          "mode": "100644",
+          "path": "lua_modules/evantil_progression.lua",
+          "sha256": "ea20f1ddde0db7aac78783d68205b6d1b499e331c5e9bc55127230f079f7d7c5"
         },
         {
           "bytes": 1693,
@@ -8239,12 +8325,12 @@
           "sha256": "da3f5d1d94333733e5d4cc4abae15c513243a0bc8d376d13d642ea8d5a7be11f"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "kind": "native_source",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 7615,
@@ -8711,20 +8797,20 @@
           "sha256": "e6275ce6f1c3281445ff95cd1a72955dbb5d2e3ac8a20e989ca96468ec0165bf"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         },
         {
           "bytes": 109279,
@@ -8848,18 +8934,18 @@
           "sha256": "b9aeb9a811965403d46966e22e342130986f45ffd68e3fbc008ad554fbe13020"
         },
         {
-          "bytes": 2885,
-          "git_blob": "92d2c60282651ffe9cda5383577d321dba9d43a0",
+          "bytes": 3002,
+          "git_blob": "ca26706569573db6d10e660669179e04a9d241f8",
           "mode": "100644",
           "path": "common/rof_group_missions.h",
-          "sha256": "8024467de16cb68dce48ed1b57979989fc17bc4c70bf6508db0b13e39da99a55"
+          "sha256": "c3753eb6bfc490778e741dc76593fb8403ed11f9dae00fee1fd72d83945e5128"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 252224,
@@ -8876,28 +8962,28 @@
           "sha256": "4c25aaeba21e4f36d4daf193c3562f2f5f2f6aa6ff32246925079e363c7af73c"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         }
       ],
-      "source_manifest_sha256": "1159e2783a70e3e5d651a20fe744853d21581d951436f0e8e2dc3fd94725f330",
+      "source_manifest_sha256": "cdcdf56e5e13818163453203b808a51ad5cf7e0bfc6c236475ae9aea8c2b3864",
       "xorbb_hero_native_source_files": [
         {
-          "bytes": 2885,
-          "git_blob": "92d2c60282651ffe9cda5383577d321dba9d43a0",
+          "bytes": 3002,
+          "git_blob": "ca26706569573db6d10e660669179e04a9d241f8",
           "mode": "100644",
           "path": "common/rof_group_missions.h",
-          "sha256": "8024467de16cb68dce48ed1b57979989fc17bc4c70bf6508db0b13e39da99a55"
+          "sha256": "c3753eb6bfc490778e741dc76593fb8403ed11f9dae00fee1fd72d83945e5128"
         }
       ],
       "xorbb_partisan_native_source_files": [
@@ -8918,11 +9004,11 @@
           "sha256": "b9aeb9a811965403d46966e22e342130986f45ffd68e3fbc008ad554fbe13020"
         },
         {
-          "bytes": 103104,
-          "git_blob": "a31f060e90d5fec4a7b1d9e92d9c0349354cc9af",
+          "bytes": 104428,
+          "git_blob": "9e5d59c3285267116832d6b30e628a2d9259e966",
           "mode": "100644",
           "path": "world/shared_task_manager.cpp",
-          "sha256": "c822584a1aac9f0749c1b9c2f44ecc9feb47bc6b8bd6c9f0801372ac4229af2f"
+          "sha256": "e13af83ddb5f09acac6bbd313b8ef5e2cd83f4959cb59113d894c4b81b13125a"
         },
         {
           "bytes": 252224,
@@ -8939,26 +9025,26 @@
           "sha256": "4c25aaeba21e4f36d4daf193c3562f2f5f2f6aa6ff32246925079e363c7af73c"
         },
         {
-          "bytes": 155973,
-          "git_blob": "f0188a77092cd889260ce9bc620faab521827e43",
+          "bytes": 156756,
+          "git_blob": "e431f1bae94aac1bdafb89c3278da5aafa285947",
           "mode": "100644",
           "path": "zone/task_client_state.cpp",
-          "sha256": "c3029b710b5cc6e683bbc6c214010baac4fad0ade52826a4d0d8f2bb3dfbbad1"
+          "sha256": "c4c18a057c6e4541cb49d675591d537f79ae54787881dd0553c672209c8f97e1"
         },
         {
-          "bytes": 75924,
-          "git_blob": "3eac10da5bada6354ee1f034499d646cfa8fdd88",
+          "bytes": 76384,
+          "git_blob": "fb2f99a15c6ec77801b924336f71e6148915dbc9",
           "mode": "100644",
           "path": "zone/task_manager.cpp",
-          "sha256": "080a22167287bac72669e034358acf57aca88f7529b49ca470b8dd23ba5a10d0"
+          "sha256": "fcc96f2713304dd0f227ce21aece47a4b3f972254dc4b31a1b353df20a9e0fe7"
         }
       ]
     },
     "database_repository": "nightstalker6669/EQEmu-Database",
-    "database_source_capture_commit": "70349894efae062488e693dbe6d3b3626c172c13",
+    "database_source_capture_commit": "fb58040bacb0d20230ed21c778fadf7960f094f3",
     "existing_volume_upgrade": {
       "delivery": "Separate guarded sibling asset on the database release.",
-      "from_release_tag": "peq-rof2-2026-12-02-xorbb-hero",
+      "from_release_tag": "peq-rof2-2026-12-02-public-zone-access",
       "full_seed_replay": false,
       "supported": true
     },
@@ -8968,7 +9054,7 @@
       "assembled_with": "10.11.19",
       "base_tables": 504,
       "bots_version": 0,
-      "composition": "Published r51 seed followed by the verified nine-row public zone admission member.",
+      "composition": "Published r52 seed followed by the verified Evantil content member.",
       "custom_version": 0,
       "empty_private_player_and_operation_tables_preserved": true,
       "full_dump_replaces_tables": true,
@@ -8983,38 +9069,36 @@
       "views": 1
     },
     "future_update_policy": "A futurematchedDBversion requires a separately validatedwholecohort sanitizedrelease and explicitcommitted source/tag/assetdigest pin; never silently mutableLatest/latestDB, partialrank/itemexports, or old945-only pin for newcohort. ActualCIfailure corrections gather allvisible errors in one batch.",
-    "matched_server_integration_parent": "635a2bb15cb18f32175d349f02c4cb667bbec7c1",
+    "matched_server_integration_parent": "9bb972073981ca2643d5ea152ce834c862f72c5c",
     "native_acceptance_scope": {
-      "evidence": "Exact fresh r51 and populated r51 verified for the nine min_status changes and 73 held controls.",
-      "instance_era_level_and_flag_gates": "Preserved",
-      "native_route_scope": "Some historical public base zones still lack working ingress in this release. This change verifies the admission field only.",
-      "predecessor_qualifications": {
-        "sha256": "aa17e2380033b7d66104060b67b3846d09b31364384cee18f454adbe1b18115f",
-        "tag": "peq-rof2-2026-12-02-xorbb-hero"
+      "implementation_limits": [
+        "Group scenes, dialogue, encounter profiles, minimum level and cache odds are project-authored.",
+        "QA used assisted routes for selected canopy and instance travel and a QA mallet for combat. Unassisted traversal and encounter difficulty remain unverified.",
+        "Optional challenges and the raid are outside scope.",
+        "Unverified regular experience and What a Mess completion payout remain unset.",
+        "Exact period loot weights are unavailable. Retained native loot item identities are grouped in local pools."
+      ],
+      "native": {
+        "hero": "Fear Not and Heart of the Oak each completed by the three-player group. Required activity, cache, rewards, six-hour replay, safe return and persistence verified.",
+        "partisan": "Fun with Fungus shared and all three solo tasks completed by the native lead. Ordinary Evantil to Beasts’ Domain crossing and Yioan request path verified.",
+        "rewards": "Fun with Fungus and Searching for a Cure occurrence rewards were each 300 platinum and four AA. Forbidden Fruit paid 262 platinum and five gold. Fear Not and Heart of the Oak paid 375 and 450 platinum respectively."
       },
-      "release": "Public Zone Access",
-      "zone_ids": [
-        417,
-        418,
-        445,
-        481,
-        484,
-        487,
-        489,
-        490,
-        491
-      ]
+      "predecessor_qualifications": {
+        "sha256": "5e49500607137314a76d47ee16be4c1498a2dfee8fc224e9da5d5714105336a6",
+        "tag": "peq-rof2-2026-12-02-public-zone-access"
+      },
+      "release": "Evantil Partisan and Hero"
     },
-    "native_gameplay_acceptance": "Database-only release; predecessor native acceptance is unchanged. See NATIVE-QUALIFICATIONS.json for route limits.",
+    "native_gameplay_acceptance": "RoF2 native Evantil Partisan, authored Fear Not and Heart of the Oak, earned Hero, rewards and persistence. See NATIVE-QUALIFICATIONS.json.",
     "payload_inventory": {
       "all_member_sha256_file": "SHA256SUMS",
-      "full_sql_bytes": 309631595,
+      "full_sql_bytes": 309720546,
       "housing_json_member_count": 331,
       "housing_json_prefix": "housing-runtime-content/",
       "housing_profile_bindings": "housing-runtime-content/PROFILE-BINDINGS.json",
       "housing_profile_bindings_sha256": "4d6c3533a882ce79ef790caa08a781a1994d56ac3d9c58a8459bb9e1ac9b73b2",
       "identical_SQL_and_Housing_bytes_required": true,
-      "payload_member_count": 562
+      "payload_member_count": 563
     },
     "preserved_mercenary_cohort_source_binding": {
       "SQL_sha256": "6ad8f950c178e9c1d84658387c521dc33695572fd8926c30a711aff44e50790f",
@@ -9025,15 +9109,15 @@
       "manifest_sha256": "78710b4716455c626cc62189cca8eacd252d2ce796adc018c0b4dd18657aace9",
       "source_base_commit": "c642eb178b8a0a9881812c2b3d3f188acb1217d8"
     },
-    "publication_parent_database_commit": "70349894efae062488e693dbe6d3b3626c172c13",
+    "publication_parent_database_commit": "fb58040bacb0d20230ed21c778fadf7960f094f3",
     "qualification_documents": [
       "NATIVE-QUALIFICATIONS.json",
       "CHANGELOG.md",
       "SOURCE-MANIFEST.json"
     ],
-    "release_tag": "peq-rof2-2026-12-02-public-zone-access",
+    "release_tag": "peq-rof2-2026-12-02-evantil",
     "required_code_boundary": {
-      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source.",
+      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source. Preserve all 605 canonical quest pins, the Evantil native source postimages and the r52 public-zone correction.",
       "completed_actor_source_commit": "3ed26770e83e0881efadcfa93e382aff9fc626b9",
       "completed_mercenary_feature_commit": "5178edd73a4204f863b298fa9328e19205da5f56",
       "external_operator_resources": "Authenticated original RoF2 archives/maps and matching server quests/opcodes; generate fresh target shared memory normally."
@@ -9114,24 +9198,24 @@
       "BASE-VERGALID-R2-README.md": "3be6fe0bc5c6ba6a4608a43ea830b52d050aae69f89386dd57996df7c46aa2f0",
       "BASE-VERGALID-R2-SOURCE-CONTENT-BINDING.json": "5843bfb561555ee2906b79ec8a36575ddc1e345c5be6ed5f6d882ee256754f51",
       "BASE-VERGALID-R2-SOURCE-MANIFEST.json": "41bbe1aa648bc432a6f287fdb8171df78ac70684fd6c753f25b479f1d0d99b07",
-      "CANONICAL-SEED-COMPOSITION.json": "137bf0452ca04392c1a2ea9b5e6cff9ed034e984e9c81c9a135adc19dee84ef5",
-      "CHANGELOG.md": "5f7940dea88e0c0e131ac8fe55a97ddcebe35f07a0514052f8a1cde23ff90368",
+      "CANONICAL-SEED-COMPOSITION.json": "4d4b63fc8380a2d6820f92401157afc561017be5128f8cd175a5f32587dfaafd",
+      "CHANGELOG.md": "25a5a17a175d060c31cee935a6ccb18b2db1d35972f6d0aa68135f0a4baefbff",
       "COMPLETED-RECIPE-UPDATES.json": "fdf459a6bef7e90351d3db5c983e30920205876a990aa144b5779a4c242d25e0",
-      "FRESH-INSTALL-VERIFICATION.json": "ae5e9c7932ec81c71e4e4bb9251e42da0c140e891e7b08d98395b883b7e29333",
+      "FRESH-INSTALL-VERIFICATION.json": "13a42424e4db9a9adb8eb4490d10c3cf9737ef0f31c7172b5d78af1f25905b15",
       "KITHICOR-STATIC-CONTENT.json": "5b043982b23b74f4f857724b6baf1ff0611bb88ce348f32f15f3f6230462ffc5",
       "MERCENARY86-100-CONTENT.json": "27a9d180e6a66320ae9877cd763341f6579d0a1a8a66ac6fc23c26fb9dc15c16",
-      "NATIVE-QUALIFICATIONS.json": "5e49500607137314a76d47ee16be4c1498a2dfee8fc224e9da5d5714105336a6",
-      "README.md": "6b52be02ff6514a1f368bd7e8c7d64ce9677a29a33b682be4fe958476d48d5ac",
-      "SHA256SUMS": "cc78a49badb7e260f352897e18c910c8cddd5cd246e79e72857fbc24244e76bc",
+      "NATIVE-QUALIFICATIONS.json": "f88231f0ee49ad40bbccd5b05b2ad5b1b73aa892885312aa2b1e64523e8c8e13",
+      "README.md": "7800c9a52989cb259bffb86920df9c2b1b33dd02bb8440f443a644239c643848",
+      "SHA256SUMS": "7d1e62fdd5fe704a91464d45302f639f7bc57e0c7c97ff6d661f80c7c022addf",
       "SOD-OCEANGREEN-CONTENT.json": "5a5757e1c4631af375b87b6c69794d9e72ebc8cc91c832144d8359bb2b5454c2",
-      "SOURCE-CONTENT-BINDING.json": "c333deb4394b7f2cb5826201df55930881b787706d8e7479931da61b09be85a7",
-      "SOURCE-MANIFEST.json": "1159e2783a70e3e5d651a20fe744853d21581d951436f0e8e2dc3fd94725f330",
+      "SOURCE-CONTENT-BINDING.json": "ed7135a0da963bf7e27788348dbfea154b18d1a1dee7517a3b95eae12263a77c",
+      "SOURCE-MANIFEST.json": "cdcdf56e5e13818163453203b808a51ad5cf7e0bfc6c236475ae9aea8c2b3864",
       "TABLE-INVENTORY.json": "4b6bf5895d88556b7ce4ecb2bf44a55deef3b766782c5c93304ff688204ec36e",
       "VALIDATION.json": "f9da8bf1f8bc7ab959ca0bee13e9b4aaa47a530b3f6a46e5e429d85b3d522ff2",
       "VICTUAL-CLASS-FEATURE-DELTA.json": "1220253988a07ff5ef833759b947c33b4bcc56cad20195f94366cd510df7ffaf",
       "client-data/rof2/dbstr_us.append.txt": "71f93726675b66a45496e61f42994a691ab6663a326f92497627d37f6f42dfec",
       "client-data/rof2/spells_us.append.txt": "428a6b92ba8887c8d117746c2f9bc192a6429b7fd2c6c46438005442b351b7d6",
-      "full.sql": "152756302ca7cae5db87662edb1b266f59d1508eebc34f1ace66b700994bacfe",
+      "full.sql": "0955bb2dba7fedf682e319ad6898b33d562e93ed2a14f0076e9d30ef6f804fe0",
       "migrations/001_offline_parcel_checkout.sql": "b330b22ed6971346f120d205fd93b4a3f67e5eb5a0ffc6cd5c85aa9a3f2a754a",
       "migrations/002_offline_trader_restart.sql": "84ba2b96fe0878056039bf3a1e08b79ad9bd5a887c77582c2024064e47414843",
       "migrations/10-MAY-SLAYER-CORE-ENABLE.sql": "09c1c0fd5a81e718d3d206e19d5d245de12ba777e22ffaa3bbb10a268d20c657",
@@ -9244,6 +9328,7 @@
       "migrations/rof2-breeding-ancients/BREEDING-ANCIENTS.sql": "991cb7404d1f4a4aaf11bebbb6ee5c38ccacb6c2647ae88b80b1a91ebc446bb2",
       "migrations/rof2-collections/00-ROF2-COLLECTIONS-CATALOG-AND-ARENA.sql": "1b05eb77b345b42e17b1eebc5904de2a757793175ab5aab406b99dc5eb0b9c47",
       "migrations/rof2-collections/10-ROF2-COLLECTIONS-GROUND.sql": "52b518fb93fd5589ea4d85459da63ffecba335ddd156bca537a39206d7af7cf3",
+      "migrations/rof2-evantil/EVANTIL.sql": "22dfc3dba6a66b06451c198970741f595cc53f49b32066c97294e286a6f48264",
       "migrations/rof2-guild-banners/00-GUILD-BANNERS-PRELIMINARY.sql": "d12e906a8e64936cd928300452730f781c9456218b395e9a4c232b03d564a851",
       "migrations/rof2-may-collections/00-MAY-COLLECTIONS-GROUND-POOL-SCHEMA.sql": "96926dad959d38400f5121c77bc3520465873d39f4b501bb75750268ff5e3ea1",
       "migrations/rof2-may-collections/10-MAY-COLLECTIONS-SHARDSLANDING.sql": "fb017cd9a2f90bfa7482a473a0caed5cb0c21a31f4eecbab1a4542987235a60a",
@@ -9329,18 +9414,18 @@
         }
       }
     },
-    "source_commit": "fb58040bacb0d20230ed21c778fadf7960f094f3",
+    "source_commit": "6700959e4477501000c553f0d585f2d4994257c7",
     "source_commit_role": "Exact public PEQ database release commit. The server integration parent and CI checkout are pinned separately.",
     "source_repository": "nightstalker6669/EQEmu",
     "verification_basis": {
-      "base_full_sql_sha256": "30e365cd529b61670c14f4a1de5c3c41fd38b258ab2e8cd9280ce5c2051953c9",
-      "full_sql_sha256": "152756302ca7cae5db87662edb1b266f59d1508eebc34f1ace66b700994bacfe",
+      "base_full_sql_sha256": "152756302ca7cae5db87662edb1b266f59d1508eebc34f1ace66b700994bacfe",
+      "full_sql_sha256": "0955bb2dba7fedf682e319ad6898b33d562e93ed2a14f0076e9d30ef6f804fe0",
       "migration_member_count": 1,
-      "public_qualification_sha256": "5e49500607137314a76d47ee16be4c1498a2dfee8fc224e9da5d5714105336a6",
-      "status": "Published r51 seed with one verified guarded database member."
+      "public_qualification_sha256": "f88231f0ee49ad40bbccd5b05b2ad5b1b73aa892885312aa2b1e64523e8c8e13",
+      "status": "Published r52 seed with one native-accepted guarded member."
     }
   },
-  "database_contract_sha256": "b7dbea3b273d1f283570dbc06a19348000a1d7b9771436fe21aeb33bc374f36d",
+  "database_contract_sha256": "c4aa0d1ef98aa7651b2929f5ce66cfae44569719788adf9e580595831165e9ef",
   "format": "eqemu-ci-runtime-release-inputs-v1",
   "future_updates": "Change these explicit committed source/asset/hash pins only after owner-reviewed sanitized releases/portable content are ready; never discover mutable Latest as an input.",
   "geometry_catalogs": [
@@ -9383,6 +9468,7 @@
       "ashengate/v21/default.lua": "c8cf02276089f431f6d15dd90dabf754889c9510d5ddad9548cbb8b933c94c9d",
       "ashengate/v21/player.lua": "10c8ba6e816d6437ce1218eb2f3085dc75bdd653a54c2ffb2709f73f67697e7a",
       "ashengate/v21/zone.lua": "e73772b7fce8a27380a8ffd3fa219067f70f1da4760876782407a9ebe67daad4",
+      "beastdomain/v0/728985.lua": "5692698fb24ee32fc38e16b93679d4c36b43812541f3ff0d9fde377b9ce79be5",
       "breedinggrounds/v0/757003.lua": "85983b9e9e2a91c9e7529bc66d5c1e042856e8f8f79d892de1f69623e35b0ee8",
       "breedinggrounds/v0/757017.lua": "cc8aeb3079c3965b4f9039145b2541c29e102f0cfc8196d221a20d016b9b5f1d",
       "breedinggrounds/v0/757035.lua": "3f1e5c3a40dfa56484614cbd3bf6be06a9a5e198342f37a710960d7051f6bfcc",
@@ -9493,6 +9579,11 @@
       "elddara/v22/379942.lua": "bcf5358922cf8ec27c46ea9c2748bf6a93bf8e8191c4ba2dbb233d4596a86d49",
       "elddara/v22/player.lua": "7631f11b0cda89246fe3b63ec9d9d10179470e348276633d58c6f2017b52c576",
       "elddara/v22/zone.lua": "bac5d8b8f0e70fde7dc0c78a00396003dc3f66627f5f9b693027f349448d91f2",
+      "eviltree/v0/758027.lua": "e2da5f43724b96f6470e63e9a21e3cbcaa7bb2b7eaf94194b23fb31a39bbe631",
+      "eviltree/v0/758052.lua": "9c40f1f0f5376567915c372e86e6a1337de2f3c142228539ea54e75637d361d8",
+      "eviltree/v0/758061.lua": "d16d94d2771b21847c3045ecd5614190280c98f42254fcbc3147b4e12f20db7e",
+      "eviltree/v21/758985.lua": "216a3276230b97f580947cd64649e96feac8eb4cfadc9c89b1bcc366ced74807",
+      "eviltree/v22/758990.lua": "abb2553d098df6041dbbbe674fb21d4e049c9edc00d274a663dec76daf07bf4e",
       "fallen/v0/706010.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "fallen/v0/706047.lua": "9a0fa58f8c76dbb4132c131ae3d1a8b2d48f278d22c5ca0076ec67cf93f3f58e",
       "fallen/v0/706048.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
@@ -9575,6 +9666,7 @@
       "lua_modules/achievement_quest_xorbb_spirit.lua": "7df4cac62d6f20f2b51f1d9ed38337afb6fd5f3d8e9853724f1708d93c433afc",
       "lua_modules/achievement_quest_xorbb_spit_data.lua": "e863890f75468c60a5524c49cf7b669ca4377f222a15661099a43e7c41893c38",
       "lua_modules/achievement_quest_xorbb_supplies.lua": "ab4fae2e0a19ebb0743b0cff9ab3d535721803674367b0f7aee458d78a5f7c58",
+      "lua_modules/evantil_progression.lua": "ea20f1ddde0db7aac78783d68205b6d1b499e331c5e9bc55127230f079f7d7c5",
       "lua_modules/hot_alkabor_public_routes.lua": "1befc8e60c9ba84ca52a414a97000527c1bc5ede18389c28ce5fe41dfb228a25",
       "lua_modules/hot_authored_field_missions.lua": "97d3a291eb9d5a20bff0a05a52b6d3bb72452bcd0a85af6691950db8ab82a65a",
       "lua_modules/hot_group_requester.lua": "f4f80746955a2b9bf5a9b438e01e420c0b40ba313b6b1ccfadc9177a417537f3",
