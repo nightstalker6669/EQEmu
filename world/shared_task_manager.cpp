@@ -1,6 +1,7 @@
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_admission.h"
 #include "common/rof_group_missions.h"
+#include "common/rof_mercenary_progression.h"
 #include "common/hot_group_missions.h"
 #include "common/sod_message_admission.h"
 #include "sod_original_transform_world.h"
@@ -293,6 +294,16 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 				return;
 			}
 		} else if (task.dz_template_id != 0) {
+			return;
+		}
+	}
+	if (const auto *route = RofMercenaryProgression::Find(requested_task_id)) {
+		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		if (task.id != requested_task_id || task.type != TASK_TYPE_SHARED || task.dz_template_id != 0 || !npc_type_id ||
+			request.leader_id != requested_character_id || !requester || !requester->Server() ||
+			requester->Server()->GetZoneID() != route->zone || requester->Server()->GetInstanceID() != 0 ||
+			!RofMercenaryProgression::AllowsRoster(*route, request) ||
+			!RofMercenaryProgression::HasEarnedRequest(*m_database, *route, requested_character_id)) {
 			return;
 		}
 	}

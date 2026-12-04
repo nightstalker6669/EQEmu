@@ -2,6 +2,7 @@
 #include "common/dodh_longshadow_travel.h"
 #include "common/dodh_longshadow_admission.h"
 #include "common/rof_group_missions.h"
+#include "common/rof_mercenary_progression.h"
 #include "common/hot_group_missions.h"
 #include "dodh_longshadow_source.h"
 #include "common/shared_core/dodh_longshadow_sources.h"
@@ -988,6 +989,12 @@ bool ClientTaskState::CanUpdate(Client* client, const TaskUpdateFilter& filter, 
 	if (activity.activity_type != filter.type)
 	{
 		return false;
+	}
+	if (filter.type == TaskActivityType::Kill) {
+		const auto *route = RofMercenaryProgression::Find(task_id);
+		if (route && route->kill_buff && !client->FindBuff(route->kill_buff)) {
+			return false;
+		}
 	}
 
 	if (activity.dz_switch_id != 0 && activity.dz_switch_id != filter.dz_switch_id)
@@ -3874,6 +3881,20 @@ void ClientTaskState::AcceptNewTask(
 			}
 			const auto distance = giver->CalculateDistance(client);
 			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+				return;
+			}
+		}
+		if (const auto *route = RofMercenaryProgression::Find(task_id)) {
+			auto *giver = entity_list.GetNPCByID(npc_entity_id);
+			const auto expected_type = route->shared ? TaskType::Shared : TaskType::Quest;
+			if (task->type != expected_type || !zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 ||
+				!RofMercenaryProgression::IsRequester(*route, zone->GetZoneID(), zone->GetInstanceVersion(),
+					zone->GetInstanceID(), giver->GetNPCTypeID(), giver->GetSpawnPointID())) {
+				return;
+			}
+			const auto distance = giver->CalculateDistance(client);
+			if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE ||
+				!RofMercenaryProgression::HasEarnedRequest(database, *route, client->CharacterID())) {
 				return;
 			}
 		}

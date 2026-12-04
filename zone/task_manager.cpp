@@ -1,5 +1,6 @@
 #include "common/dodh_longshadow_admission.h"
 #include "common/rof_group_missions.h"
+#include "common/rof_mercenary_progression.h"
 #include "common/hot_group_missions.h"
 #include "common/sod_reward_quote.h"
 #include "fire_run_terminal_scene.h"
@@ -1198,6 +1199,12 @@ bool TaskManager::CanOfferSharedTask(int task_id, const SharedTaskRequest& reque
 		(!GrellethProgression::AllowsRoster(task_id, request) ||
 		 !GrellethProgression::HasEarnedRequest(database, task_id, request.leader_id))) {
 		return false;
+	}
+	if (const auto *route = RofMercenaryProgression::Find(task_id)) {
+		if (!RofMercenaryProgression::AllowsRoster(*route, request) ||
+			!RofMercenaryProgression::HasEarnedRequest(database, *route, request.leader_id)) {
+			return false;
+		}
 	}
 	if (const auto *route = FinalRofProgression::Find(task_id)) {
 		if (!FinalRofProgression::AllowsRoster(*route, request) ||
