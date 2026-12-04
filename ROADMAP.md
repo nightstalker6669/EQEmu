@@ -712,6 +712,19 @@ May RoF2 testing covered all 29 tasks and 144 objectives across 13 personal ques
 
 </details>
 
+<details>
+<summary>May 2013 Rain of Fear — Ten-zone Mercenary progression in r57</summary>
+
+Adds 87 tasks and achievement credit for eight existing Master Hunter Jilare tasks, covering all 95 required slots across Shard’s Landing, East Wastes, Crystal Caverns, Kael Drakkel, the Breeding Grounds, Evantil, Grelleth’s Palace, Chapterhouse of the Fallen, Chelsith Reborn, and Plane of Shadow. The batch includes 354 new objectives, 15 public quest contacts, and 12 public shared tasks. The existing Valley of King Xorbb Mercenary chain remains in place.
+
+May 2013 RoF2 testing verified all ten zone Mercenary achievements and saved completion after normal relog. Champion of Shadow of Fear was earned with all four child achievements. Lesser Champion of Rain of Fear remained at 14 of 18 prerequisites on the test character. Its existing prerequisites still apply.
+
+The compatible routes and dialogue are project-authored. QA used supported staging and combat aids. Asupi’s delivery dialogue can replace a missing garlic or onion during the corresponding active hand-in. The Otherworldly Vision timed eligibility gate passed native testing. Its inherited client post-effects remain unsupported. Unverified cash, numeric XP, fixed AA, and historical multi-faction awards for Fear Begins at Home are unset. Optional challenges and July Heart of Fear are outside this release.
+
+[Server r57](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r57-a1-59fb556ec062) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-03-rof-mercenary) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/c401e24e946cd542673c173c10401c76c3aeaa02/releases/peq-rof2-2026-12-03-rof-mercenary/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
