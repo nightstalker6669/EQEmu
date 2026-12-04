@@ -12,8 +12,10 @@ function event_trade(e)
 end
 
 local final_arc = require("final_rof_progression")
+local raid_admission = require("rof_tier_one_raid_admission")
 local previous_hero_say = event_say
 function event_say(e)
+    if raid_admission.say(e, "shard") then return end
     if final_arc.request(e, 752109, true) then return end
     return previous_hero_say(e)
 end

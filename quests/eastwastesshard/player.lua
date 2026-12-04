@@ -52,10 +52,18 @@ function event_click_door(e)
 end
 
 local final_arc = require("final_rof_progression")
+local raid_admission = require("rof_tier_one_raid_admission")
 local previous_fear_shield_click = event_click_door
 function event_click_door(e)
     local result = previous_fear_shield_click(e)
     if result and result ~= 0 then return result end
     if final_arc.shield(e) then return 1 end
+    if raid_admission.east_click(e) then return 1 end
     return result
+end
+
+local previous_raid_popup = event_popup_response
+function event_popup_response(e)
+    if raid_admission.east_confirm(e) then return 1 end
+    if previous_raid_popup then return previous_raid_popup(e) end
 end

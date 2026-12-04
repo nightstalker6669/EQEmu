@@ -9,6 +9,7 @@
 #include "fungal_item_operation_source.h"
 #include "dodh_spell_hail.h"
 #include "dodh_cocoon_open_receipt.h"
+#include "rof_tier_one_raid.h"
 #include <ctime>
 #include "fire_run_terminal_scene.h"
 #include "fire_run_terminal_custody.h"
@@ -5825,6 +5826,7 @@ void Client::HandleLDoNOpen(NPC *target)
 {
 	const auto *hot_chest = target ? HouseOfThuleGroup::FindChest(target->GetNPCTypeID()) : nullptr;
 	const auto *rof_chest = target ? RofGroupMissions::FindChest(target->GetNPCTypeID()) : nullptr;
+	const auto *rof_raid_cache = target ? RofTierOneRaid::FindCache(target->GetNPCTypeID()) : nullptr;
 	if (rof_chest) {
 		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
 		if (target->GetSpawnPointID() != rof_chest->chest_spawn || !zone || !dz ||
@@ -5945,6 +5947,35 @@ void Client::HandleLDoNOpen(NPC *target)
 		else
 		{
 			if (DodhBellfastNeran::Open(*this, *target)) return;
+			DynamicZone *rof_raid_dz = nullptr;
+			uint16 rof_raid_cache_entity = 0;
+			if (rof_raid_cache) {
+				auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+				if (!dz || !zone->GetInstanceID() || dz->GetInstanceID() != zone->GetInstanceID() ||
+					dz->GetZoneID() != rof_raid_cache->zone_id || dz->GetName() != rof_raid_cache->name ||
+					dz->GetZoneVersion() != RofTierOneRaid::ZoneVersion || dz->GetType() != DynamicZoneType::Expedition ||
+					dz->IsExpired() || !dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
+					target->GetEntityVariable("dodh_raid:occurrence") != dz->GetUUID()) {
+					return;
+				}
+				// Claim before destroying the live cache. A rejected update leaves it available to retry.
+				const auto claimed = database.QueryDatabase(fmt::format(
+					"UPDATE rof_tier_one_raid_victories v "
+					"JOIN rof_tier_one_raid_victories opener ON opener.dz_uuid=v.dz_uuid "
+					"AND opener.template_id=v.template_id AND opener.instance_id=v.instance_id "
+					"SET v.cache_opened=1 WHERE v.dz_uuid='{}' AND v.template_id={} "
+					"AND v.instance_id={} AND opener.character_id={} AND opener.cache_opened=0 AND v.cache_opened=0",
+					Strings::Escape(dz->GetUUID()), rof_raid_cache->template_id, dz->GetInstanceID(), CharacterID()));
+				if (!claimed.Success()) {
+					Message(Chat::Red, "The cache could not be opened. Try again.");
+					return;
+				}
+				if (!claimed.RowsAffected()) {
+					return;
+				}
+				rof_raid_dz = dz;
+				rof_raid_cache_entity = target->GetID();
+			}
 			target->AddToHateList(this, 0, 500000, false, false, false);
 			if(target->GetLDoNTrapType() != 0)
 			{
@@ -5968,12 +5999,29 @@ void Client::HandleLDoNOpen(NPC *target)
                     target->GetNPCTypeID() == 356901)) &&
                 !target->GetEntityVariable("rof2_dodh_scene_actor").empty();
             const DodhCocoonOpen::ScopedOpen opened(
-                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || rof_chest)
+                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || rof_chest || rof_raid_cache)
                     ? target : nullptr, this);
             if (dodh_demi_chest) {
                 target->SetEntityVariable("dodh_demi:opened", std::to_string(CharacterID()));
             }
-			if (target->Death(this, 0, SPELL_UNKNOWN, EQ::skills::SkillHandtoHand)) {
+			const bool cache_death = target->Death(this, 0, SPELL_UNKNOWN, EQ::skills::SkillHandtoHand);
+			if (rof_raid_dz) {
+				const auto *corpse = entity_list.GetCorpseByID(rof_raid_cache_entity);
+				if (cache_death && corpse && corpse->GetNPCTypeID() == rof_raid_cache->npc_type) {
+					// Unlock only the corpse produced by this successful open.
+					rof_raid_dz->SetLootEvent(rof_raid_cache_entity, RofTierOneRaid::CacheLootEvent, DzLootEvent::Type::Entity);
+				} else if (!corpse) {
+					// No loot exists. Hand back the claim so a live or rebuilt cache can be opened.
+					const auto released = database.QueryDatabase(fmt::format(
+						"UPDATE rof_tier_one_raid_victories SET cache_opened=0 WHERE dz_uuid='{}' "
+						"AND template_id={} AND instance_id={} AND cache_opened=1",
+						Strings::Escape(rof_raid_dz->GetUUID()), rof_raid_cache->template_id, rof_raid_dz->GetInstanceID()));
+					if (!released.Success() || !released.RowsAffected()) {
+						LogExpeditions("Could not release Tier One cache claim for DZ [{}]", rof_raid_dz->GetID());
+					}
+				}
+			}
+			if (cache_death) {
 				if (hot_chest) {
 					UpdateTaskActivity(hot_chest->task, hot_chest->activity, 1);
 				}
@@ -7726,6 +7774,80 @@ int Client::GrantSodChronobines(uint32 pending, uint64 entry, uint32 amount)
   parse->EventPlayer(EVENT_ALT_CURRENCY_GAIN,this,export_string,0);
  }
  return 1;
+}
+
+bool Client::ClaimRofTierOneRaidVictory(uint32 template_id)
+{
+	constexpr uint32 currency_id = 27;
+	constexpr uint32 reward = 10;
+	if (template_id < 921100 || template_id > 921103 || !alternate_currency_loaded || !zone ||
+		!zone->DoesAlternateCurrencyExist(currency_id) || m_inventory_session_rejected ||
+		m_mercenary_persistence_failed || !database.TransactionBeginStrict().Success()) {
+		return false;
+	}
+
+	const auto rollback = []() {
+		database.TransactionRollbackStrict();
+		return false;
+	};
+	auto receipts = database.QueryDatabase(fmt::format(
+		"SELECT granted_at FROM rof_tier_one_raid_victories "
+		"WHERE character_id={} AND template_id={} FOR UPDATE", CharacterID(), template_id));
+	if (!receipts.Success() || !receipts.RowCount()) {
+		return rollback();
+	}
+
+	uint64 pending = 0;
+	for (auto row = receipts.begin(); row != receipts.end(); ++row) {
+		const auto granted_at = SharedTaskAdmission::Number(row[0]);
+		if (!granted_at) {
+			return rollback();
+		}
+		pending += *granted_at == 0;
+	}
+	if (!pending) {
+		database.TransactionRollbackStrict();
+		return true;
+	}
+	if (!database.QueryDatabase(fmt::format(
+		"INSERT INTO character_alt_currency (char_id,currency_id,amount) VALUES ({},{},0) "
+		"ON DUPLICATE KEY UPDATE char_id=char_id", CharacterID(), currency_id)).Success()) {
+		return rollback();
+	}
+
+	auto wallet = database.QueryDatabase(fmt::format(
+		"SELECT amount FROM character_alt_currency WHERE char_id={} AND currency_id={} FOR UPDATE",
+		CharacterID(), currency_id));
+	if (!wallet.Success() || wallet.RowCount() != 1) {
+		return rollback();
+	}
+	const auto balance = SharedTaskAdmission::Number(wallet.begin()[0]);
+	const auto amount = pending * reward;
+	if (!balance || *balance != GetAlternateCurrencyValue(currency_id) || *balance + amount > INT32_MAX) {
+		return rollback();
+	}
+	const auto next = static_cast<uint32>(*balance + amount);
+	const auto paid = database.QueryDatabase(fmt::format(
+		"UPDATE character_alt_currency SET amount={} WHERE char_id={} AND currency_id={} AND amount={}",
+		next, CharacterID(), currency_id, *balance));
+	const auto marked = database.QueryDatabase(fmt::format(
+		"UPDATE rof_tier_one_raid_victories SET granted_at=UNIX_TIMESTAMP() "
+		"WHERE character_id={} AND template_id={} AND granted_at=0", CharacterID(), template_id));
+	if (!paid.Success() || paid.RowsAffected() != 1 || !marked.Success() || marked.RowsAffected() != pending) {
+		return rollback();
+	}
+	if (!database.TransactionCommitStrict().Success()) {
+		// If the commit acknowledgement was lost, reconnect before touching this wallet again.
+		m_inventory_session_rejected = true;
+		return rollback();
+	}
+
+	alternate_currency[currency_id] = next;
+	SendAlternateCurrencyValue(currency_id);
+	if (parse->PlayerHasQuestSub(EVENT_ALT_CURRENCY_GAIN)) {
+		parse->EventPlayer(EVENT_ALT_CURRENCY_GAIN, this, fmt::format("{} {} {}", currency_id, amount, next), 0);
+	}
+	return true;
 }
 
 bool Client::SetAlternateCurrencyValue(uint32 currency_id, uint32 new_amount)

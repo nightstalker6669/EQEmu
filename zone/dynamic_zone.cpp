@@ -17,6 +17,7 @@
 	along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
 #include "dynamic_zone.h"
+#include "rof_tier_one_raid.h"
 
 #include "common/repositories/character_expedition_lockouts_repository.h"
 #include "common/repositories/dynamic_zone_lockouts_repository.h"
@@ -1362,6 +1363,22 @@ bool DynamicZone::CanClientLootCorpse(Client* client, uint32_t npc_type_id, uint
 	if (!HasMember(client->CharacterID()))
 	{
 		return false;
+	}
+
+	if (const auto *cache = RofTierOneRaid::FindCache(npc_type_id)) {
+		if (GetType() != DynamicZoneType::Expedition || GetZoneID() != cache->zone_id ||
+			GetZoneVersion() != RofTierOneRaid::ZoneVersion || GetName() != cache->name || IsExpired() ||
+			!HasDatabaseMember(client->CharacterID()) ||
+			GetLootEvent(entity_id, DzLootEvent::Type::Entity) != RofTierOneRaid::CacheLootEvent) {
+			return false;
+		}
+		const auto earned = database.QueryDatabase(fmt::format(
+			"SELECT 1 FROM rof_tier_one_raid_victories WHERE dz_uuid='{}' "
+			"AND template_id={} AND instance_id={} AND character_id={} AND cache_opened=1",
+			Strings::Escape(GetUUID()), cache->template_id, GetInstanceID(), client->CharacterID()));
+		if (!earned.Success() || earned.RowCount() != 1) {
+			return false;
+		}
 	}
 
 	// expeditions may prevent looting based on client's lockouts

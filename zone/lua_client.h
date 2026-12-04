@@ -443,6 +443,7 @@ public:
     bool HasAshengateFaction(uint32 version, bool kindly);
     bool HasAshengateVergalidMark();
     bool ReconcileAshengateGive();
+    bool ClaimRofTierOneRaidVictory(uint32 template_id);
     bool CommitAshengateSabotage();
     bool ReceiveVergalidDoomingExile(Lua_Mob caster);
 	std::string GetSharedTaskIdentity();

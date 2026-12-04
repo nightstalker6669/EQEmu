@@ -2,6 +2,7 @@
 #include "common/rof_group_missions.h"
 #include "common/hot_group_missions.h"
 #include "dodh_cocoon_open_receipt.h"
+#include "rof_tier_one_raid.h"
 #include "dodh_draygun_heal.h"
 #include "fire_run_terminal_scene.h"
 #include "death_experience.h"
@@ -2498,7 +2499,8 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 
 bool NPC::Death(Mob* killer_mob, int64 damage, int32 spell, EQ::skills::SkillType attack_skill, KilledByTypes killed_by, bool is_buff_tic)
 {
-	if ((RofGroupMissions::FindChest(GetNPCTypeID()) || HouseOfThuleGroup::FindChest(GetNPCTypeID())) &&
+	if ((RofGroupMissions::FindChest(GetNPCTypeID()) || HouseOfThuleGroup::FindChest(GetNPCTypeID()) ||
+		 RofTierOneRaid::FindCache(GetNPCTypeID())) &&
 		!DodhCocoonOpen::ScopedOpen::Matches(this, killer_mob)) {
 		return false;
 	}
