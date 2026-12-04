@@ -725,6 +725,19 @@ The compatible routes and dialogue are project-authored. QA used supported stagi
 
 </details>
 
+<details>
+<summary>Rain of Fear — Four Tier 1 raid expeditions in r59</summary>
+
+High Priest Syltetzalvek, The Madness of King Tormax, Danela’s Stand, and Zeixshi-Kar’s Shard have raid requests, reward caches, and persistent victory receipts. The East Wastes raid requires earned victories in both Kael and Crystal Caverns.
+
+May 2013 RoF2 testing verified all four wins and cache runs, 23 earned victory receipts with matching Conqueror awards, and five-day victory and replay timers through the standard expedition lockout system. Relog and independent database readback confirmed saved credit and loot. The test verified that an absent member did not receive the missed victory. The RoF2 client verified East Wastes denial with one credential and admission with both. A pinned LuaJIT test covered denial with zero credentials.
+
+The encounters, routes, and loot weights are project-authored. Native QA exercised the six-player admission floor with assisted movement and combat. Large-roster load and unassisted tuning were outside the test. Victory and currency persist across camp and relog. Unlooted cache contents can be lost if the zone process stops after a cache opens.
+
+[Server r59](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r59-a2-46d77827f527) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-04-rof-tier1-raids-corrected) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/febea3d4cfe08700202a40bc018919176cb874be/releases/peq-rof2-2026-12-04-rof-tier1-raids-corrected/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
