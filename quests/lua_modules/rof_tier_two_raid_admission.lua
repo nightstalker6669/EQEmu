@@ -50,13 +50,13 @@ local function complete_roster(raid, spec)
             .. " v WHERE v.character_id=r.charid AND v." .. key .. "=?)"
     end
     args[#args + 1] = raid:GetID()
-    local row = read_one("SELECT COUNT(*),SUM(" .. table.concat(missing, " OR ")
+    local row = read_one("SELECT COUNT(*),SUM(" .. (#missing>0 and table.concat(missing, " OR ") or "0")
         .. ") FROM raid_members r WHERE r.raidid=? AND r.charid>0", args)
     return row and tonumber(row[1]) and tonumber(row[1]) >= 6 and tonumber(row[1]) <= 54
         and tonumber(row[2]) == 0
 end
 
-local function request(client, spec)
+function M.request(client, spec)
     local raid = client:GetRaid()
     if not raid.valid or not raid:IsLeader(client) then
         client:Message(13, "Only your raid leader may request this expedition.")
@@ -101,7 +101,7 @@ function M.say(e, key)
         return true
     end
     if words == spec.request then
-        request(client, spec)
+        M.request(client, spec)
         return true
     end
     local claim = spec.tier == 3 and "claim tier three raid winnings" or "claim tier two raid winnings"

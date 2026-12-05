@@ -446,6 +446,7 @@ public:
     bool ClaimRofTierOneRaidVictory(uint32 template_id);
     bool ClaimRofTierTwoRaidVictory(uint32 event_id);
     bool ClaimRofTierThreeRaidVictory(uint32 event_id);
+    bool ClaimCorruptedTovRaidVictory(uint32 event_id);
     bool CommitAshengateSabotage();
     bool ReceiveVergalidDoomingExile(Lua_Mob caster);
 	std::string GetSharedTaskIdentity();

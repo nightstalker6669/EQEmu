@@ -16,14 +16,21 @@ struct Cache {
 	const char *loot_event = "Victory";
 	uint8_t tier = 2;
 	bool shawl_cache = false;
+	bool corrupted_tov = false;
 
 	constexpr const char *EventTable() const
 	{
+		if (corrupted_tov) {
+			return "rof_corrupted_tov_raid_events";
+		}
 		return tier == 3 ? "rof_tier_three_raid_events" : "rof_tier_two_raid_events";
 	}
 
 	constexpr const char *VictoryTable() const
 	{
+		if (corrupted_tov) {
+			return "rof_corrupted_tov_raid_victories";
+		}
 		return tier == 3 ? "rof_tier_three_raid_victories" : "rof_tier_two_raid_victories";
 	}
 
@@ -35,7 +42,7 @@ struct Cache {
 
 inline constexpr int ZoneVersion = 31;
 inline constexpr const char *CacheLootEvent = "Victory";
-inline constexpr std::array<Cache, 15> Caches{{
+inline constexpr std::array<Cache, 28> Caches{{
 	{304121103, 921100, 752, "High Priest Syltetzalvek"},
 	{304121123, 921101, 754, "The Madness of King Tormax"},
 	{304121143, 921102, 756, "Danela's Stand"},
@@ -51,12 +58,25 @@ inline constexpr std::array<Cache, 15> Caches{{
 	{304123103, 921140, 763, "Champions of the People", 31, 304123001, "Champions of the People Victory", 3},
 	{304123123, 921141, 764, "Dispelling the Shadows", 31, 304123002, "Dispelling the Shadows Victory", 3},
 	{304123125, 921141, 764, "Dispelling the Shadows", 31, 304123002, "Dispelling the Shadows Victory", 3, true},
+	{304125103, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125001, "Aaryonar Victory", 0, false, true},
+	{304125108, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125002, "Cekenar Victory", 0, false, true},
+	{304125113, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125003, "Dagarn the Destroyer Victory", 0, false, true},
+	{304125118, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125004, "Jorlleag Victory", 0, false, true},
+	{304125123, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125005, "Lady Mirenilla Victory", 0, false, true},
+	{304125128, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125006, "Lady Nevederia Victory", 0, false, true},
+	{304125133, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125007, "Lord Feshlak Victory", 0, false, true},
+	{304125138, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125008, "Lord Koi`Doken Victory", 0, false, true},
+	{304125143, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125009, "Lord Kreizenn Victory", 0, false, true},
+	{304125148, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125010, "Lord Vyemm Victory", 0, false, true},
+	{304125153, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125011, "Sevalak Victory", 0, false, true},
+	{304125158, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125012, "Zlexak Victory", 0, false, true},
+	{304125163, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125013, "Vulak`Aerr Victory", 0, false, true},
 }};
 
 inline const Cache *FindHigherTierEvent(uint32_t event_id, uint8_t tier)
 {
 	for (const auto &cache : Caches) {
-		if (cache.event_id && cache.event_id == event_id && cache.tier == tier) {
+		if (!cache.corrupted_tov && cache.event_id && cache.event_id == event_id && cache.tier == tier) {
 			return &cache;
 		}
 	}

@@ -7815,6 +7815,14 @@ bool Client::ClaimRofTierThreeRaidVictory(uint32 event_id)
 	return raid && ClaimRofRaidCurrency(29, raid->VictoryTable(), "event_id", event_id);
 }
 
+bool Client::ClaimCorruptedTovRaidVictory(uint32 event_id)
+{
+	if (event_id != 304125013) {
+		return false;
+	}
+	return ClaimRofRaidCurrency(28, "rof_corrupted_tov_raid_victories", "event_id", event_id);
+}
+
 bool Client::ClaimRofRaidCurrency(uint32 currency_id, const char *table, const char *selector, uint32 id)
 {
 	constexpr uint32 reward = 10;

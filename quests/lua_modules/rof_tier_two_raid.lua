@@ -24,13 +24,17 @@ function M.reconcile(client, spec)
     for _, event in ipairs(spec.events) do
         if read_one(([[SELECT 1 FROM %s_victories WHERE character_id=? AND template_id=? AND event_id=? LIMIT 1]])
             :format(raids.storage(spec)), {client:CharacterID(), spec.template, event.id}) then
-            if spec.tier == 3 then
+            if spec.corrupted_tov then
+                if event.currency then client:ClaimCorruptedTovRaidVictory(event.id) end
+            elseif spec.tier == 3 then
                 client:ClaimRofTierThreeRaidVictory(event.id)
             else
                 client:ClaimRofTierTwoRaidVictory(event.id)
             end
-            client:SetAchievementProgress(event.achievement, 1, event.component, 1, false)
-            if spec.tier ~= 3 then
+            if event.achievement then
+                client:SetAchievementProgress(event.achievement, 1, event.component, 1, false)
+            end
+            if spec.tier ~= 3 and not spec.corrupted_tov then
                 local aggregate = spec.tier_two_prior and 2000040 or 2000030
                 local component_type = spec == raids.velishan and 2 or 1
                 client:SetAchievementProgress(aggregate, component_type, event.component, 1, false)
@@ -135,7 +139,10 @@ function M.say(e, key, index)
     if won then
         M.reconcile(client, spec)
         restore_cache(dz, event, won)
-        if spec.events[index + 1] then
+        if spec.corrupted_tov then
+            guide:Say("This position is secure. Visit another expedition guide or say "
+                .. eq.say_link("leave") .. " to return.")
+        elseif spec.events[index + 1] then
             guide:Say("This position is secure. Speak with the next expedition guide when you are ready.")
         else
             guide:Say("The expedition is complete. Say " .. eq.say_link("leave") .. " to return.")
@@ -159,7 +166,7 @@ function M.say(e, key, index)
             clear(pull)
         end
     elseif not run then
-        guide:Say("Your expedition leader can " .. eq.say_link("begin the assault") .. ". Say "
+        guide:Say("For " .. event.name .. ", your expedition leader can " .. eq.say_link("begin the assault") .. ". Say "
             .. eq.say_link("leave") .. " to return.")
     end
 end

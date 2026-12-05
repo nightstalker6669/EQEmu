@@ -2202,6 +2202,12 @@ bool Lua_Client::ClaimRofTierThreeRaidVictory(uint32 event_id)
 	return self->ClaimRofTierThreeRaidVictory(event_id);
 }
 
+bool Lua_Client::ClaimCorruptedTovRaidVictory(uint32 event_id)
+{
+	Lua_Safe_Call_Bool();
+	return self->ClaimCorruptedTovRaidVictory(event_id);
+}
+
 bool Lua_Client::ReconcileAshengateGive()
 {
     Lua_Safe_Call_Bool();
@@ -4721,6 +4727,7 @@ luabind::scope lua_register_client() {
     .def("ClaimRofTierOneRaidVictory", &Lua_Client::ClaimRofTierOneRaidVictory)
     .def("ClaimRofTierTwoRaidVictory", &Lua_Client::ClaimRofTierTwoRaidVictory)
     .def("ClaimRofTierThreeRaidVictory", &Lua_Client::ClaimRofTierThreeRaidVictory)
+    .def("ClaimCorruptedTovRaidVictory", &Lua_Client::ClaimCorruptedTovRaidVictory)
     .def("CommitAshengateSabotage", &Lua_Client::CommitAshengateSabotage)
     .def("ReceiveVergalidDoomingExile", &Lua_Client::ReceiveVergalidDoomingExile)
 	.def("CompleteTask", (bool(Lua_Client::*)(int))&Lua_Client::CompleteTask)
