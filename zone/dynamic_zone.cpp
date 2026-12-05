@@ -1367,12 +1367,20 @@ bool DynamicZone::CanClientLootCorpse(Client* client, uint32_t npc_type_id, uint
 
 	if (const auto *cache = RofTierOneRaid::FindCache(npc_type_id)) {
 		if (GetType() != DynamicZoneType::Expedition || GetZoneID() != cache->zone_id ||
-			GetZoneVersion() != RofTierOneRaid::ZoneVersion || GetName() != cache->name || IsExpired() ||
+			GetZoneVersion() != cache->version || GetName() != cache->name || IsExpired() ||
 			!HasDatabaseMember(client->CharacterID()) ||
-			GetLootEvent(entity_id, DzLootEvent::Type::Entity) != RofTierOneRaid::CacheLootEvent) {
+			GetLootEvent(entity_id, DzLootEvent::Type::Entity) != cache->loot_event) {
 			return false;
 		}
-		const auto earned = database.QueryDatabase(fmt::format(
+		const auto earned = database.QueryDatabase(cache->event_id
+			? fmt::format(
+				"SELECT 1 FROM rof_tier_two_raid_victories v JOIN rof_tier_two_raid_events e "
+				"ON v.dz_uuid=e.dz_uuid AND v.template_id=e.template_id AND v.event_id=e.event_id "
+				"AND v.instance_id=e.instance_id WHERE e.dz_uuid='{}' AND e.template_id={} "
+				"AND e.event_id={} AND e.instance_id={} AND v.character_id={} AND e.cache_opened=1",
+				Strings::Escape(GetUUID()), cache->template_id, cache->event_id,
+				GetInstanceID(), client->CharacterID())
+			: fmt::format(
 			"SELECT 1 FROM rof_tier_one_raid_victories WHERE dz_uuid='{}' "
 			"AND template_id={} AND instance_id={} AND character_id={} AND cache_opened=1",
 			Strings::Escape(GetUUID()), cache->template_id, GetInstanceID(), client->CharacterID()));

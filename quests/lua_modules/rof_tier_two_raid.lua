@@ -1,0 +1,196 @@
+local raids = require("rof_tier_two_raid_data")
+local admission = require("rof_tier_two_raid_admission")
+local runtime = require("rof2_dodh_raid_runtime")
+local read_one = require("rof2_dodh_scene_receipts").read_one
+
+local M = {}
+local run
+local serial = 0
+local timer_name = "tier_two_assault"
+
+local function receipt(dz, spec, event_id)
+    return read_one([[
+        SELECT won_at,cache_opened FROM rof_tier_two_raid_events
+        WHERE dz_uuid=? AND template_id=? AND event_id=? AND instance_id=?
+    ]], {dz:GetUUID(), spec.template, event_id, dz:GetInstanceID()})
+end
+
+local function matches(dz, spec, client)
+    local actual = runtime.scope(client, spec)
+    return actual and actual:GetUUID() == dz:GetUUID() and admission.can_attend(client, spec)
+end
+
+function M.reconcile(client, spec)
+    for _, event in ipairs(spec.events) do
+        if read_one([[
+            SELECT 1 FROM rof_tier_two_raid_victories WHERE character_id=? AND template_id=? AND event_id=? LIMIT 1
+        ]], {client:CharacterID(), spec.template, event.id}) then
+            client:ClaimRofTierTwoRaidVictory(event.id)
+            client:SetAchievementProgress(event.achievement, 1, event.component, 1, false)
+            local aggregate = spec.tier_two_prior and 2000040 or 2000030
+            local component_type = spec == raids.velishan and 2 or 1
+            client:SetAchievementProgress(aggregate, component_type, event.component, 1, false)
+        end
+    end
+end
+
+local function restore_cache(dz, event, won)
+    local seconds = tonumber(won[1]) + raids.lockout_seconds - os.time()
+    if seconds <= 0 then return end
+    if not dz:HasLockout(event.lockout) then dz:AddLockout(event.lockout, seconds) end
+    if not dz:HasReplayLockout() then dz:AddReplayLockout(seconds) end
+    if tonumber(won[2]) ~= 0 then return end
+    for npc in eq.get_entity_list():GetNPCList().entries do
+        if npc.valid and npc:GetNPCTypeID() == event.cache then return end
+    end
+    runtime.spawn_owned(event.cache, event.cache_pad, dz:GetUUID())
+end
+
+local function leave(client, spec)
+    local point = spec.return_point
+    client:MovePCInstance(spec.contact_zone, 0, point[1], point[2], point[3], point[4])
+end
+
+function M.arrival(e, key)
+    local spec, client = raids[key], e.self
+    local dz = runtime.scope(client, spec)
+    if not dz or not admission.can_attend(client, spec) then
+        leave(client, spec)
+        return
+    end
+    M.reconcile(client, spec)
+    for _, event in ipairs(spec.events) do
+        local won = receipt(dz, spec, event.id)
+        if won then restore_cache(dz, event, won) end
+    end
+end
+
+local function clear(pull)
+    for id, npc_type in pairs(pull.living) do
+        local npc = runtime.owned(pull.mark, id, npc_type)
+        if npc then npc:Depop(false) end
+    end
+    eq.stop_timer(timer_name, pull.guide)
+    run = nil
+end
+
+local function start_wave(pull, target)
+    pull.wave = pull.wave + 1
+    local event = pull.event
+    local count = event.waves[pull.wave]
+    local npc_type = count and event.guard or event.boss
+    pull.guide:Say(event.orders[pull.wave] or "The commander approaches.")
+    for i = 1, count or 1 do
+        local npc = runtime.spawn_owned(npc_type, event.pads[i], pull.mark)
+        if not npc then return false end
+        pull.living[npc:GetID()] = npc_type
+        npc:AddToHateList(target, 1)
+    end
+    return true
+end
+
+local function save(pull)
+    local dz, spec, event = pull.dz, pull.spec, pull.event
+    local db, statement
+    pcall(function()
+        db = Database(Database.Default)
+        statement = db:prepare("CALL record_rof_tier_two_raid_event(?,?,?,?,?,?,?)")
+        statement:execute({dz:GetID(), dz:GetUUID(), spec.template, event.id, dz:GetInstanceID(),
+            #pull.members, table.concat(pull.members, ",")})
+    end)
+    if statement then statement:close() end
+    if db then db:close() end
+
+    local won = receipt(dz, spec, event.id)
+    if not won then return end
+    clear(pull)
+    for client in eq.get_entity_list():GetClientList().entries do
+        if matches(dz, spec, client) then M.reconcile(client, spec) end
+    end
+    restore_cache(dz, event, won)
+end
+
+function M.say(e, key, index)
+    local spec, guide, client = raids[key], e.self, e.other
+    local event = spec.events[index]
+    if not runtime.actor(guide, {npc=event.guide, spawn=event.guide+200}) then return end
+    local dz = runtime.scope(client, spec)
+    if not dz or not admission.can_attend(client, spec) then return end
+    local words = (e.message or ""):lower()
+    if words == "leave" then leave(client, spec); return end
+    local won = receipt(dz, spec, event.id)
+    if won then
+        M.reconcile(client, spec)
+        restore_cache(dz, event, won)
+        if spec.events[index + 1] then
+            guide:Say("This position is secure. Speak with the next expedition guide when you are ready.")
+        else
+            guide:Say("The expedition is complete. Say " .. eq.say_link("leave") .. " to return.")
+        end
+        return
+    end
+    if won == nil then return end
+    if event.previous and not receipt(dz, spec, event.previous) then
+        guide:Say("Secure the preceding position before advancing.")
+        return
+    end
+    if not run and words == "begin the assault" and dz:GetLeaderName() == client:GetName() then
+        serial = serial + 1
+        local pull = {dz=dz, spec=spec, event=event, guide=guide, living={}, wave=0,
+            mark=dz:GetUUID() .. ":" .. event.id .. ":" .. serial, idle_since=0}
+        run = pull
+        if start_wave(pull, client) then
+            dz:SetLocked(true)
+            eq.set_timer(timer_name, 5000, guide)
+        else
+            clear(pull)
+        end
+    elseif not run then
+        guide:Say("Your expedition leader can " .. eq.say_link("begin the assault") .. ". Say "
+            .. eq.say_link("leave") .. " to return.")
+    end
+end
+
+function M.timer(e)
+    local pull = run
+    if e.timer ~= timer_name or not pull or e.self:GetID() ~= pull.guide:GetID()
+        or not runtime.in_instance(pull.dz) then return end
+    if pull.members then save(pull); return end
+    for id, npc_type in pairs(pull.living) do
+        local npc = runtime.owned(pull.mark, id, npc_type)
+        if npc and npc:IsEngaged() then pull.idle_since = 0; return end
+    end
+    local now = os.time()
+    if pull.idle_since == 0 then pull.idle_since = now end
+    if now - pull.idle_since >= 30 then
+        clear(pull)
+        if not pull.event.previous then pull.dz:SetLocked(false) end
+    end
+end
+
+function M.death(e, key, index)
+    local pull = run
+    local event = raids[key].events[index]
+    if not pull or pull.event ~= event or pull.members or not runtime.in_instance(pull.dz) then return end
+    local id, npc_type = e.killed_entity_id, e.self:GetNPCTypeID()
+    if pull.living[id] ~= npc_type or e.self:GetEntityVariable("dodh_raid:occurrence") ~= pull.mark then return end
+    local killer = runtime.owner(e.other)
+    if not matches(pull.dz, pull.spec, killer) then return end
+    pull.living[id] = nil
+    if next(pull.living) then return end
+    if npc_type == event.boss then
+        local members = {}
+        for client in eq.get_entity_list():GetClientList().entries do
+            if matches(pull.dz, pull.spec, client) then members[#members + 1] = client:CharacterID() end
+        end
+        if #members < 1 or #members > 54 then clear(pull); return end
+        table.sort(members)
+        pull.members = members
+        save(pull)
+    elseif not start_wave(pull, killer) then
+        clear(pull)
+        if not event.previous then pull.dz:SetLocked(false) end
+    end
+end
+
+return M

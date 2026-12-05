@@ -3,6 +3,8 @@ local rise = 3040491
 local mission = 3040492
 
 function event_say(e)
+    if require("rof_tier_two_raid_admission").say(e, "zalikor") then return end
+
     if not e.other.valid then
         return
     end

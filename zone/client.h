@@ -1930,6 +1930,7 @@ public:
 	// Native task entry + Chronobine balance commit together; 1=delivered,0=retry,-1=ambiguous.
 	int GrantSodChronobines(uint32 pending_reward_id, uint64 reward_entry_id, uint32 amount);
 	bool ClaimRofTierOneRaidVictory(uint32 template_id);
+	bool ClaimRofTierTwoRaidVictory(uint32 event_id);
 	int GrantSodFaction(uint32 pending_reward_id, uint64 reward_entry_id, uint32 faction_id, uint32 amount);
 	bool PersistSodFaction(int32 faction_id, int32 value, uint8 temp);
 	bool ObserveSodRunestone(uint32 spell_id, int32 slot_id, uint32 serial);
@@ -2182,6 +2183,7 @@ public:
 		std::string return_source;
 	};
 private:
+	bool ClaimRofRaidCurrency(uint32 currency_id, const char *table, const char *selector, uint32 id);
 	friend class FirePersonalOccurrenceSource::SharedSuccessorNative;
 	std::unique_ptr<FirePersonalOccurrenceSource::SharedSuccessorPending> m_fire_shared_successor;
 	friend class FirePersonalOccurrenceSource::PublishedNativeUseSink;

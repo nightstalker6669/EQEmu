@@ -5953,13 +5953,22 @@ void Client::HandleLDoNOpen(NPC *target)
 				auto *dz = zone ? zone->GetDynamicZone() : nullptr;
 				if (!dz || !zone->GetInstanceID() || dz->GetInstanceID() != zone->GetInstanceID() ||
 					dz->GetZoneID() != rof_raid_cache->zone_id || dz->GetName() != rof_raid_cache->name ||
-					dz->GetZoneVersion() != RofTierOneRaid::ZoneVersion || dz->GetType() != DynamicZoneType::Expedition ||
+					dz->GetZoneVersion() != rof_raid_cache->version || dz->GetType() != DynamicZoneType::Expedition ||
 					dz->IsExpired() || !dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
 					target->GetEntityVariable("dodh_raid:occurrence") != dz->GetUUID()) {
 					return;
 				}
 				// Claim before destroying the live cache. A rejected update leaves it available to retry.
-				const auto claimed = database.QueryDatabase(fmt::format(
+				const auto claimed = database.QueryDatabase(rof_raid_cache->event_id
+					? fmt::format(
+						"UPDATE rof_tier_two_raid_events e JOIN rof_tier_two_raid_victories v "
+						"ON v.dz_uuid=e.dz_uuid AND v.template_id=e.template_id AND v.event_id=e.event_id "
+						"AND v.instance_id=e.instance_id SET e.cache_opened=1 "
+						"WHERE e.dz_uuid='{}' AND e.template_id={} AND e.event_id={} AND e.instance_id={} "
+						"AND v.character_id={} AND e.cache_opened=0",
+						Strings::Escape(dz->GetUUID()), rof_raid_cache->template_id, rof_raid_cache->event_id,
+						dz->GetInstanceID(), CharacterID())
+					: fmt::format(
 					"UPDATE rof_tier_one_raid_victories v "
 					"JOIN rof_tier_one_raid_victories opener ON opener.dz_uuid=v.dz_uuid "
 					"AND opener.template_id=v.template_id AND opener.instance_id=v.instance_id "
@@ -6009,15 +6018,21 @@ void Client::HandleLDoNOpen(NPC *target)
 				const auto *corpse = entity_list.GetCorpseByID(rof_raid_cache_entity);
 				if (cache_death && corpse && corpse->GetNPCTypeID() == rof_raid_cache->npc_type) {
 					// Unlock only the corpse produced by this successful open.
-					rof_raid_dz->SetLootEvent(rof_raid_cache_entity, RofTierOneRaid::CacheLootEvent, DzLootEvent::Type::Entity);
+					rof_raid_dz->SetLootEvent(rof_raid_cache_entity, rof_raid_cache->loot_event, DzLootEvent::Type::Entity);
 				} else if (!corpse) {
 					// No loot exists. Hand back the claim so a live or rebuilt cache can be opened.
-					const auto released = database.QueryDatabase(fmt::format(
+					const auto released = database.QueryDatabase(rof_raid_cache->event_id
+						? fmt::format(
+							"UPDATE rof_tier_two_raid_events SET cache_opened=0 WHERE dz_uuid='{}' "
+							"AND template_id={} AND event_id={} AND instance_id={} AND cache_opened=1",
+							Strings::Escape(rof_raid_dz->GetUUID()), rof_raid_cache->template_id,
+							rof_raid_cache->event_id, rof_raid_dz->GetInstanceID())
+						: fmt::format(
 						"UPDATE rof_tier_one_raid_victories SET cache_opened=0 WHERE dz_uuid='{}' "
 						"AND template_id={} AND instance_id={} AND cache_opened=1",
 						Strings::Escape(rof_raid_dz->GetUUID()), rof_raid_cache->template_id, rof_raid_dz->GetInstanceID()));
 					if (!released.Success() || !released.RowsAffected()) {
-						LogExpeditions("Could not release Tier One cache claim for DZ [{}]", rof_raid_dz->GetID());
+						LogExpeditions("Could not release Rain of Fear raid cache claim for DZ [{}]", rof_raid_dz->GetID());
 					}
 				}
 			}
@@ -7778,9 +7793,24 @@ int Client::GrantSodChronobines(uint32 pending, uint64 entry, uint32 amount)
 
 bool Client::ClaimRofTierOneRaidVictory(uint32 template_id)
 {
-	constexpr uint32 currency_id = 27;
+	if (template_id < 921100 || template_id > 921103) {
+		return false;
+	}
+	return ClaimRofRaidCurrency(27, "rof_tier_one_raid_victories", "template_id", template_id);
+}
+
+bool Client::ClaimRofTierTwoRaidVictory(uint32 event_id)
+{
+	if (!RofTierOneRaid::FindTierTwoEvent(event_id)) {
+		return false;
+	}
+	return ClaimRofRaidCurrency(28, "rof_tier_two_raid_victories", "event_id", event_id);
+}
+
+bool Client::ClaimRofRaidCurrency(uint32 currency_id, const char *table, const char *selector, uint32 id)
+{
 	constexpr uint32 reward = 10;
-	if (template_id < 921100 || template_id > 921103 || !alternate_currency_loaded || !zone ||
+	if (!alternate_currency_loaded || !zone ||
 		!zone->DoesAlternateCurrencyExist(currency_id) || m_inventory_session_rejected ||
 		m_mercenary_persistence_failed || !database.TransactionBeginStrict().Success()) {
 		return false;
@@ -7791,8 +7821,8 @@ bool Client::ClaimRofTierOneRaidVictory(uint32 template_id)
 		return false;
 	};
 	auto receipts = database.QueryDatabase(fmt::format(
-		"SELECT granted_at FROM rof_tier_one_raid_victories "
-		"WHERE character_id={} AND template_id={} FOR UPDATE", CharacterID(), template_id));
+		"SELECT granted_at FROM {} WHERE character_id={} AND {}={} FOR UPDATE",
+		table, CharacterID(), selector, id));
 	if (!receipts.Success() || !receipts.RowCount()) {
 		return rollback();
 	}
@@ -7831,8 +7861,8 @@ bool Client::ClaimRofTierOneRaidVictory(uint32 template_id)
 		"UPDATE character_alt_currency SET amount={} WHERE char_id={} AND currency_id={} AND amount={}",
 		next, CharacterID(), currency_id, *balance));
 	const auto marked = database.QueryDatabase(fmt::format(
-		"UPDATE rof_tier_one_raid_victories SET granted_at=UNIX_TIMESTAMP() "
-		"WHERE character_id={} AND template_id={} AND granted_at=0", CharacterID(), template_id));
+		"UPDATE {} SET granted_at=UNIX_TIMESTAMP() WHERE character_id={} AND {}={} AND granted_at=0",
+		table, CharacterID(), selector, id));
 	if (!paid.Success() || paid.RowsAffected() != 1 || !marked.Success() || marked.RowsAffected() != pending) {
 		return rollback();
 	}

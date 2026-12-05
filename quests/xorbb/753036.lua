@@ -80,6 +80,8 @@ end
 -- Compose only with a reviewed predecessor; unknown callbacks need a merge.
 local previous_say=event_say
 function event_say(e)
+    if require("rof_tier_two_raid_admission").say(e, "xorbb") then return end
+
  local old
  if previous_say then old=previous_say(e)end
  require('achievement_quest_xorbb').say(e)

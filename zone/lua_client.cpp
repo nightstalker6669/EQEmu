@@ -2190,6 +2190,12 @@ bool Lua_Client::ClaimRofTierOneRaidVictory(uint32 template_id)
 	return self->ClaimRofTierOneRaidVictory(template_id);
 }
 
+bool Lua_Client::ClaimRofTierTwoRaidVictory(uint32 event_id)
+{
+	Lua_Safe_Call_Bool();
+	return self->ClaimRofTierTwoRaidVictory(event_id);
+}
+
 bool Lua_Client::ReconcileAshengateGive()
 {
     Lua_Safe_Call_Bool();
@@ -4707,6 +4713,7 @@ luabind::scope lua_register_client() {
     .def("HasAshengateVergalidMark", &Lua_Client::HasAshengateVergalidMark)
     .def("ReconcileAshengateGive", &Lua_Client::ReconcileAshengateGive)
     .def("ClaimRofTierOneRaidVictory", &Lua_Client::ClaimRofTierOneRaidVictory)
+    .def("ClaimRofTierTwoRaidVictory", &Lua_Client::ClaimRofTierTwoRaidVictory)
     .def("CommitAshengateSabotage", &Lua_Client::CommitAshengateSabotage)
     .def("ReceiveVergalidDoomingExile", &Lua_Client::ReceiveVergalidDoomingExile)
 	.def("CompleteTask", (bool(Lua_Client::*)(int))&Lua_Client::CompleteTask)
