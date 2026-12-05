@@ -738,6 +738,19 @@ The encounters, routes, and loot weights are project-authored. Native QA exercis
 
 </details>
 
+<details>
+<summary>Rain of Fear — Tier 2 raids in r60</summary>
+
+Adds six expeditions covering eight raid events, with persistent victory credit and reward caches. Native RoF2 testing covered all eight events and verified that Valley of King Xorbb denied entry with three qualifying wins and admitted the raid with four.
+
+Hero of Fear now evaluates four qualifying victories before Velishan. The focused test used the production evaluator with saved native checkpoints to verify denial at three and eligibility at four. The native raid run preceded this correction.
+
+See the release qualifications for the evidence and implementation limits.
+
+[Server r60](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r60-a1-7d035845ea5e) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-05-rof-tier2-raids) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/ee58c875f4b7ebf7606f13b682fcb13b9a1e934c/releases/peq-rof2-2026-12-05-rof-tier2-raids/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
