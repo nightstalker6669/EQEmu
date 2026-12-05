@@ -751,6 +751,19 @@ See the release qualifications for the evidence and implementation limits.
 
 </details>
 
+<details>
+<summary>Rain of Fear — Tier 3 raids in r61</summary>
+
+Adds Champions of the People in Chelsith Reborn and Dispelling the Shadows in Plane of Shadow. Both expeditions award persistent victory credit. The six-player RoF2 test verified both local Conquerors, Conqueror of Shadow of Fear after the second raid, 20 Shadowstone per winner, five-day lockouts, and one representative item from each of the three caches.
+
+The same six players held all three native Xorbb victories. The Plane of Shadow request denied them before Chelsith and admitted them after they earned the Chelsith win. Isolated tests covered each missing Xorbb victory and verified that earlier raid tiers are not part of the gate.
+
+The encounters are project-authored. Native testing used travel and combat assistance. The historical loot roll distribution was outside the test.
+
+[Server r61](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r61-a2-df1af55a0133) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-05-rof-tier3-raids) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/7e8b435c79bb26a2b3ed29b8e51a981f9095547f/releases/peq-rof2-2026-12-05-rof-tier3-raids/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
