@@ -764,6 +764,17 @@ The encounters are project-authored. Native testing used travel and combat assis
 
 </details>
 
+<details>
+<summary>Rain of Fear — Corrupted Temple of Veeshan in r62</summary>
+
+Adds the thirteen Corrupted Temple of Veeshan raid encounters. An ordinary leader with no prior raid victories used the Western Wastes crystal and custodian to request and enter with a mixed six-player raid. The native test cleared all thirteen encounters, opened and looted three caches, and confirmed the five-day lockouts. Vulak alone awarded Crystallized Fear. All six earned the local Conqueror. Four also finished Lesser Conqueror and two remained partial.
+
+Isolated tests covered admission for an entirely unflagged roster and Vulak availability without the preliminary wins. The native roster defeated Vulak last. The encounters are project-authored and the native test used travel and combat assistance.
+
+[Server r62](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r62-a1-423d82a2b18d) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-05-corrupted-tov) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/bb56ec7e2f8813d48e0571494b2b1e291a1b1c9b/releases/peq-rof2-2026-12-05-corrupted-tov/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ## Server & tools
 
 <details>
