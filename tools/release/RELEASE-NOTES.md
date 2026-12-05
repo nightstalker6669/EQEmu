@@ -1,5 +1,6 @@
-<!-- previous-release: rof2-ci-r59-a2-46d77827f527 -->
+<!-- previous-release: rof2-ci-r60-a1-7d035845ea5e -->
 
-- Added six Rain of Fear Tier 2 raid expeditions covering eight events, with persistent victory credit and reward caches.
-- Added the Valley of King Xorbb raid gate and corrected Hero of Fear to award at four qualifying victories before Velishan.
-- Added the Tier 2 receipt schema to fresh installs and a separate schema preparation step for guarded upgrades from r59.
+- Added the Rain of Fear Tier 3 raids in Chelsith Reborn and Plane of Shadow, with persistent victory credit, Shadowstone rewards, and three loot caches.
+- Added full-roster Xorbb victory requirements for Tier 3 and a Chelsith victory requirement for the Plane of Shadow raid.
+- Added both local Conqueror achievements and Conqueror of Shadow of Fear, while retaining the existing group missions.
+- Added the Tier 3 receipt schema to fresh installs and a separate schema preparation step for guarded upgrades from r60.

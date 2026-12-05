@@ -5,16 +5,19 @@ local read_one = require("rof2_dodh_scene_receipts").read_one
 local M = {}
 
 -- These fragments are static. Every template or event selector is bound.
-local function qualification(spec)
-    if spec.tier_two_prior then
+local function qualification(spec, event_id)
+    if spec.tier == 3 and spec.chelsith_gate == event_id then
+        return "rof_tier_three_raid_victories", "event_id"
+    end
+    if spec.tier_two_prior or spec.tier == 3 then
         return "rof_tier_two_raid_victories", "event_id"
     end
     return "rof_tier_one_raid_victories", "template_id"
 end
 
 function M.can_attend(client, spec)
-    local tab, key = qualification(spec)
     for _, required in ipairs(spec.prior) do
+        local tab, key = qualification(spec, required)
         if not read_one("SELECT 1 FROM " .. tab .. " WHERE character_id=? AND " .. key .. "=? LIMIT 1",
             {client:CharacterID(), required}) then return false end
     end
@@ -39,9 +42,9 @@ local function assignment(client, spec)
 end
 
 local function complete_roster(raid, spec)
-    local tab, key = qualification(spec)
     local args, missing = {}, {}
     for _, required in ipairs(spec.prior) do
+        local tab, key = qualification(spec, required)
         args[#args + 1] = required
         missing[#missing + 1] = "NOT EXISTS (SELECT 1 FROM " .. tab
             .. " v WHERE v.character_id=r.charid AND v." .. key .. "=?)"
@@ -64,13 +67,14 @@ local function request(client, spec)
     elseif not complete_roster(raid, spec) then
         client:Message(13, "Bring 6 to 54 raid members. Each member needs the required raid victories.")
     else
-        local locks = read_one([[
+        local storage = raids.storage(spec)
+        local locks = read_one(([[
             SELECT COUNT(*) FROM raid_members r
-            JOIN rof_tier_two_raid_victories m ON m.character_id=r.charid AND m.template_id=?
-            JOIN rof_tier_two_raid_events v ON v.dz_uuid=m.dz_uuid AND v.template_id=m.template_id
+            JOIN %s_victories m ON m.character_id=r.charid AND m.template_id=?
+            JOIN %s_events v ON v.dz_uuid=m.dz_uuid AND v.template_id=m.template_id
                 AND v.event_id=m.event_id AND v.instance_id=m.instance_id
             WHERE r.raidid=? AND v.won_at + ? > UNIX_TIMESTAMP()
-        ]], {spec.template, raid:GetID(), raids.lockout_seconds})
+        ]]):format(storage, storage), {spec.template, raid:GetID(), raids.lockout_seconds})
         if locks and tonumber(locks[1]) == 0 then
             client:CreateExpeditionFromTemplate(spec.template)
         else
@@ -100,7 +104,8 @@ function M.say(e, key)
         request(client, spec)
         return true
     end
-    if words == "claim tier two raid winnings" then
+    local claim = spec.tier == 3 and "claim tier three raid winnings" or "claim tier two raid winnings"
+    if words == claim then
         require("rof_tier_two_raid").reconcile(client, spec)
         return true
     end

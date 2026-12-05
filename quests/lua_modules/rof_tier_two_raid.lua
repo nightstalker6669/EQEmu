@@ -9,10 +9,10 @@ local serial = 0
 local timer_name = "tier_two_assault"
 
 local function receipt(dz, spec, event_id)
-    return read_one([[
-        SELECT won_at,cache_opened FROM rof_tier_two_raid_events
-        WHERE dz_uuid=? AND template_id=? AND event_id=? AND instance_id=?
-    ]], {dz:GetUUID(), spec.template, event_id, dz:GetInstanceID()})
+    local cache_fields = spec.tier == 3 and "cache_opened,shawl_cache_opened" or "cache_opened"
+    return read_one(([[SELECT won_at,%s FROM %s_events
+        WHERE dz_uuid=? AND template_id=? AND event_id=? AND instance_id=?]])
+        :format(cache_fields, raids.storage(spec)), {dz:GetUUID(), spec.template, event_id, dz:GetInstanceID()})
 end
 
 local function matches(dz, spec, client)
@@ -22,16 +22,29 @@ end
 
 function M.reconcile(client, spec)
     for _, event in ipairs(spec.events) do
-        if read_one([[
-            SELECT 1 FROM rof_tier_two_raid_victories WHERE character_id=? AND template_id=? AND event_id=? LIMIT 1
-        ]], {client:CharacterID(), spec.template, event.id}) then
-            client:ClaimRofTierTwoRaidVictory(event.id)
+        if read_one(([[SELECT 1 FROM %s_victories WHERE character_id=? AND template_id=? AND event_id=? LIMIT 1]])
+            :format(raids.storage(spec)), {client:CharacterID(), spec.template, event.id}) then
+            if spec.tier == 3 then
+                client:ClaimRofTierThreeRaidVictory(event.id)
+            else
+                client:ClaimRofTierTwoRaidVictory(event.id)
+            end
             client:SetAchievementProgress(event.achievement, 1, event.component, 1, false)
-            local aggregate = spec.tier_two_prior and 2000040 or 2000030
-            local component_type = spec == raids.velishan and 2 or 1
-            client:SetAchievementProgress(aggregate, component_type, event.component, 1, false)
+            if spec.tier ~= 3 then
+                local aggregate = spec.tier_two_prior and 2000040 or 2000030
+                local component_type = spec == raids.velishan and 2 or 1
+                client:SetAchievementProgress(aggregate, component_type, event.component, 1, false)
+            end
         end
     end
+end
+
+local function spawn_unopened_cache(dz, npc_type, pad, opened)
+    if tonumber(opened) ~= 0 then return end
+    for npc in eq.get_entity_list():GetNPCList().entries do
+        if npc.valid and npc:GetNPCTypeID() == npc_type then return end
+    end
+    runtime.spawn_owned(npc_type, pad, dz:GetUUID())
 end
 
 local function restore_cache(dz, event, won)
@@ -39,11 +52,10 @@ local function restore_cache(dz, event, won)
     if seconds <= 0 then return end
     if not dz:HasLockout(event.lockout) then dz:AddLockout(event.lockout, seconds) end
     if not dz:HasReplayLockout() then dz:AddReplayLockout(seconds) end
-    if tonumber(won[2]) ~= 0 then return end
-    for npc in eq.get_entity_list():GetNPCList().entries do
-        if npc.valid and npc:GetNPCTypeID() == event.cache then return end
+    spawn_unopened_cache(dz, event.cache, event.cache_pad, won[2])
+    if event.shawl_cache then
+        spawn_unopened_cache(dz, event.shawl_cache, event.shawl_pad, won[3])
     end
-    runtime.spawn_owned(event.cache, event.cache_pad, dz:GetUUID())
 end
 
 local function leave(client, spec)
@@ -78,7 +90,8 @@ local function start_wave(pull, target)
     pull.wave = pull.wave + 1
     local event = pull.event
     local count = event.waves[pull.wave]
-    local npc_type = count and event.guard or event.boss
+    local guard = pull.wave == 2 and event.guard_second or event.guard
+    local npc_type = count and guard or event.boss
     pull.guide:Say(event.orders[pull.wave] or "The commander approaches.")
     for i = 1, count or 1 do
         local npc = runtime.spawn_owned(npc_type, event.pads[i], pull.mark)
@@ -94,7 +107,7 @@ local function save(pull)
     local db, statement
     pcall(function()
         db = Database(Database.Default)
-        statement = db:prepare("CALL record_rof_tier_two_raid_event(?,?,?,?,?,?,?)")
+        statement = db:prepare("CALL record_" .. raids.storage(spec) .. "_event(?,?,?,?,?,?,?)")
         statement:execute({dz:GetID(), dz:GetUUID(), spec.template, event.id, dz:GetInstanceID(),
             #pull.members, table.concat(pull.members, ",")})
     end)

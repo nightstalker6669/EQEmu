@@ -14,11 +14,28 @@ struct Cache {
 	int version = 31;
 	uint32_t event_id = 0;
 	const char *loot_event = "Victory";
+	uint8_t tier = 2;
+	bool shawl_cache = false;
+
+	constexpr const char *EventTable() const
+	{
+		return tier == 3 ? "rof_tier_three_raid_events" : "rof_tier_two_raid_events";
+	}
+
+	constexpr const char *VictoryTable() const
+	{
+		return tier == 3 ? "rof_tier_three_raid_victories" : "rof_tier_two_raid_victories";
+	}
+
+	constexpr const char *CacheField() const
+	{
+		return shawl_cache ? "shawl_cache_opened" : "cache_opened";
+	}
 };
 
 inline constexpr int ZoneVersion = 31;
 inline constexpr const char *CacheLootEvent = "Victory";
-inline constexpr std::array<Cache, 12> Caches{{
+inline constexpr std::array<Cache, 15> Caches{{
 	{304121103, 921100, 752, "High Priest Syltetzalvek"},
 	{304121123, 921101, 754, "The Madness of King Tormax"},
 	{304121143, 921102, 756, "Danela's Stand"},
@@ -31,12 +48,15 @@ inline constexpr std::array<Cache, 12> Caches{{
 	{304122163, 921125, 753, "Valley of King Xorbb", 31, 304122006, "Guardian of the Gate Victory"},
 	{304122175, 921125, 753, "Valley of King Xorbb", 31, 304122007, "Yymp the Infernal Victory"},
 	{304122187, 921125, 753, "Valley of King Xorbb", 31, 304122008, "The Return of King Xorbb Victory"},
+	{304123103, 921140, 763, "Champions of the People", 31, 304123001, "Champions of the People Victory", 3},
+	{304123123, 921141, 764, "Dispelling the Shadows", 31, 304123002, "Dispelling the Shadows Victory", 3},
+	{304123125, 921141, 764, "Dispelling the Shadows", 31, 304123002, "Dispelling the Shadows Victory", 3, true},
 }};
 
-inline const Cache *FindTierTwoEvent(uint32_t event_id)
+inline const Cache *FindHigherTierEvent(uint32_t event_id, uint8_t tier)
 {
 	for (const auto &cache : Caches) {
-		if (cache.event_id && cache.event_id == event_id) {
+		if (cache.event_id && cache.event_id == event_id && cache.tier == tier) {
 			return &cache;
 		}
 	}

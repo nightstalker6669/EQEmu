@@ -107,4 +107,12 @@ for _, key in ipairs({"zalikor", "velishan", "oak", "queen", "chapterhouse", "xo
     end
 end
 
+for key, spec in pairs(require("rof_tier_three_raid_data")) do
+    raids[key] = spec
+end
+
+function raids.storage(spec)
+    return spec.tier == 3 and "rof_tier_three_raid" or "rof_tier_two_raid"
+end
+
 return raids

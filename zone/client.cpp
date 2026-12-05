@@ -5961,13 +5961,14 @@ void Client::HandleLDoNOpen(NPC *target)
 				// Claim before destroying the live cache. A rejected update leaves it available to retry.
 				const auto claimed = database.QueryDatabase(rof_raid_cache->event_id
 					? fmt::format(
-						"UPDATE rof_tier_two_raid_events e JOIN rof_tier_two_raid_victories v "
+						"UPDATE {} e JOIN {} v "
 						"ON v.dz_uuid=e.dz_uuid AND v.template_id=e.template_id AND v.event_id=e.event_id "
-						"AND v.instance_id=e.instance_id SET e.cache_opened=1 "
+						"AND v.instance_id=e.instance_id SET e.{}=1 "
 						"WHERE e.dz_uuid='{}' AND e.template_id={} AND e.event_id={} AND e.instance_id={} "
-						"AND v.character_id={} AND e.cache_opened=0",
+						"AND v.character_id={} AND e.{}=0",
+						rof_raid_cache->EventTable(), rof_raid_cache->VictoryTable(), rof_raid_cache->CacheField(),
 						Strings::Escape(dz->GetUUID()), rof_raid_cache->template_id, rof_raid_cache->event_id,
-						dz->GetInstanceID(), CharacterID())
+						dz->GetInstanceID(), CharacterID(), rof_raid_cache->CacheField())
 					: fmt::format(
 					"UPDATE rof_tier_one_raid_victories v "
 					"JOIN rof_tier_one_raid_victories opener ON opener.dz_uuid=v.dz_uuid "
@@ -6023,10 +6024,11 @@ void Client::HandleLDoNOpen(NPC *target)
 					// No loot exists. Hand back the claim so a live or rebuilt cache can be opened.
 					const auto released = database.QueryDatabase(rof_raid_cache->event_id
 						? fmt::format(
-							"UPDATE rof_tier_two_raid_events SET cache_opened=0 WHERE dz_uuid='{}' "
-							"AND template_id={} AND event_id={} AND instance_id={} AND cache_opened=1",
+							"UPDATE {} SET {}=0 WHERE dz_uuid='{}' "
+							"AND template_id={} AND event_id={} AND instance_id={} AND {}=1",
+							rof_raid_cache->EventTable(), rof_raid_cache->CacheField(),
 							Strings::Escape(rof_raid_dz->GetUUID()), rof_raid_cache->template_id,
-							rof_raid_cache->event_id, rof_raid_dz->GetInstanceID())
+							rof_raid_cache->event_id, rof_raid_dz->GetInstanceID(), rof_raid_cache->CacheField())
 						: fmt::format(
 						"UPDATE rof_tier_one_raid_victories SET cache_opened=0 WHERE dz_uuid='{}' "
 						"AND template_id={} AND instance_id={} AND cache_opened=1",
@@ -7801,10 +7803,16 @@ bool Client::ClaimRofTierOneRaidVictory(uint32 template_id)
 
 bool Client::ClaimRofTierTwoRaidVictory(uint32 event_id)
 {
-	if (!RofTierOneRaid::FindTierTwoEvent(event_id)) {
+	if (!RofTierOneRaid::FindHigherTierEvent(event_id, 2)) {
 		return false;
 	}
 	return ClaimRofRaidCurrency(28, "rof_tier_two_raid_victories", "event_id", event_id);
+}
+
+bool Client::ClaimRofTierThreeRaidVictory(uint32 event_id)
+{
+	const auto *raid = RofTierOneRaid::FindHigherTierEvent(event_id, 3);
+	return raid && ClaimRofRaidCurrency(29, raid->VictoryTable(), "event_id", event_id);
 }
 
 bool Client::ClaimRofRaidCurrency(uint32 currency_id, const char *table, const char *selector, uint32 id)
