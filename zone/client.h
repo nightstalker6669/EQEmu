@@ -1739,6 +1739,8 @@ public:
 	int GetSodTaskCompletionState(uint32 task_id);
 	SodProgression::Evidence ReadSodProgression();
 	uint32 GetSodVoidZone();
+	bool CanAttendSodVoidGRaid(uint32 template_id);
+	bool CanRequestSodVoidGRaid(uint32 template_id);
 	int GetSodGroupThemeState(uint32 theme);
 	int GetSodJourneymanTierState(uint32 tier);
 	bool CanEnterSodProgressionZone(uint32 destination, int version = 0, uint32 instance = 0, bool preflight = false);

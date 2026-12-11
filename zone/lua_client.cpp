@@ -1460,6 +1460,16 @@ int Lua_Client::GetSodTaskCompletionState(int task_id) {
 	Lua_Safe_Call_Int();
 	return task_id > 0 ? self->GetSodTaskCompletionState(static_cast<uint32>(task_id)) : -1;
 }
+bool Lua_Client::CanAttendSodVoidGRaid(uint32 template_id) {
+	Lua_Safe_Call_Bool();
+	return self->CanAttendSodVoidGRaid(template_id);
+}
+
+bool Lua_Client::CanRequestSodVoidGRaid(uint32 template_id) {
+	Lua_Safe_Call_Bool();
+	return self->CanRequestSodVoidGRaid(template_id);
+}
+
 int Lua_Client::GetSodVoidZone() {
 	Lua_Safe_Call_Int();
 	return static_cast<int>(self->GetSodVoidZone());
@@ -4983,6 +4993,8 @@ luabind::scope lua_register_client() {
 
 	.def("GetSodTaskCompletionState", &Lua_Client::GetSodTaskCompletionState)
 	.def("GetSodVoidZone", &Lua_Client::GetSodVoidZone)
+	.def("CanAttendSodVoidGRaid", &Lua_Client::CanAttendSodVoidGRaid)
+	.def("CanRequestSodVoidGRaid", &Lua_Client::CanRequestSodVoidGRaid)
 	.def("SodRatheEnterMission", &Lua_Client::SodRatheEnterMission)
 	.def("SodRatheThrallRun", &Lua_Client::SodRatheThrallRun)
 	.def("SodHiranTravel", &Lua_Client::SodHiranTravel)

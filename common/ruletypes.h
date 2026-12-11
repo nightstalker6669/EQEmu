@@ -1211,6 +1211,7 @@ RULE_BOOL(SodProgression, EnableKithicorSlice, false, "Enable reviewed original 
 RULE_BOOL(SodProgression, EnableFieldOfScaleSlice, false, "Enable matched Field of Scale requester/group missions, earned Void routing and J4. Leave off until complete matched content is installed.")
 RULE_BOOL(SodProgression, EnableRatheSlice, false, "Enable the accepted Rathe group tasks and earned Void E/J5 admission slice")
 RULE_BOOL(SodProgression, EnableVoidFSlice, false, "Enable earned Kuua and Korafax group progression to Void F")
+RULE_BOOL(SodProgression, EnableVoidGSlice, false, "Enable earned Korafax and Discord Tower raid progression to Void G")
 RULE_BOOL(SodProgression, EnableOceangreenSlice, false, "Enable reviewed original Oceangreen completion, request and Void A/B routing. Does not lower zone status restrictions. Leave off until the entire content slice is reviewed and installed.")
 RULE_CATEGORY_END()
 

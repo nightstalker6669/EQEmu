@@ -1,5 +1,5 @@
 -- Authored placements measured on retained floors and navigation mesh.
-return {
+local data = {
     ["contacts"] = {
         [472055] = {
             ["zone"] = 472,
@@ -238,3 +238,13 @@ return {
         },
     },
 }
+
+-- The separate Stardouser request only affects progression beyond Void F.
+local stardouser = require("rof2_sod_void_g_data").stardouser
+table.insert(data.missions, stardouser)
+local telivar = data.contacts[304126100]
+table.insert(telivar.enter, #data.missions)
+telivar.requests["stardouser"] = {stardouser.task}
+telivar.text = telivar.text .. " Ask about Stardouser after your meeting."
+table.insert(data.contacts[304126100].enter, #data.missions)
+return data

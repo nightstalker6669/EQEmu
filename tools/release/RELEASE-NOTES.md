@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r62-a1-423d82a2b18d -->
+<!-- previous-release: rof2-ci-r63-a1-0e84a8fc6fb6 -->
 
-- Added the Kuua and Korafax progression needed to earn Void F, including assigned passage and returns to each character’s earned Void stage.
-- Added the Void F Spell: Twincast purchase for 195 Chronobines. Native testing verified the purchase, scribe, and saved wallet after relog.
-- Corrected You Pay the Price to award 30 Chronobines on future completions. Focused tests exercised the production reward logic with the corrected catalog entry.
+- Added the Seeds of Destruction Void G progression through Stardouser, three normal-mode Korafax raid events, and seven Tower of Discord raid events.
+- Added earned Tower key and expedition eligibility checks. The Brekt victory opens the route to Void G, where the existing shop sells Mindfreeze for 165 Chronobines.
+- Made the affected Stardouser and Pallorax encounter NPCs faction-neutral for future kills. Added a guarded receipt-schema preparation step for upgrades from r63.

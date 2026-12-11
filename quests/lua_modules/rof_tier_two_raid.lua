@@ -21,6 +21,7 @@ local function matches(dz, spec, client)
 end
 
 function M.reconcile(client, spec)
+    if spec.sod_void_g then return end
     for _, event in ipairs(spec.events) do
         if read_one(([[SELECT 1 FROM %s_victories WHERE character_id=? AND template_id=? AND event_id=? LIMIT 1]])
             :format(raids.storage(spec)), {client:CharacterID(), spec.template, event.id}) then
@@ -63,6 +64,13 @@ local function restore_cache(dz, event, won)
 end
 
 local function leave(client, spec)
+    if spec.sod_void_g then
+        local stage = client:GetSodVoidZone()
+        if stage >= 459 and stage <= 465 then
+            client:MovePCInstance(stage, 0, -79, -158, 33, 0)
+        end
+        return
+    end
     local point = spec.return_point
     client:MovePCInstance(spec.contact_zone, 0, point[1], point[2], point[3], point[4])
 end
@@ -125,6 +133,7 @@ local function save(pull)
         if matches(dz, spec, client) then M.reconcile(client, spec) end
     end
     restore_cache(dz, event, won)
+    if spec.sod_void_g then dz:SetLocked(false) end
 end
 
 function M.say(e, key, index)
@@ -139,7 +148,15 @@ function M.say(e, key, index)
     if won then
         M.reconcile(client, spec)
         restore_cache(dz, event, won)
-        if spec.corrupted_tov then
+        if spec.sod_void_g and words == "continue" and spec.events[index+1] then
+            local pad = spec.events[index+1].arrival
+            client:MovePCInstance(spec.zone, dz:GetInstanceID(), pad[1],pad[2],pad[3],pad[4])
+            return
+        end
+        if spec.sod_void_g and spec.events[index+1] then
+            guide:Say("This position is secure. Say " .. eq.say_link("continue") .. " to reach the next position or "
+                .. eq.say_link("leave") .. " to return to the Void.")
+        elseif spec.corrupted_tov then
             guide:Say("This position is secure. Visit another expedition guide or say "
                 .. eq.say_link("leave") .. " to return.")
         elseif spec.events[index + 1] then
@@ -184,7 +201,7 @@ function M.timer(e)
     if pull.idle_since == 0 then pull.idle_since = now end
     if now - pull.idle_since >= 30 then
         clear(pull)
-        if not pull.event.previous then pull.dz:SetLocked(false) end
+        if pull.spec.sod_void_g or not pull.event.previous then pull.dz:SetLocked(false) end
     end
 end
 
@@ -209,7 +226,7 @@ function M.death(e, key, index)
         save(pull)
     elseif not start_wave(pull, killer) then
         clear(pull)
-        if not event.previous then pull.dz:SetLocked(false) end
+        if pull.spec.sod_void_g or not event.previous then pull.dz:SetLocked(false) end
     end
 end
 

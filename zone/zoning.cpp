@@ -100,10 +100,66 @@ int Client::GetSodJourneymanTierState(uint32 tier)
 	return static_cast<int>(SodProgression::JourneymanTier(ReadSodProgression(), tier));
 }
 
+bool Client::CanAttendSodVoidGRaid(uint32 template_id)
+{
+	using namespace SodProgression;
+	if (!RuleB(SodProgression, EnableVoidGSlice) || !IsVoidGRaidTemplate(template_id)) return false;
+	if (template_id == TowerRaidTemplate) {
+		return KeyRingCheck(TowerKey) ||
+			GetInv().HasItem(TowerKey, 1, invWhereWorn | invWherePersonal | invWhereCursor) != INVALID_INDEX;
+	}
+	const auto evidence = ReadSodProgression();
+	return evidence.available && Korafax(evidence) == Credit::Complete;
+}
+
+bool Client::CanRequestSodVoidGRaid(uint32 template_id)
+{
+	using namespace SodProgression;
+	if (!zone || zone->GetZoneID() != DiscordZone || zone->GetInstanceVersion() != 0 ||
+		zone->GetInstanceID() || !CanAttendSodVoidGRaid(template_id)) return false;
+	if (template_id == KorafaxRaidTemplate) {
+		// The request chain is separate from the Kuua achievements and Void F.
+		const std::vector<uint32> required{304126003,304126004,304126005,304126006,
+			304126007,304126009,304126010,304126011,StardouserTask};
+		const auto history = ReadCommittedTasks(database, content_db, CharacterID(), required);
+		if (!history.available) return false;
+		for (const auto id : required) {
+			if (history.completion.at(id) != Credit::Complete) return false;
+		}
+		return true;
+	}
+	auto wins = database.QueryDatabase(fmt::format(
+		"SELECT COUNT(DISTINCT v.event_id) FROM sod_void_g_raid_victories v "
+		"JOIN sod_void_g_raid_events e USING (dz_uuid,template_id,event_id,instance_id) "
+		"WHERE v.character_id={} AND v.template_id={} AND v.event_id IN ({},{},{})", CharacterID(),
+		KorafaxRaidTemplate, KorafaxRaidEvents[0], KorafaxRaidEvents[1], KorafaxRaidEvents[2]));
+	return wins.Success() && wins.RowCount() == 1 &&
+		SharedTaskAdmission::Number(wins.begin()[0]) == KorafaxRaidEvents.size();
+}
+
 bool Client::CanEnterSodProgressionZone(uint32 destination, int version, uint32 instance, bool preflight)
 {
 	if (!SodProgression::IsSodZone(destination)) return true;
 	if (!SodProgression::AnyGroupSliceEnabled()) return false;
+	if (SodProgression::IsVoidGRaidZone(destination, version)) {
+		using namespace SodProgression;
+		const auto template_id = destination == DiscordZone ? KorafaxRaidTemplate : TowerRaidTemplate;
+		if ((!instance && !preflight) || !CanAttendSodVoidGRaid(template_id)) return false;
+		const auto* name = destination == DiscordZone ? KorafaxRaidName : TowerRaidName;
+		auto binding = content_db.QueryDatabase(fmt::format(
+			"SELECT COUNT(*) FROM dynamic_zone_templates "
+			"WHERE id={} AND zone_id={} AND zone_version={} AND BINARY name='{}'",
+			template_id, destination, version, name));
+		if (!binding.Success() || binding.RowCount() != 1 ||
+			SharedTaskAdmission::Number(binding.begin()[0]) != 1) return false;
+		auto row = database.QueryDatabase(fmt::format(
+			"SELECT COUNT(*) FROM dynamic_zones d JOIN instance_list i ON i.id=d.instance_id "
+			"JOIN dynamic_zone_members m ON m.dynamic_zone_id=d.id "
+			"WHERE d.type=1 AND d.uuid<>'' AND BINARY d.name='{}' AND i.zone={} AND i.version={} AND m.character_id={} "
+			"AND (i.never_expires=1 OR i.expire_at>UNIX_TIMESTAMP()) {}",
+			name, destination, version, CharacterID(), instance ? fmt::format("AND i.id={}",instance) : ""));
+		return row.Success() && row.RowCount() == 1 && SharedTaskAdmission::Number(row.begin()[0]) == 1;
+	}
 	if (instance || version>0) {
 		const auto occurrence=GetSharedTaskId();
 		return occurrence>0 && SodProgression::MissionEntry(database, content_db, CharacterID(),
@@ -135,6 +191,14 @@ bool Client::CanEnterSodProgressionZone(uint32 destination, int version, uint32 
 bool Client::CanRequestSodTask(uint32 task_id, uint32 npc_type_id)
 {
 	using SodProgression::Credit;
+	if (task_id == SodProgression::StardouserTask) {
+		if (!zone || zone->GetZoneID() != SodProgression::DiscordZone || zone->GetInstanceID() ||
+			zone->GetInstanceVersion() != 0 || npc_type_id != 304126100 ||
+			!SodProgression::MayStartOrJoinTask(content_db, task_id)) return false;
+		const auto evidence = ReadSodProgression();
+		return evidence.available && SodProgression::Korafax(evidence) == Credit::Complete &&
+			GetSodTaskCompletionState(304126011) == static_cast<int>(Credit::Complete);
+	}
 	if (const auto* binding = SodProgression::FindVoidFTask(task_id)) {
 		if (!zone || zone->GetZoneID() != binding->source_zone || zone->GetInstanceID() ||
 			zone->GetInstanceVersion() != 0 || npc_type_id != binding->requester ||
@@ -698,9 +762,9 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
-	if (SodProgression::AnyGroupSliceEnabled() && !GetGM() &&
-		zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
-		SodProgression::IsSodZone(target_zone_id) && !CanEnterSodProgressionZone(target_zone_id, target_instance_version, target_instance_id)) {
+	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
+		SodProgression::RequiresZoneAccessCheck(target_zone_id, target_instance_version) &&
+		!CanEnterSodProgressionZone(target_zone_id, target_instance_version, target_instance_id)) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
@@ -1884,8 +1948,7 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 	}
 
 
-	if (SodProgression::AnyGroupSliceEnabled() && !GetGM() &&
-		SodProgression::IsSodZone(z->zoneidnumber)) {
+	if (!GetGM() && SodProgression::IsSodZone(z->zoneidnumber)) {
 		// An empty destination is the current-zone arrival/login check, not
 		// destination preflight. Never borrow another matching instance's
 		// membership on saved, internal or GM-directed arrival.
@@ -1893,10 +1956,12 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 		const auto sod_version = arrival ? zone->GetInstanceVersion() :
 			(instance_version == -1 ? zone->GetInstanceVersion() : instance_version);
 		const uint32 sod_instance = arrival ? zone->GetInstanceID() : 0;
-		if (arrival && sod_instance &&
-			(!database.VerifyInstanceAlive(sod_instance, CharacterID()) ||
-			 !database.VerifyZoneInstance(z->zoneidnumber, sod_instance))) return false;
-		if (!CanEnterSodProgressionZone(z->zoneidnumber, sod_version, sod_instance, !arrival)) return false;
+		if (SodProgression::RequiresZoneAccessCheck(z->zoneidnumber, sod_version)) {
+			if (arrival && sod_instance &&
+				(!database.VerifyInstanceAlive(sod_instance, CharacterID()) ||
+				 !database.VerifyZoneInstance(z->zoneidnumber, sod_instance))) return false;
+			if (!CanEnterSodProgressionZone(z->zoneidnumber, sod_version, sod_instance, !arrival)) return false;
+		}
 	}
 
 	if (Admin() < z->min_status) {

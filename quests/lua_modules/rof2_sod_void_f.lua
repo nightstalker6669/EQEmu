@@ -52,7 +52,10 @@ function M.contact(e, id)
     elseif word == "provide" and id == 474036 then
         if assigned(c,data.missions[2]) and c:CountItem(37767) == 0 then c:SummonItem(37767,20) end
     elseif row.requests and row.requests[word] then
-        eq.task_selector(row.requests[word])
+        local rule = tostring(eq.get_rule("SodProgression:EnableVoidGSlice")):lower()
+        if word ~= "stardouser" or ((rule == "true" or rule == "1") and c:GetSodTaskCompletionState(304126011) == 1) then
+            eq.task_selector(row.requests[word])
+        end
     elseif word:match("^hail") and row.text then
         e.self:Say(row.text)
     end
@@ -133,7 +136,7 @@ function M.guide(e, index)
         -- exact task permits exit only, even after the journal slot is removed.
         if not member and c:GetSodTaskCompletionState(row.task)~=1 then return end
         local stage=c:GetSodVoidZone()
-        if stage<459 or stage>464 then
+        if stage<459 or stage>465 then
             c:Message(13,"Your Void passage is unavailable. Try again when your progression can be verified.")
             return
         end

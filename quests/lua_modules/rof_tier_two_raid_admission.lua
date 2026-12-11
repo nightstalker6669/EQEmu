@@ -16,6 +16,7 @@ local function qualification(spec, event_id)
 end
 
 function M.can_attend(client, spec)
+    if spec.sod_void_g then return client:CanAttendSodVoidGRaid(spec.template) end
     for _, required in ipairs(spec.prior) do
         local tab, key = qualification(spec, required)
         if not read_one("SELECT 1 FROM " .. tab .. " WHERE character_id=? AND " .. key .. "=? LIMIT 1",

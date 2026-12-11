@@ -112,8 +112,12 @@ for key, spec in pairs(require("rof_tier_three_raid_data")) do
 end
 
 raids.corrupted_tov = require("rof_corrupted_tov_data")
+local sod_void_g = require("rof2_sod_void_g_data")
+raids.sod_korafax = sod_void_g.korafax
+raids.sod_tower = sod_void_g.tower
 
 function raids.storage(spec)
+    if spec.sod_void_g then return "sod_void_g_raid" end
     if spec.corrupted_tov then return "rof_corrupted_tov_raid" end
     return spec.tier == 3 and "rof_tier_three_raid" or "rof_tier_two_raid"
 end

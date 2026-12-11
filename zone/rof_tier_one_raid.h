@@ -17,9 +17,13 @@ struct Cache {
 	uint8_t tier = 2;
 	bool shawl_cache = false;
 	bool corrupted_tov = false;
+	bool sod_void_g = false;
 
 	constexpr const char *EventTable() const
 	{
+		if (sod_void_g) {
+			return "sod_void_g_raid_events";
+		}
 		if (corrupted_tov) {
 			return "rof_corrupted_tov_raid_events";
 		}
@@ -28,6 +32,9 @@ struct Cache {
 
 	constexpr const char *VictoryTable() const
 	{
+		if (sod_void_g) {
+			return "sod_void_g_raid_victories";
+		}
 		if (corrupted_tov) {
 			return "rof_corrupted_tov_raid_victories";
 		}
@@ -42,7 +49,7 @@ struct Cache {
 
 inline constexpr int ZoneVersion = 31;
 inline constexpr const char *CacheLootEvent = "Victory";
-inline constexpr std::array<Cache, 28> Caches{{
+inline constexpr std::array<Cache, 38> Caches{{
 	{304121103, 921100, 752, "High Priest Syltetzalvek"},
 	{304121123, 921101, 754, "The Madness of King Tormax"},
 	{304121143, 921102, 756, "Danela's Stand"},
@@ -71,12 +78,22 @@ inline constexpr std::array<Cache, 28> Caches{{
 	{304125153, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125011, "Sevalak Victory", 0, false, true},
 	{304125158, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125012, "Zlexak Victory", 0, false, true},
 	{304125163, 921180, 124, "Corrupted Temple of Veeshan", 31, 304125013, "Vulak`Aerr Victory", 0, false, true},
+	{304126143, 921196, 470, "Korafax, Home of the Riders", 41, 304127020, "Pallorax Victory", 0, false, false, true},
+	{304126148, 921196, 470, "Korafax, Home of the Riders", 41, 304127021, "Mindshear Avatar Victory", 0, false, false, true},
+	{304126153, 921196, 470, "Korafax, Home of the Riders", 41, 304127022, "Venom Lord Ksathrax Victory", 0, false, false, true},
+	{304126158, 921197, 471, "Citadel of the Worldslayer", 41, 304127023, "Mindblight Victory", 0, false, false, true},
+	{304126163, 921197, 471, "Citadel of the Worldslayer", 41, 304127024, "Trophy Room Victory", 0, false, false, true},
+	{304126168, 921197, 471, "Citadel of the Worldslayer", 41, 304127025, "Stasis Victory", 0, false, false, true},
+	{304126173, 921197, 471, "Citadel of the Worldslayer", 41, 304127026, "Scrying Victory", 0, false, false, true},
+	{304126178, 921197, 471, "Citadel of the Worldslayer", 41, 304127027, "Sacrifice Victory", 0, false, false, true},
+	{304126183, 921197, 471, "Citadel of the Worldslayer", 41, 304127028, "Overlord Muram Victory", 0, false, false, true},
+	{304126188, 921197, 471, "Citadel of the Worldslayer", 41, 304127029, "Edge of Destruction Victory", 0, false, false, true},
 }};
 
 inline const Cache *FindHigherTierEvent(uint32_t event_id, uint8_t tier)
 {
 	for (const auto &cache : Caches) {
-		if (!cache.corrupted_tov && cache.event_id && cache.event_id == event_id && cache.tier == tier) {
+		if (!cache.corrupted_tov && !cache.sod_void_g && cache.event_id && cache.event_id == event_id && cache.tier == tier) {
 			return &cache;
 		}
 	}

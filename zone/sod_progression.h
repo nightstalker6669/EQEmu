@@ -45,6 +45,11 @@ inline TaskRead ReadCommittedTasks(Database& db, Database& content, uint32_t cha
 			if (!type || *type != (binding->shared ? 1u : 2u) || !enabled || *enabled != 1 ||
 				std::string_view(row[1]) != binding->title) return TaskRead{};
 		}
+		if (*id == StardouserTask) {
+			const auto type = SharedTaskAdmission::Number(row[2]);
+			const auto enabled = SharedTaskAdmission::Number(row[3]);
+			if (!type || *type != 1 || !enabled || *enabled != 1 || std::string_view(row[1]) != "Stardouser") return TaskRead{};
+		}
 		out.titles.emplace(static_cast<uint32_t>(*id), row[1]);
 	}
 	std::vector<std::string> requested;
@@ -67,7 +72,8 @@ inline TaskRead ReadCommittedTasks(Database& db, Database& content, uint32_t cha
 			!personal || !shared || *personal > 1 || *shared > 1 ||
 			out.completion.count(static_cast<uint32_t>(*id))) return TaskRead{};
 		const auto* binding = FindVoidFTask(static_cast<uint32_t>(*id));
-		const bool completed = binding ? (binding->shared ? *shared : *personal) : (*personal || *shared);
+		const bool completed = *id == StardouserTask ? *shared :
+			(binding ? (binding->shared ? *shared : *personal) : (*personal || *shared));
 		out.completion.emplace(static_cast<uint32_t>(*id), completed ? Credit::Complete : Credit::Incomplete);
 	}
 	out.available = true;
@@ -162,12 +168,30 @@ inline Evidence ReadEnabledGroupSlices(Database& db, Database& content, uint32_t
    }
   }
  }
+ if (RuleB(SodProgression, EnableVoidGSlice) && evidence.kuua_and_korafax == Credit::Complete) {
+  auto win = db.QueryDatabase(fmt::format(
+      "SELECT COUNT(*) FROM sod_void_g_raid_victories v "
+      "JOIN sod_void_g_raid_events e USING (dz_uuid,template_id,event_id,instance_id) "
+      "WHERE v.character_id={} AND v.template_id={} AND v.event_id={}",
+      character, TowerRaidTemplate, BrektEvent));
+  if (win.Success() && win.RowCount() == 1) {
+   const auto count = SharedTaskAdmission::Number(win.begin()[0]);
+   if (count) evidence.tower = *count > 0 ? Credit::Complete : Credit::Incomplete;
+  }
+ }
  return evidence;
 }
 
 inline bool AnyGroupSliceEnabled()
 {
 	return RuleB(SodProgression, EnableOceangreenSlice) || RuleB(SodProgression, EnableKithicorSlice) || RuleB(SodProgression,EnableFieldOfScaleSlice) || RuleB(SodProgression, EnableRatheSlice);
+}
+
+// New ordinary catalog routes remain guarded even with every progression rule disabled.
+inline bool RequiresZoneAccessCheck(uint32_t destination, int version)
+{
+	return IsSodZone(destination) && (AnyGroupSliceEnabled() || destination == VoidGZone ||
+		IsVoidGRaidZone(destination, version) || (destination == DiscordZone && version == StardouserVersion));
 }
 
 // A base Blackburrow visit is allowed during Summary Execution, then forever
@@ -236,6 +260,15 @@ inline bool MissionEntry(Database& db, Database& content, uint32_t character,
 	if (!native.Success() || native.RowCount()!=1) return false;
 	const auto task = SharedTaskAdmission::Number(native.begin()[0]);
 	if (!task || *task>UINT32_MAX) return false;
+	if (*task == StardouserTask) {
+		if (destination != DiscordZone || version != StardouserVersion ||
+			!MayStartOrJoinTask(content, StardouserTask, true)) return false;
+		auto result = content.QueryDatabase(fmt::format(
+			"SELECT COUNT(*) FROM dynamic_zone_templates WHERE id={} AND zone_id={} AND zone_version={}",
+			StardouserTemplate, destination, version));
+		return result.Success() && result.RowCount() == 1 &&
+			SharedTaskAdmission::Number(result.begin()[0]) == 1;
+	}
 	if (const auto* binding = FindVoidFTask(static_cast<uint32_t>(*task))) {
 		if (!binding->shared || !binding->destination || binding->destination != destination ||
 			binding->version != version || !MayStartOrJoinTask(content, binding->id, true)) return false;

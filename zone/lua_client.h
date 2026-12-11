@@ -385,6 +385,8 @@ public:
 	bool IsTaskCompleted(int task_id);
 	int GetSodTaskCompletionState(int task_id);
 	int GetSodVoidZone();
+	bool CanAttendSodVoidGRaid(uint32 template_id);
+	bool CanRequestSodVoidGRaid(uint32 template_id);
 	bool SodRatheEnterMission(Lua_NPC npc);
 	std::string SodRatheThrallRun();
 	bool SodHiranTravel(Lua_NPC npc, bool return_to_keep);
