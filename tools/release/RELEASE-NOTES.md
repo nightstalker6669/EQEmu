@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r61-a2-df1af55a0133 -->
+<!-- previous-release: rof2-ci-r62-a1-423d82a2b18d -->
 
-- Added the Corrupted Temple of Veeshan raid expedition in Western Wastes, with entry through the crystal and custodian and no prior raid victory requirement.
-- Added thirteen encounters with persistent victories, named lockouts, and reward caches. Vulak awards Crystallized Fear and completes the local Conqueror, which counts toward Lesser Conqueror.
-- Added the Corrupted Temple of Veeshan receipt schema to fresh installs and a separate schema preparation step for guarded upgrades from r61.
+- Added the Kuua and Korafax progression needed to earn Void F, including assigned passage and returns to each character’s earned Void stage.
+- Added the Void F Spell: Twincast purchase for 195 Chronobines. Native testing verified the purchase, scribe, and saved wallet after relog.
+- Corrected You Pay the Price to award 30 Chronobines on future completions. Focused tests exercised the production reward logic with the corrected catalog entry.

@@ -34,11 +34,17 @@ inline TaskRead ReadCommittedTasks(Database& db, Database& content, uint32_t cha
 	// Content and character databases may be separate schemas/servers. Never
 	// join tasks to player history through an assumed single DB connection.
 	auto definitions = content.QueryDatabase(fmt::format(
-		"SELECT id,title FROM tasks WHERE id IN ({}) ORDER BY id", Strings::Join(tasks, ",")));
+		"SELECT id,title,type,enabled FROM tasks WHERE id IN ({}) ORDER BY id", Strings::Join(tasks, ",")));
 	if (!definitions.Success() || definitions.RowCount() != tasks.size()) return out;
 	for (auto row : definitions) {
 		const auto id = SharedTaskAdmission::Number(row[0]);
 		if (!id || *id > UINT32_MAX || !row[1] || out.titles.count(static_cast<uint32_t>(*id))) return TaskRead{};
+		if (const auto* binding = FindVoidFTask(static_cast<uint32_t>(*id))) {
+			const auto type = SharedTaskAdmission::Number(row[2]);
+			const auto enabled = SharedTaskAdmission::Number(row[3]);
+			if (!type || *type != (binding->shared ? 1u : 2u) || !enabled || *enabled != 1 ||
+				std::string_view(row[1]) != binding->title) return TaskRead{};
+		}
 		out.titles.emplace(static_cast<uint32_t>(*id), row[1]);
 	}
 	std::vector<std::string> requested;
@@ -60,8 +66,9 @@ inline TaskRead ReadCommittedTasks(Database& db, Database& content, uint32_t cha
 		if (!id || *id > UINT32_MAX || !out.titles.count(static_cast<uint32_t>(*id)) ||
 			!personal || !shared || *personal > 1 || *shared > 1 ||
 			out.completion.count(static_cast<uint32_t>(*id))) return TaskRead{};
-		out.completion.emplace(static_cast<uint32_t>(*id),
-			*personal || *shared ? Credit::Complete : Credit::Incomplete);
+		const auto* binding = FindVoidFTask(static_cast<uint32_t>(*id));
+		const bool completed = binding ? (binding->shared ? *shared : *personal) : (*personal || *shared);
+		out.completion.emplace(static_cast<uint32_t>(*id), completed ? Credit::Complete : Credit::Incomplete);
 	}
 	out.available = true;
 	return out;
@@ -140,6 +147,21 @@ inline Evidence ReadEnabledGroupSlices(Database& db, Database& content, uint32_t
   evidence.available = true;
   evidence.group[static_cast<unsigned>(Theme::Rathe)] = complete;
  }
+ if (RuleB(SodProgression, EnableVoidFSlice) && evidence.available &&
+     All(evidence.group) == Credit::Complete) {
+  std::vector<uint32_t> ids;
+  for (const auto& task : VoidFTasks) ids.push_back(task.id);
+  const auto history = ReadCommittedTasks(db, content, character, ids);
+  if (history.available) {
+   evidence.kuua_and_korafax = Credit::Complete;
+   for (const auto& task : VoidFTasks) {
+    if (history.completion.at(task.id) != Credit::Complete) {
+     evidence.kuua_and_korafax = Credit::Incomplete;
+     break;
+    }
+   }
+  }
+ }
  return evidence;
 }
 
@@ -214,6 +236,17 @@ inline bool MissionEntry(Database& db, Database& content, uint32_t character,
 	if (!native.Success() || native.RowCount()!=1) return false;
 	const auto task = SharedTaskAdmission::Number(native.begin()[0]);
 	if (!task || *task>UINT32_MAX) return false;
+	if (const auto* binding = FindVoidFTask(static_cast<uint32_t>(*task))) {
+		if (!binding->shared || !binding->destination || binding->destination != destination ||
+			binding->version != version || !MayStartOrJoinTask(content, binding->id, true)) return false;
+		auto lookup = content.QueryDatabase(fmt::format(
+			"SELECT p.zone_id,p.zone_version FROM tasks t JOIN dynamic_zone_templates p "
+			"ON p.id=t.dz_template_id WHERE t.id={} AND p.id={}", binding->id, binding->template_id));
+		if (!lookup.Success() || lookup.RowCount() != 1) return false;
+		auto row = lookup.begin();
+		const auto z = SharedTaskAdmission::Number(row[0]), v = SharedTaskAdmission::Number(row[1]);
+		return z && *z == destination && v && *v == static_cast<uint32_t>(version);
+	}
 	if (IsKithicorSharedTask(static_cast<uint32_t>(*task))) {
 		if (!RuleB(SodProgression, EnableKithicorSlice)) return false;
 		const auto* phase=KithicorMission::Find(static_cast<uint32_t>(*task),destination,version);

@@ -117,6 +117,9 @@ bool Client::CanEnterSodProgressionZone(uint32 destination, int version, uint32 
 	if (SodProgression::IsVoidZone(destination)) {
 		return destination <= SodProgression::VoidZone(SodProgression::ProvenVoidStage(evidence));
 	}
+	if (RuleB(SodProgression, EnableVoidFSlice) && SodProgression::IsVoidFPublicZone(destination)) {
+		return SodProgression::All(evidence.group) == SodProgression::Credit::Complete;
+	}
  if (RuleB(SodProgression, EnableRatheSlice)) {
   if (destination >= 475 && destination <= 477) return true;
   // This batch binds the all-GROUP path only. Mixed group/raid evidence is
@@ -132,6 +135,27 @@ bool Client::CanEnterSodProgressionZone(uint32 destination, int version, uint32 
 bool Client::CanRequestSodTask(uint32 task_id, uint32 npc_type_id)
 {
 	using SodProgression::Credit;
+	if (const auto* binding = SodProgression::FindVoidFTask(task_id)) {
+		if (!zone || zone->GetZoneID() != binding->source_zone || zone->GetInstanceID() ||
+			zone->GetInstanceVersion() != 0 || npc_type_id != binding->requester ||
+			!SodProgression::MayStartOrJoinTask(content_db, task_id)) return false;
+		const auto evidence = ReadSodProgression();
+		if (!evidence.available || SodProgression::All(evidence.group) != Credit::Complete) return false;
+		if (binding->source_zone != 470) {
+			return GetModCharacterFactionLevel(1209) >= RuleI(Faction, IndifferentlyFactionMinimum);
+		}
+		std::vector<uint32_t> prerequisites;
+		for (const auto& task : SodProgression::VoidFTasks) {
+			if (SodProgression::IsVoidFPrerequisite(task.id, task_id)) prerequisites.push_back(task.id);
+		}
+		if (prerequisites.empty()) return true;
+		const auto history = SodProgression::ReadCommittedTasks(database, content_db, CharacterID(), prerequisites);
+		if (!history.available) return false;
+		for (const auto id : prerequisites) {
+			if (history.completion.at(id) != Credit::Complete) return false;
+		}
+		return true;
+	}
  if (SodProgression::IsRatheTask(task_id)) {
   if (!RuleB(SodProgression, EnableRatheSlice) || !zone || zone->GetZoneID() != 476 ||
       zone->GetInstanceID() || zone->GetInstanceVersion() ||

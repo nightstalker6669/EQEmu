@@ -1,4 +1,6 @@
 #pragma once
+
+#include <string_view>
 #include "common/database.h"
 #include "common/rulesys.h"
 #include "common/shared_task_admission.h"
@@ -9,6 +11,17 @@ namespace SodProgression {
 // membership reload. Both World and Zone consult fresh content definitions.
 inline bool MayStartOrJoinTask(Database& content, uint32_t task, bool shared_only = false)
 {
+ if (const auto* binding = FindVoidFTask(task)) {
+  if (!RuleB(SodProgression, EnableVoidFSlice) || !RuleB(TaskSystem, RecordCompletedTasks) ||
+      (shared_only && !binding->shared)) return false;
+  auto result = content.QueryDatabase(fmt::format("SELECT enabled,type,title FROM tasks WHERE id={}", task));
+  if (!result.Success() || result.RowCount() != 1) return false;
+  auto row = result.begin();
+  const auto enabled = SharedTaskAdmission::Number(row[0]);
+  const auto type = SharedTaskAdmission::Number(row[1]);
+  return enabled && *enabled == 1 && type && *type == (binding->shared ? 1u : 2u) &&
+         row[2] && std::string_view(row[2]) == binding->title;
+ }
  if (IsRatheTask(task)) {
   if (!RuleB(SodProgression, EnableRatheSlice) || !RuleB(TaskSystem, RecordCompletedTasks)) return false;
   const bool shared = IsRatheSharedTask(task);

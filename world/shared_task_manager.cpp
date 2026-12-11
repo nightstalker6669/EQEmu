@@ -1946,6 +1946,11 @@ bool SharedTaskManager::CanRequestSharedTask(uint32_t task_id, const SharedTaskR
 		return false;
 	}
 
+	if (SodProgression::FindVoidFTask(task_id) &&
+		request.group_type == SharedTaskRequestGroupType::Raid) {
+		return false;
+	}
+
 	if (DodhLongshadowAdmission::Managed(task.id) &&
 		(request.group_type != SharedTaskRequestGroupType::Group ||
 		 !DodhLongshadowAdmission::EarnedPrerequisites(*m_database, task.id, request.leader_id))) {

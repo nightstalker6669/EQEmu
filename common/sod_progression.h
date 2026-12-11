@@ -1,5 +1,7 @@
 #pragma once
 
+#include "common/sod_void_f.h"
+
 #include <array>
 #include <cstdint>
 
@@ -43,7 +45,7 @@ constexpr Credit Korafax(const Evidence& evidence)
 // This is the highest positively proved stage, not a claim that unbound paths
 // are incomplete. The Oceangreen and Kithicor group paths are bound;
 // Field of Scale is bound by its five group missions when enabled;
-// Rathe is bound by all seven original tasks when enabled; raid aggregation and F/G remain unknown.
+// Rathe and the two Void F group arcs are bound when enabled. Raid evidence remains independent.
 constexpr VoidStage ProvenVoidStage(const Evidence& evidence)
 {
 	unsigned count = 0;
@@ -194,7 +196,7 @@ constexpr bool IsDefaultVoidReturnPoint(uint32_t source, uint32_t point)
 constexpr bool IsReservedOceangreenTask(uint32_t task) { return (task >= 920175 && task <= 920187) || task == 920190; }
 constexpr bool IsOceangreenRequest(uint32_t task) { return task >= 920175 && task <= 920190; }
 
-constexpr bool IsSodRequest(uint32_t task) { return IsOceangreenRequest(task) || IsKithicorTask(task) || IsFieldOfScaleTask(task) || IsRatheTask(task); }
-constexpr bool IsBoundTask(uint32_t task) { return IsReservedOceangreenTask(task) || IsKithicorTask(task) || IsFieldOfScaleTask(task) || IsRatheTask(task); }
+constexpr bool IsSodRequest(uint32_t task) { return IsOceangreenRequest(task) || IsKithicorTask(task) || IsFieldOfScaleTask(task) || IsRatheTask(task) || FindVoidFTask(task); }
+constexpr bool IsBoundTask(uint32_t task) { return IsReservedOceangreenTask(task) || IsKithicorTask(task) || IsFieldOfScaleTask(task) || IsRatheTask(task) || FindVoidFTask(task); }
 
 } // namespace SodProgression
