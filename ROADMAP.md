@@ -521,6 +521,17 @@ Nineteen authored tasks completed and their recipient rewards paid. The five ord
 
 </details>
 
+<details>
+<summary>Seeds of Destruction — Void G in r64</summary>
+
+Adds the Stardouser request chain, three normal-mode Korafax raid events, and seven Tower of Discord raid events. Six players earned six Tower keys through ordinary Korafax caches and used the original Tower entrance. The Wizard with earned Void F reached Void G after Brekt, bought Mindfreeze for 165 Chronobines, scribed it, and retained the spell after relog.
+
+Native QA used assisted combat and temporary prior access for five helpers. Those helper records were removed after testing. Encounter mechanics, placements and loot weights are project-authored. The final catalog makes the affected Stardouser and Pallorax NPCs faction-neutral on future kills. A native kill after the correction confirmed the neutral behavior.
+
+[Server r64](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r64-a1-3d9f761dc6a2) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-11-sod-void-g) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/4ed48b873679f8d85ca8e73d9668fd601ced081c/releases/peq-rof2-2026-12-11-sod-void-g/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ### House of Thule / Hunter and Slayer
 
 <details>
