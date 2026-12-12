@@ -383,6 +383,7 @@ public:
 	void FailTask(int task);
 
 	bool IsTaskCompleted(int task_id);
+	int GetUnderfootTier67Mask();
 	int GetSodTaskCompletionState(int task_id);
 	int GetSodVoidZone();
 	bool CanAttendSodVoidGRaid(uint32 template_id);

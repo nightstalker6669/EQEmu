@@ -1,3 +1,4 @@
+#include "common/underfoot_progression.h"
 #include "common/sod_shared_activity.h"
 #include "common/sod_admission.h"
 #include "fungal_item_world_source.h"
@@ -37,10 +38,29 @@
 #include "world/zonelist.h"
 #include "world/zoneserver.h"
 
-void SharedTaskWorldMessaging::HandleZoneMessage(ServerPacket *pack)
+void SharedTaskWorldMessaging::HandleZoneMessage(ServerPacket *pack, ZoneServer *sender)
 {
 	switch (pack->opcode) {
 		case ServerOP_SharedTaskRequest: {
+			if (pack->size >= sizeof(ServerSharedTaskRequest_Struct)) {
+				ServerSharedTaskRequest_Struct request{};
+				std::memcpy(&request, pack->pBuffer, sizeof(request));
+				const auto *mission = UnderfootProgression::Find(request.requested_task_id);
+				if (mission && RuleB(Underfoot, EnableTier8Progression)) {
+					if (pack->size != sizeof(request) + sizeof(UnderfootProgression::RequestProof)) break;
+					UnderfootProgression::RequestProof proof{};
+					std::memcpy(&proof, pack->pBuffer + sizeof(request), sizeof(proof));
+					const auto *client = ClientList::Instance()->FindCLEByCharacterID(request.requested_character_id);
+					if (sender && client && client->GetOnline() == CLE_Status::InZone && client->Server() == sender &&
+						sender->GetZoneID() == mission->zone && sender->GetInstanceID() == 0 &&
+						UnderfootProgression::MatchesRequest(proof, *mission, request.requested_character_id,
+							request.requested_npc_entity_id)) {
+						SharedTaskManager::Instance()->AttemptSharedTaskCreation(request.requested_task_id,
+							request.requested_character_id, request.requested_npc_entity_id, nullptr, nullptr, &proof);
+					}
+					break;
+				}
+			}
 			if(pack->size>=sizeof(ServerSharedTaskRequest_Struct)&&SodRewardQuote::Shared(reinterpret_cast<ServerSharedTaskRequest_Struct*>(pack->pBuffer)->requested_task_id)) {
 				if(pack->size!=sizeof(ServerSharedTaskRequest_Struct)+sizeof(SodAdmission::Proof))break;
 				ServerSharedTaskRequest_Struct request{};SodAdmission::Proof proof{};

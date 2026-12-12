@@ -1456,6 +1456,11 @@ void Lua_Client::FailTask(int task) {
 }
 
 
+int Lua_Client::GetUnderfootTier67Mask() {
+	Lua_Safe_Call_Int();
+	return self->GetUnderfootTier67Mask();
+}
+
 int Lua_Client::GetSodTaskCompletionState(int task_id) {
 	Lua_Safe_Call_Int();
 	return task_id > 0 ? self->GetSodTaskCompletionState(static_cast<uint32>(task_id)) : -1;
@@ -4991,6 +4996,7 @@ luabind::scope lua_register_client() {
 	.def("IsTaskActive", (bool(Lua_Client::*)(int))&Lua_Client::IsTaskActive)
 	.def("IsTaskActivityActive", (bool(Lua_Client::*)(int,int))&Lua_Client::IsTaskActivityActive)
 
+	.def("GetUnderfootTier67Mask", &Lua_Client::GetUnderfootTier67Mask)
 	.def("GetSodTaskCompletionState", &Lua_Client::GetSodTaskCompletionState)
 	.def("GetSodVoidZone", &Lua_Client::GetSodVoidZone)
 	.def("CanAttendSodVoidGRaid", &Lua_Client::CanAttendSodVoidGRaid)

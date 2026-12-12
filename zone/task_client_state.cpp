@@ -1,3 +1,4 @@
+#include "common/underfoot_progression.h"
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_travel.h"
 #include "common/dodh_longshadow_admission.h"
@@ -3852,6 +3853,9 @@ void ClientTaskState::AcceptNewTask(
 		auto* giver = entity_list.GetNPCByID(npc_entity_id);
 		if (!giver || !client->CanRequestSodTask(task_id, giver->GetNPCTypeID())) return;
 	}
+	if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id) &&
+		!client->m_requesting_shared_task &&
+		!client->CanRequestUnderfootMission(task_id, entity_list.GetNPCByID(npc_entity_id))) return;
 	// World-confirmed members need their own DZ membership, not the requester's prerequisite items.
 	if (!client->m_requesting_shared_task && !PorGroupAdmission::AllowsRequest(
 			*client, task_id, entity_list.GetNPCByID(npc_entity_id), zone)) return;
@@ -4009,6 +4013,20 @@ void ClientTaskState::AcceptNewTask(
 		request.requested_character_id=client->CharacterID();
 		request.requested_task_id=task_id;
 		request.requested_npc_entity_id=npc_entity_id;
+		if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id)) {
+			const auto *giver = entity_list.GetNPCByID(npc_entity_id);
+			if (npc_entity_id <= 0 || !client->CanRequestUnderfootMission(task_id, giver)) return;
+			const UnderfootProgression::RequestProof proof{
+				static_cast<uint32_t>(task_id), client->CharacterID(), request.requested_npc_entity_id,
+				giver->GetNPCTypeID(), giver->GetSpawnPointID(), zone->GetZoneID(),
+				static_cast<uint32_t>(zone->GetInstanceVersion()), zone->GetInstanceID()
+			};
+			ServerPacket packet(ServerOP_SharedTaskRequest, sizeof(request) + sizeof(proof));
+			std::memcpy(packet.pBuffer, &request, sizeof(request));
+			std::memcpy(packet.pBuffer + sizeof(request), &proof, sizeof(proof));
+			worldserver.SendPacket(&packet);
+			return;
+		}
 		FireSharedCorrelation::Trailer fire_origin;
 		if (!FirePersonalOccurrenceSource::SharedSuccessorNative::Stamp(*client,request,fire_origin)) return;
 		const bool correlated=fire_origin.source_occurrence!=0;
@@ -4635,6 +4653,9 @@ bool ClientTaskState::CanAcceptNewTask(Client* client, int task_id, int npc_enti
 
 	if (SodProgression::IsSodRequest(task_id) &&
 		(!giver->IsNPC() || !client->CanRequestSodTask(task_id, giver->GetNPCTypeID()))) return false;
+
+	if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id) &&
+		(!giver->IsNPC() || !client->CanRequestUnderfootMission(task_id, giver->CastToNPC()))) return false;
 
 	if (!PorGroupAdmission::AllowsRequest(
 			*client, task_id, giver->IsNPC() ? giver->CastToNPC() : nullptr, zone)) return false;

@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r63-a1-0e84a8fc6fb6 -->
+<!-- previous-release: rof2-ci-r64-a1-3d9f761dc6a2 -->
 
-- Added the Seeds of Destruction Void G progression through Stardouser, three normal-mode Korafax raid events, and seven Tower of Discord raid events.
-- Added earned Tower key and expedition eligibility checks. The Brekt victory opens the route to Void G, where the existing shop sells Mindfreeze for 165 Chronobines.
-- Made the affected Stardouser and Pallorax encounter NPCs faction-neutral for future kills. Added a guarded receipt-schema preparation step for upgrades from r63.
+- Added six Underfoot Tier 6 and Tier 7 group missions and persistent progression credit for eligible attendees. The requester must meet the individual mission prerequisites.
+- Added earned Tier 8 access checks and ordinary return routes for Fungal Forest, Kernagir, Lichen Creep, and Brell’s Temple. Both Fungal Forest return switches lead back to Pellucid Grotto.
+- Native QA covered all six missions and the saved progression gate. QA used prepared characters and travel or combat assistance. The Sporali run completed using the original chest and actors after their positions were repaired in the running instance. The release carries the corrected positions for new instances.

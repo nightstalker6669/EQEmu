@@ -1206,6 +1206,10 @@ RULE_BOOL(Housing, EnableNativeEscrowTransfers, false, "Enable native RoF2 curso
 RULE_INT(Housing, ReviewedPersonalTransferLimit, 0, "Explicit reviewed personal plot ownership transfer limit (1 to 3); zero disables transfer until policy is reviewed. Not a recovered historical limit.")
 RULE_CATEGORY_END()
 
+RULE_CATEGORY(Underfoot)
+RULE_BOOL(Underfoot, EnableTier8Progression, false, "Restore Underfoot Tier 8 access from six earned group mission victories")
+RULE_CATEGORY_END()
+
 RULE_CATEGORY(SodProgression)
 RULE_BOOL(SodProgression, EnableKithicorSlice, false, "Enable reviewed original Kithicor group progression, two-stage Safe Passage, earned Void routing and J3. Leave off until matched content is installed.")
 RULE_BOOL(SodProgression, EnableFieldOfScaleSlice, false, "Enable matched Field of Scale requester/group missions, earned Void routing and J4. Leave off until complete matched content is installed.")

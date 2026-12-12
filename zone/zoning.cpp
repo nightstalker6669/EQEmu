@@ -1,3 +1,4 @@
+#include "common/underfoot_progression.h"
 #include "tss_ashengate.h"
 #include "zone/dynamic_zone.h"
 /*	EQEmu: EQEmulator
@@ -81,6 +82,24 @@ int Client::GetSodTaskCompletionState(uint32 task_id)
 SodProgression::Evidence Client::ReadSodProgression()
 {
 	return SodProgression::ReadEnabledGroupSlices(database, content_db, CharacterID());
+}
+
+int Client::GetUnderfootTier67Mask()
+{
+	if (!RuleB(Underfoot, EnableTier8Progression)) {
+		return UnderfootProgression::Complete;
+	}
+	const auto mask = UnderfootProgression::Mask(database, CharacterID());
+	return mask ? static_cast<int>(*mask) : -1;
+}
+
+bool Client::CanRequestUnderfootMission(uint32 task_id, const NPC *giver)
+{
+	const auto *mission = UnderfootProgression::Find(task_id);
+	return mission && giver && zone && zone->GetZoneID() == mission->zone &&
+		zone->GetInstanceID() == 0 && zone->GetInstanceVersion() == 0 &&
+		giver->GetNPCTypeID() == mission->giver && giver->GetSpawnPointID() == mission->spawn &&
+		UnderfootProgression::MayRequest(database, CharacterID(), *mission);
 }
 
 uint32 Client::GetSodVoidZone()
@@ -762,6 +781,12 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
+	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
+		target_instance_id == 0 && target_instance_version == 0 &&
+		UnderfootProgression::Tier8(target_zone_id) &&
+		GetUnderfootTier67Mask() != UnderfootProgression::Complete) {
+		zoning_message = ZoningMessage::ZoneNoExperience;
+	}
 	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
 		SodProgression::RequiresZoneAccessCheck(target_zone_id, target_instance_version) &&
 		!CanEnterSodProgressionZone(target_zone_id, target_instance_version, target_instance_id)) {
@@ -1923,6 +1948,11 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 	// Check public access on ordinary preflight and on arrival or relog.
 	const bool public_zone = requested_version == 0 &&
 		(!zone_short_name.empty() || zone->GetInstanceID() == 0);
+	if (!GetGM() && public_zone && UnderfootProgression::Tier8(z->zoneidnumber) &&
+		GetUnderfootTier67Mask() != UnderfootProgression::Complete) {
+		return false;
+	}
+
 	if (!GetGM() && public_zone && !HasHouseOfThuleGroupAccess(*this, *z)) {
 		return false;
 	}

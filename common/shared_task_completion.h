@@ -23,6 +23,11 @@ struct Member {
 	bool is_leader;
 };
 
+struct UnderfootAttendance {
+	uint32_t instance_id;
+	std::vector<uint32_t> characters;
+};
+
 struct Activity {
 	uint32_t activity_id;
 	uint32_t done_count;
@@ -34,7 +39,7 @@ struct Activity {
 // transaction). No active row is removed, and no reward mapping is modified.
 inline std::optional<int64_t> Archive(
 	Database &db, const Header &task, const std::vector<Member> &members,
-	const std::vector<Activity> &activities)
+	const std::vector<Activity> &activities, const UnderfootAttendance *attendance = nullptr)
 {
 	if (!task.id || !task.task_id || task.accepted_time <= 0 ||
 		task.completion_time <= 0 || activities.empty()) {
@@ -66,6 +71,15 @@ inline std::optional<int64_t> Archive(
 		task.id, task.task_id, task.accepted_time));
 	if (!active.Success() || active.RowCount() != 1) {
 		return std::nullopt;
+	}
+	bool already_archived = false;
+	if (attendance) {
+		auto prior = db.QueryDatabase(fmt::format(
+			"SELECT id FROM completed_shared_tasks WHERE id={} FOR UPDATE", task.id));
+		if (!prior.Success()) {
+			return std::nullopt;
+		}
+		already_archived = prior.RowCount() != 0;
 	}
 	const auto date = [](int64_t time) {
 		return time > 0 ? fmt::format("FROM_UNIXTIME({})", time) : std::string("NULL");
@@ -127,6 +141,36 @@ inline std::optional<int64_t> Archive(
 			task.id, Strings::Join(member_ids, ",")));
 		if (!verified_members.Success() || verified_members.RowCount() != 1 ||
 			SharedTaskAdmission::Number(verified_members.begin()[0]) != std::optional<uint64_t>(members.size())) {
+			return std::nullopt;
+		}
+	}
+
+	if (attendance) {
+		if (!attendance->instance_id || attendance->characters.empty()) {
+			return std::nullopt;
+		}
+		std::vector<std::string> witnesses;
+		std::set<uint32_t> unique_witnesses;
+		for (const auto character : attendance->characters) {
+			if (!ids.count(character) || !unique_witnesses.insert(character).second) {
+				return std::nullopt;
+			}
+			witnesses.emplace_back(fmt::format("({}, {}, {}, {})",
+				task.id, task.task_id, character, attendance->instance_id));
+		}
+		// The committed first completion is authoritative. A later archive replay
+		// cannot extend the original physical roster.
+		if (!already_archived &&
+			!db.QueryDatabase(fmt::format(
+				"INSERT INTO underfoot_tier67_attendance (shared_task_id,task_id,character_id,instance_id) VALUES {}",
+				Strings::Join(witnesses, ","))).Success()) {
+			return std::nullopt;
+		}
+		auto retained = db.QueryDatabase(fmt::format(
+			"SELECT COUNT(*) FROM underfoot_tier67_attendance WHERE shared_task_id={} AND task_id={} AND instance_id={}",
+			task.id, task.task_id, attendance->instance_id));
+		if (!retained.Success() || retained.RowCount() != 1 ||
+			SharedTaskAdmission::Number(retained.begin()[0]).value_or(0) == 0) {
 			return std::nullopt;
 		}
 	}

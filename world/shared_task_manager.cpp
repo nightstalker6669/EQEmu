@@ -1,3 +1,4 @@
+#include "common/underfoot_progression.h"
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_admission.h"
 #include "common/rof_group_missions.h"
@@ -185,7 +186,8 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 	uint32 requested_character_id,
 	uint32 npc_type_id,
 	const FireSharedCorrelation::Trailer* fire_origin,
-	const SodAdmission::Proof* sod_origin
+	const SodAdmission::Proof* sod_origin,
+	const UnderfootProgression::RequestProof *underfoot_origin
 )
 {
 	if(fire_origin && (requested_task_id!=920170 || !FireSharedCorrelation::RequestShape(*fire_origin) ||
@@ -254,6 +256,25 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			return;
 		}
 	}
+	if (const auto *mission = UnderfootProgression::Find(requested_task_id);
+		mission && RuleB(Underfoot, EnableTier8Progression)) {
+		const auto *leader = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		const auto &templates = dynamic_zone_manager.GetTemplates();
+		const auto tpl = templates.find(mission->task);
+		if (!leader || !leader->Server() || leader->Server()->GetZoneID() != mission->zone ||
+			leader->Server()->GetInstanceID() != 0 || task.id != mission->task ||
+			task.type != TASK_TYPE_SHARED || task.dz_template_id != mission->task ||
+			!underfoot_origin || !UnderfootProgression::MatchesRequest(*underfoot_origin, *mission,
+				requested_character_id, npc_type_id) || requested_character_id != request.leader_id ||
+			request.group_type != SharedTaskRequestGroupType::Group ||
+			request.members.size() < 3 || request.members.size() > 6 ||
+			tpl == templates.end() || tpl->second.zone_id != mission->zone ||
+			tpl->second.zone_version != mission->version ||
+			!UnderfootProgression::MayRequest(*m_database, requested_character_id, *mission)) {
+			return;
+		}
+	}
+
 	if (const auto *giver = EvantilProgression::FindRequester(requested_task_id)) {
 		const auto *requester = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
 		if (!EvantilProgression::IsShared(requested_task_id) || task.id != requested_task_id ||
@@ -2423,6 +2444,36 @@ std::optional<int64_t> SharedTaskManager::RecordSharedTaskCompletion(SharedTask 
 	for (const auto &a : s->GetActivityState()) {
 		activities.push_back({a.activity_id, a.done_count, a.updated_time, a.completed_time});
 	}
+	if (const auto *mission = UnderfootProgression::Find(t.task_id);
+		mission && RuleB(Underfoot, EnableTier8Progression)) {
+		auto prior = m_database->QueryDatabase(fmt::format(
+			"SELECT COUNT(*) FROM completed_shared_tasks WHERE id={} AND task_id={} "
+			"AND accepted_time <=> FROM_UNIXTIME({}) AND completion_time>0",
+			t.id, t.task_id, t.accepted_time));
+		if (!prior.Success() || prior.RowCount() != 1) return std::nullopt;
+		if (SharedTaskAdmission::Number(prior.begin()[0]) == 1) {
+			// Rebuild World's ordinary archive cache without reconstructing attendance
+			// from the current location, including tasks won before this feature.
+			return SharedTaskCompletion::Archive(*m_database, header, members, activities);
+		}
+		if (s->dynamic_zone_ids.size() != 1) return std::nullopt;
+		const auto *dz = DynamicZone::FindDynamicZoneByID(s->dynamic_zone_ids.front());
+		if (!dz || !dz->IsValid() || dz->IsExpired() || dz->GetType() != DynamicZoneType::Mission ||
+			dz->GetZoneID() != mission->zone || dz->GetZoneVersion() != mission->version ||
+			dz->GetName() != mission->title) return std::nullopt;
+		SharedTaskCompletion::UnderfootAttendance attendance{dz->GetInstanceID(), {}};
+		for (const auto &member : members) {
+			const auto *client = ClientList::Instance()->FindCLEByCharacterID(member.character_id);
+			if (client && client->GetOnline() == CLE_Status::InZone && client->Server() &&
+				client->Server()->GetZoneID() == mission->zone &&
+				client->Server()->GetInstanceID() == attendance.instance_id &&
+				dz->HasMember(member.character_id)) {
+				attendance.characters.push_back(member.character_id);
+			}
+		}
+		return SharedTaskCompletion::Archive(*m_database, header, members, activities, &attendance);
+	}
+
 	return SharedTaskCompletion::Archive(*m_database, header, members, activities);
 }
 

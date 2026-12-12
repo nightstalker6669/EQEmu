@@ -24,8 +24,10 @@
 #include "common/tasks.h"
 #include "common/types.h"
 
+class ZoneServer;
+
 class SharedTaskWorldMessaging
 {
 public:
-	static void HandleZoneMessage(ServerPacket *pack);
+	static void HandleZoneMessage(ServerPacket *pack, ZoneServer *sender);
 };

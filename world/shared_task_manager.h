@@ -30,6 +30,7 @@
 #include <set>
 
 namespace FireSharedCorrelation { struct Trailer; }
+namespace UnderfootProgression { struct RequestProof; }
 class DynamicZone;
 
 namespace EQ {
@@ -61,7 +62,8 @@ public:
 	std::vector<TaskActivitiesRepository::TaskActivities> GetSharedTaskActivityDataByTaskId(uint32 task_id);
 
 	// client attempting to create a shared task
-	void AttemptSharedTaskCreation(uint32 requested_task_id, uint32 requested_character_id, uint32 npc_type_id, const FireSharedCorrelation::Trailer* fire_origin=nullptr, const SodAdmission::Proof* sod_origin=nullptr);
+	void AttemptSharedTaskCreation(uint32 requested_task_id, uint32 requested_character_id, uint32 npc_type_id, const FireSharedCorrelation::Trailer* fire_origin=nullptr, const SodAdmission::Proof* sod_origin=nullptr,
+		const UnderfootProgression::RequestProof *underfoot_origin=nullptr);
 
 	// shared task activity update middleware
 	void SharedTaskActivityUpdate(

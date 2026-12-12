@@ -1739,6 +1739,8 @@ public:
 	int GetSodTaskCompletionState(uint32 task_id);
 	SodProgression::Evidence ReadSodProgression();
 	uint32 GetSodVoidZone();
+	int GetUnderfootTier67Mask();
+	bool CanRequestUnderfootMission(uint32 task_id, const NPC *giver);
 	bool CanAttendSodVoidGRaid(uint32 template_id);
 	bool CanRequestSodVoidGRaid(uint32 template_id);
 	int GetSodGroupThemeState(uint32 theme);
