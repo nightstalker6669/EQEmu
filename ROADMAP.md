@@ -532,6 +532,19 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 
 </details>
 
+### Underfoot
+
+<details>
+<summary>Underfoot Tier 6 and 7 group progression in r65</summary>
+
+Adds six group missions, persistent attendance credit for eligible participants, and earned Tier 8 access checks for Fungal Forest, Kernagir, Lichen Creep, and Brell’s Temple. Both Fungal Forest return switches lead back to Pellucid Grotto.
+
+Native QA completed all six missions and verified saved attendance and access. Testing used prepared characters and assisted positioning and combat. The Sporali test recovered the original chest and actors in the running instance before completing the mission. The release includes the corrected positions for new instances.
+
+[Server r65](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r65-a1-4734ca6f70b7) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-12-underfoot-t67) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/d56de9ce6ec8abee57941c3af8004b7e43af8937/releases/peq-rof2-2026-12-12-underfoot-t67/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
 ### House of Thule / Hunter and Slayer
 
 <details>
