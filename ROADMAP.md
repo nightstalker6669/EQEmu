@@ -535,6 +535,17 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Underfoot Tier 8 group progression in r66</summary>
+
+Adds four Tier 8 shared missions and persistent attendance credit for eligible participants. Native testing covered denied Volska access before earning four wins and a successful entry and return after completion. Convorteum also requires Kill the Hatchlings.
+
+A focused native retest in an isolated fixture confirmed that the closed Fire barrier denied passage and ordinary clicks crossed the open barrier in both directions after access was staged. The accepted Fire run used dev assistance. Its original cache and vault key were looted in the mission. The Keymaster was repositioned during that run and a separate focused check verified the final spawn and approach. Silent Schism recovered from a cache callback fault using the original chest and occurrence.
+
+[Server r66](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r66-a1-16f66f6da024) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-13-underfoot-t8) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/064cf36276aa05b265b791955df9205cc73a95b1/releases/peq-rof2-2026-12-13-underfoot-t8/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>Underfoot Tier 6 and 7 group progression in r65</summary>
 
 Adds six group missions, persistent attendance credit for eligible participants, and earned Tier 8 access checks for Fungal Forest, Kernagir, Lichen Creep, and Brell’s Temple. Both Fungal Forest return switches lead back to Pellucid Grotto.
