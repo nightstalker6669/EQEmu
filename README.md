@@ -144,6 +144,8 @@ If you want to set up your own EQEmulator server, please refer to the current [s
 | Repository         | Description                                                                      |
 |--------------------|----------------------------------------------------------------------------------|
 | [ProjectEQ Quests](https://github.com/ProjectEQ/projecteqquests)  | Official quests and event scripts for ProjectEQ                       |
+| [EQQuests](https://github.com/gennro/EQQuests) | EverQuest quest reference by expansion |
+| [EQNPCs](https://github.com/nightstalker6669/EQNPCs) | EverQuest NPC bestiary index by expansion, zone, and instance |
 | [Maps](https://github.com/EQEmu/maps)                             | EQEmu-compatible zone maps                                            |
 | [Installer Resources](https://github.com/Akkadius/EQEmuInstall)   | Scripts and assets for setting up EQEmu servers                       |
 | [Zone Utilities](https://github.com/EQEmu/zone-utilities)         | Utilities for parsing, rendering, and manipulating EQ zone files      |
