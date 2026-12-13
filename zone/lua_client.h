@@ -384,6 +384,8 @@ public:
 
 	bool IsTaskCompleted(int task_id);
 	int GetUnderfootTier67Mask();
+	int GetUnderfootTier8Mask();
+	bool CanEnterUnderfootPublicZone(uint32 zone_id);
 	int GetSodTaskCompletionState(int task_id);
 	int GetSodVoidZone();
 	bool CanAttendSodVoidGRaid(uint32 template_id);

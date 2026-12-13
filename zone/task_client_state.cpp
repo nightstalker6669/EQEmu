@@ -3853,7 +3853,7 @@ void ClientTaskState::AcceptNewTask(
 		auto* giver = entity_list.GetNPCByID(npc_entity_id);
 		if (!giver || !client->CanRequestSodTask(task_id, giver->GetNPCTypeID())) return;
 	}
-	if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id) &&
+	if (UnderfootProgression::RequestRequiringProof(task_id) &&
 		!client->m_requesting_shared_task &&
 		!client->CanRequestUnderfootMission(task_id, entity_list.GetNPCByID(npc_entity_id))) return;
 	// World-confirmed members need their own DZ membership, not the requester's prerequisite items.
@@ -4013,7 +4013,7 @@ void ClientTaskState::AcceptNewTask(
 		request.requested_character_id=client->CharacterID();
 		request.requested_task_id=task_id;
 		request.requested_npc_entity_id=npc_entity_id;
-		if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id)) {
+		if (UnderfootProgression::RequestRequiringProof(task_id)) {
 			const auto *giver = entity_list.GetNPCByID(npc_entity_id);
 			if (npc_entity_id <= 0 || !client->CanRequestUnderfootMission(task_id, giver)) return;
 			const UnderfootProgression::RequestProof proof{
@@ -4654,7 +4654,7 @@ bool ClientTaskState::CanAcceptNewTask(Client* client, int task_id, int npc_enti
 	if (SodProgression::IsSodRequest(task_id) &&
 		(!giver->IsNPC() || !client->CanRequestSodTask(task_id, giver->GetNPCTypeID()))) return false;
 
-	if (RuleB(Underfoot, EnableTier8Progression) && UnderfootProgression::Find(task_id) &&
+	if (UnderfootProgression::RequestRequiringProof(task_id) &&
 		(!giver->IsNPC() || !client->CanRequestUnderfootMission(task_id, giver->CastToNPC()))) return false;
 
 	if (!PorGroupAdmission::AllowsRequest(

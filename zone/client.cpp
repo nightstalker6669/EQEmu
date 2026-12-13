@@ -14950,6 +14950,44 @@ std::unique_ptr<EQApplicationPacket> OpenPacket(uint8_t native_id) {
  auto* d=reinterpret_cast<MoveDoor_Struct*>(p->pBuffer);d->doorid=native_id;d->action=0x02; // native doors.cpp OPEN_DOOR, selected invert_state0
 return p;
 }
+
+void CrossEarnedHelperBarrier(Client& client, Doors& door, const GateBinding& gate)
+{
+ if (client.ClientVersion() != EQ::versions::ClientVersion::RoF2 ||
+     !(door.GetClientVersionMask() & client.ClientVersionBit()) || !door.IsDoorOpen() ||
+     !Inside(glm::vec3(client.GetPosition()), gate.low, gate.high)) return;
+
+ const auto run = CaptureRun(client, 14, true);
+ if (!run) return;
+ const auto role_mask = gate.role == GateRole::KeymasterPool ? 2 : 1;
+ const auto result = database.QueryDatabase(fmt::format(
+  "SELECT h.id FROM rof2_fire_run_actions h JOIN shared_task_activity_state a "
+  "ON a.shared_task_id=h.shared_task_id AND a.activity_id=14 "
+  "WHERE h.shared_task_id={} AND h.dynamic_zone_id={} AND h.zone_id=490 AND h.instance_id={} "
+  "AND h.creator_accepted_time={} AND h.action_kind={} AND h.source_role={} "
+  "AND h.state=2 AND h.published_role_mask={} AND h.helper_entity_id>0 "
+  "AND h.native_published_at>0 AND h.terminal_at>0 AND a.done_count=1 AND a.completed_time IS NOT NULL",
+  run->run, run->dynamic_zone, run->instance, run->accepted_time,
+  unsigned(RunActionKind::HelperActivation), unsigned(gate.role), role_mask), false);
+ if (!result.Success() || result.RowCount() != 1) return;
+
+ // Two grounded landings straddle the earned barrier. A nearby click
+ // crosses only this threshold within the current instance.
+ const auto position = glm::vec3(client.GetPosition());
+ const auto within_approach = [&](const glm::vec3& anchor) {
+  const auto delta = position - anchor;
+  return delta.x * delta.x + delta.y * delta.y <= 9.0f * 9.0f && std::abs(delta.z) <= 3.0f;
+ };
+ const bool before = within_approach(gate.before);
+ const bool after = within_approach(gate.after);
+ if (before == after || !zone->zonemap) return;
+ const auto landing = before ? gate.after : gate.before;
+ auto probe = landing;
+ const auto floor = zone->zonemap->FindBestZ(probe, nullptr);
+ if (!std::isfinite(floor) || floor == BEST_Z_INVALID || std::abs(floor + 3.0f) > 0.25f) return;
+
+ client.MovePC(run->zone, run->instance, landing.x, landing.y, landing.z, client.GetHeading(), 0, ZoneSolicited);
+}
 }
 struct OriginalDoorUse::State {std::shared_ptr<RunUseWitness> witness;const GateBinding* gate=nullptr;};
 OriginalDoorUse::OriginalDoorUse(DoorUseFacts f,std::shared_ptr<State> s):facts_(f),state_(std::move(s)){}
@@ -14990,6 +15028,10 @@ bool NativeRunDoorSource::HandleOriginalPacket(Client& c,Doors& door,uint8_t act
  // keyring and far client-controlled-door paths cannot substitute for this use.
  try {
   if(actual_packet_door!=b->native_id||!GateProfile(door,*b)||!NativeClickRange(c,door))return true;
+  if (b->role == GateRole::KeymasterPool || b->role == GateRole::KeymasterGarden) {
+   CrossEarnedHelperBarrier(c, door, *b);
+   return true;
+  }
   static uint64_t native_sequence=0;if(native_sequence==UINT64_MAX)return true;
   DoorUseFacts f;f.kind=KindFor(b->role);f.role=b->role;f.native_sequence=++native_sequence;
   f.character=c.CharacterID();f.client_entity=c.GetID();f.zone=490;f.version=b->version;
@@ -15003,7 +15045,7 @@ bool NativeRunDoorSource::HandleOriginalPacket(Client& c,Doors& door,uint8_t act
   case RunActionKind::WorshipPair:f.required_item_ids[0]=47762;f.required_count=1;break;
   case RunActionKind::GuardianVaultKey:f.required_item_ids[0]=47757;f.required_count=1;break;
   case RunActionKind::WorldFontKey:f.required_item_ids[0]=47759;f.required_count=1;break;
-  case RunActionKind::HelperActivation:break; // door event is published CHOSEN barrier only; never a new helper/debit
+  case RunActionKind::HelperActivation:return true; // Neither helper barrier can issue a material action.
   }
   for(size_t i=0;i<f.required_count;++i) {
    for(const auto slot:c.GetInventorySlots()) {

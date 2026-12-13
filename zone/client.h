@@ -1740,6 +1740,8 @@ public:
 	SodProgression::Evidence ReadSodProgression();
 	uint32 GetSodVoidZone();
 	int GetUnderfootTier67Mask();
+	int GetUnderfootTier8Mask();
+	bool CanEnterUnderfootPublicZone(uint32 zone_id);
 	bool CanRequestUnderfootMission(uint32 task_id, const NPC *giver);
 	bool CanAttendSodVoidGRaid(uint32 template_id);
 	bool CanRequestSodVoidGRaid(uint32 template_id);

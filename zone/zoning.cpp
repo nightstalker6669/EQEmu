@@ -93,10 +93,41 @@ int Client::GetUnderfootTier67Mask()
 	return mask ? static_cast<int>(*mask) : -1;
 }
 
+int Client::GetUnderfootTier8Mask()
+{
+	if (!RuleB(Underfoot, EnableTier9Progression)) {
+		return UnderfootProgression::CompleteTier8;
+	}
+	const auto mask = UnderfootProgression::Tier8Mask(database, CharacterID());
+	return mask ? static_cast<int>(*mask) : -1;
+}
+
+bool Client::CanEnterUnderfootPublicZone(uint32 zone_id)
+{
+	if (UnderfootProgression::Tier8(zone_id)) {
+		return GetUnderfootTier67Mask() == UnderfootProgression::Complete;
+	}
+	if (zone_id == UnderfootProgression::BrellsArena) {
+		// Gilbot's Boomerang Brawl is a private shared assignment.
+		return false;
+	}
+	if (!RuleB(Underfoot, EnableTier9Progression)) {
+		return true;
+	}
+	if (zone_id != UnderfootProgression::VolskasHusk && zone_id != UnderfootProgression::Convorteum) {
+		return true;
+	}
+	return GetUnderfootTier67Mask() == UnderfootProgression::Complete &&
+		GetUnderfootTier8Mask() == UnderfootProgression::CompleteTier8 &&
+		(zone_id != UnderfootProgression::Convorteum ||
+		 UnderfootProgression::EarnedTask(database, CharacterID(), UnderfootProgression::KillTheHatchlings, true));
+}
+
 bool Client::CanRequestUnderfootMission(uint32 task_id, const NPC *giver)
 {
-	const auto *mission = UnderfootProgression::Find(task_id);
+	const auto *mission = UnderfootProgression::RequestRequiringProof(task_id);
 	return mission && giver && zone && zone->GetZoneID() == mission->zone &&
+		CanEnterUnderfootPublicZone(mission->zone) &&
 		zone->GetInstanceID() == 0 && zone->GetInstanceVersion() == 0 &&
 		giver->GetNPCTypeID() == mission->giver && giver->GetSpawnPointID() == mission->spawn &&
 		UnderfootProgression::MayRequest(database, CharacterID(), *mission);
@@ -783,8 +814,7 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 
 	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
 		target_instance_id == 0 && target_instance_version == 0 &&
-		UnderfootProgression::Tier8(target_zone_id) &&
-		GetUnderfootTier67Mask() != UnderfootProgression::Complete) {
+		!CanEnterUnderfootPublicZone(target_zone_id)) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
@@ -1948,8 +1978,7 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 	// Check public access on ordinary preflight and on arrival or relog.
 	const bool public_zone = requested_version == 0 &&
 		(!zone_short_name.empty() || zone->GetInstanceID() == 0);
-	if (!GetGM() && public_zone && UnderfootProgression::Tier8(z->zoneidnumber) &&
-		GetUnderfootTier67Mask() != UnderfootProgression::Complete) {
+	if (!GetGM() && public_zone && !CanEnterUnderfootPublicZone(z->zoneidnumber)) {
 		return false;
 	}
 

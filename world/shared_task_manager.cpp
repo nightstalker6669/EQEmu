@@ -256,8 +256,7 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			return;
 		}
 	}
-	if (const auto *mission = UnderfootProgression::Find(requested_task_id);
-		mission && RuleB(Underfoot, EnableTier8Progression)) {
+	if (const auto *mission = UnderfootProgression::RequestRequiringProof(requested_task_id)) {
 		const auto *leader = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
 		const auto &templates = dynamic_zone_manager.GetTemplates();
 		const auto tpl = templates.find(mission->task);
@@ -270,6 +269,8 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			request.members.size() < 3 || request.members.size() > 6 ||
 			tpl == templates.end() || tpl->second.zone_id != mission->zone ||
 			tpl->second.zone_version != mission->version ||
+			(UnderfootProgression::Tier8(mission->zone) && RuleB(Underfoot, EnableTier8Progression) &&
+			 UnderfootProgression::Mask(*m_database, requested_character_id) != UnderfootProgression::Complete) ||
 			!UnderfootProgression::MayRequest(*m_database, requested_character_id, *mission)) {
 			return;
 		}
@@ -2444,8 +2445,13 @@ std::optional<int64_t> SharedTaskManager::RecordSharedTaskCompletion(SharedTask 
 	for (const auto &a : s->GetActivityState()) {
 		activities.push_back({a.activity_id, a.done_count, a.updated_time, a.completed_time});
 	}
-	if (const auto *mission = UnderfootProgression::Find(t.task_id);
-		mission && RuleB(Underfoot, EnableTier8Progression)) {
+	const auto *tier67_mission = UnderfootProgression::FindTier67(t.task_id);
+	const auto *tier8_mission = UnderfootProgression::FindTier8Victory(t.task_id);
+	const bool tier8 = tier8_mission && RuleB(Underfoot, EnableTier9Progression);
+	if (tier8 || (tier67_mission && RuleB(Underfoot, EnableTier8Progression))) {
+		const auto victory = tier8 ? *tier8_mission : UnderfootProgression::Victory{
+			tier67_mission->task, tier67_mission->zone, tier67_mission->version, tier67_mission->title
+		};
 		auto prior = m_database->QueryDatabase(fmt::format(
 			"SELECT COUNT(*) FROM completed_shared_tasks WHERE id={} AND task_id={} "
 			"AND accepted_time <=> FROM_UNIXTIME({}) AND completion_time>0",
@@ -2459,13 +2465,13 @@ std::optional<int64_t> SharedTaskManager::RecordSharedTaskCompletion(SharedTask 
 		if (s->dynamic_zone_ids.size() != 1) return std::nullopt;
 		const auto *dz = DynamicZone::FindDynamicZoneByID(s->dynamic_zone_ids.front());
 		if (!dz || !dz->IsValid() || dz->IsExpired() || dz->GetType() != DynamicZoneType::Mission ||
-			dz->GetZoneID() != mission->zone || dz->GetZoneVersion() != mission->version ||
-			dz->GetName() != mission->title) return std::nullopt;
-		SharedTaskCompletion::UnderfootAttendance attendance{dz->GetInstanceID(), {}};
+			dz->GetZoneID() != victory.zone || dz->GetZoneVersion() != victory.version ||
+			dz->GetName() != victory.title) return std::nullopt;
+		SharedTaskCompletion::UnderfootAttendance attendance{dz->GetInstanceID(), {}, tier8};
 		for (const auto &member : members) {
 			const auto *client = ClientList::Instance()->FindCLEByCharacterID(member.character_id);
 			if (client && client->GetOnline() == CLE_Status::InZone && client->Server() &&
-				client->Server()->GetZoneID() == mission->zone &&
+				client->Server()->GetZoneID() == victory.zone &&
 				client->Server()->GetInstanceID() == attendance.instance_id &&
 				dz->HasMember(member.character_id)) {
 				attendance.characters.push_back(member.character_id);

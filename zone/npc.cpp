@@ -2191,6 +2191,72 @@ void NPC::FillSpawnStruct(NewSpawn_Struct* ns, Mob* ForWho)
 {
 	Mob::FillSpawnStruct(ns, ForWho);
 	PetOnSpawn(ns);
+	// These Fire models register only the neutral variant in RoF2. Change
+	// the outgoing appearance after the strict native actors are qualified.
+	if (zone && ns->spawn.gender == Gender::Male) {
+		const auto type_id = GetNPCTypeID();
+		const auto zone_id = zone->GetZoneID();
+		const auto instance = zone->GetInstanceID();
+		const auto version = zone->GetInstanceVersion();
+		const auto race = ns->spawn.race;
+
+		if (m_fire_original_construct && !instance && version == 0 && race == Race::Gigyn) {
+			if ((type_id == 490922 && zone_id == 487) ||
+			    (type_id == 490923 && zone_id == 481) ||
+			    (type_id == 490924 && zone_id == 490)) {
+				ns->spawn.gender = Gender::Neuter;
+			}
+		} else if (zone_id == 490 && instance && version == 1) {
+			struct FireStaticAppearance {
+				uint32 npc;
+				uint16 race;
+				uint32 first_spawn;
+				uint32 last_spawn;
+				uint16 donor_race = 0;
+				uint8 donor_body = 0;
+				uint8 donor_helm = 0;
+			};
+			static constexpr FireStaticAppearance actors[] = {
+				{490900, Race::Gigyn,   304062000, 304062001},
+				{490901, Race::Telmira, 304062002, 304062003},
+				{490902, Race::Mephit,  304062004, 304062005},
+				{490903, Race::Muddite, 304062006, 304062006},
+				{490904, Race::Muddite, 304062007, 304062007},
+				{490905, Race::Gigyn,   304062008, 304062008},
+				{490906, Race::Gigyn,   304062009, 304062009},
+				{490907, Race::Gigyn,   304062010, 304062010},
+				{490908, Race::Gigyn,   304062011, 304062011},
+				{490909, Race::Gigyn,   304062012, 304062012},
+				{490910, Race::Telmira, 304062013, 304062013},
+				{490911, Race::Telmira, 304062014, 304062014},
+				{490912, Race::Telmira, 304062015, 304062015},
+				// Use Temple-loaded donor appearances for these GNL and CWG placements.
+				{490917, Race::Gnoll2,    304062020, 304062021, Race::Mephit, 0, 0},
+				{490918, Race::Gnomework, 304062022, 304062023, Race::Gigyn, 0, 0},
+				{490919, Race::Telmira,   304062024, 304062025},
+				{490920, Race::Telmira,   304062026, 304062027},
+				{490921, Race::Gnomework, 304062028, 304062029, Race::Gigyn, 1, 1},
+			};
+			const auto spawn_id = GetSpawnPointID();
+			for (const auto &actor : actors) {
+				if (type_id == actor.npc && race == actor.race &&
+				    spawn_id >= actor.first_spawn && spawn_id <= actor.last_spawn) {
+					if (actor.donor_race) {
+						ns->spawn.race = actor.donor_race;
+						ns->spawn.equip_chest2 = actor.donor_body;
+						ns->spawn.helm = actor.donor_helm;
+					}
+					ns->spawn.gender = Gender::Neuter;
+					break;
+				}
+			}
+			if ((type_id == 490913 && race == Race::Gigyn && m_fire_run_helper_attempt) ||
+			    (type_id == 490914 && race == Race::Chest && ns->spawn.class_ == Class::LDoNTreasure &&
+			     m_fire_run_terminal_attempt)) {
+				ns->spawn.gender = Gender::Neuter;
+			}
+		}
+	}
 	ns->spawn.is_npc = 1;
 	UpdateActiveLight();
 	ns->spawn.light       = GetActiveLightType();

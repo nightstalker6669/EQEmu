@@ -45,8 +45,8 @@ void SharedTaskWorldMessaging::HandleZoneMessage(ServerPacket *pack, ZoneServer 
 			if (pack->size >= sizeof(ServerSharedTaskRequest_Struct)) {
 				ServerSharedTaskRequest_Struct request{};
 				std::memcpy(&request, pack->pBuffer, sizeof(request));
-				const auto *mission = UnderfootProgression::Find(request.requested_task_id);
-				if (mission && RuleB(Underfoot, EnableTier8Progression)) {
+				const auto *mission = UnderfootProgression::RequestRequiringProof(request.requested_task_id);
+				if (mission) {
 					if (pack->size != sizeof(request) + sizeof(UnderfootProgression::RequestProof)) break;
 					UnderfootProgression::RequestProof proof{};
 					std::memcpy(&proof, pack->pBuffer + sizeof(request), sizeof(proof));

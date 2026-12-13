@@ -215,12 +215,25 @@ void NativeEvents::CaptureSay(Client& c,const char* message) {
 bool NativeEvents::OriginalTrade(Client& c,NPC& n)noexcept {
  if(!zone||zone->GetZoneID()!=481||zone->GetInstanceID()||n.GetNPCTypeID()!=481093||
   n.GetSpawnPointID()!=150084)return false;
- bool selected=c.task_state&&c.task_state->m_active_shared_task.task_id==920143&&
-  c.task_state->m_active_shared_task.activity[5].activity_state==ActivityActive;
- for(int16_t slot=3000;slot<=3003;++slot) {
-  const auto* item=c.GetInv().GetItem(slot);if(item&&item->GetID()==43585)selected=true;
+ const bool legacy_delivery = c.task_state && c.task_state->m_active_shared_task.task_id == 920143 &&
+  c.task_state->m_active_shared_task.activity[5].activity_state == ActivityActive;
+ int offered_items = 0;
+ const EQ::ItemInstance* spore = nullptr;
+ for (int16_t slot = EQ::invslot::TRADE_BEGIN; slot <= EQ::invslot::TRADE_NPC_END; ++slot) {
+  const auto* item = c.GetInv().GetItem(slot);
+  if (!item) continue;
+  ++offered_items;
+  if (item->GetID() == 43585) spore = item;
  }
- if(!selected)return false;
+ if (!legacy_delivery && !spore) return false;
+ // Deagus also accepts one spore for Salvation of Spores. Let the normal
+ // task delivery consume it only when the legacy two-spore step does not own the trade.
+ if (!legacy_delivery && zone->GetInstanceVersion() == 0 &&
+     c.IsTaskActivityActive(304129013, 6) && c.trade && c.trade->state == Trading &&
+     !c.trade->cp && !c.trade->sp && !c.trade->gp && !c.trade->pp &&
+     offered_items == 1 && spore && (!spore->IsStackable() || spore->GetCharges() == 1)) {
+  return false;
+ }
  try {
   auto original=Capture(c,n,true);if(!original)return true;
   auto result=FungalInventory::NativeCustody::Execute(c,std::move(original));
