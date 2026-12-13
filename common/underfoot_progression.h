@@ -17,7 +17,7 @@ struct Mission {
 	uint32_t version;
 	uint32_t giver;
 	uint32_t spawn;
-	std::array<uint32_t, 4> prerequisites;
+	std::array<uint32_t, 5> prerequisites;
 	const char *title;
 };
 
@@ -78,8 +78,17 @@ inline constexpr std::array<Mission, 3> Tier8Requests{{
 	{920174, 487, 1, 487046, 150492, {920171, 920172, 920173, 0}, "Bonfire of the Adherents"},
 }};
 
+inline constexpr Mission HatchlingsRequest{
+	KillTheHatchlings, VolskasHusk, 1, 489007, 136120,
+	{304130001, 304130002, 304130003, 304130004, 304130005}, "Kill the Hatchlings"
+};
+inline constexpr Victory HatchlingsVictory{KillTheHatchlings, VolskasHusk, 1, "Kill the Hatchlings"};
+
 inline const Mission *RequestRequiringProof(uint32_t task)
 {
+	if (task == KillTheHatchlings) {
+		return &HatchlingsRequest;
+	}
 	if (RuleB(Underfoot, EnableTier9Progression)) {
 		for (const auto &mission : Tier8Requests) {
 			if (task == mission.task) {
@@ -189,6 +198,19 @@ inline std::optional<uint32_t> Mask(Database &db, uint32_t character)
 inline std::optional<uint32_t> Tier8Mask(Database &db, uint32_t character)
 {
 	return ReadMask(db, character, Tier8Victories, true);
+}
+
+inline bool HasHatchlingsVictory(Database &db, uint32_t character)
+{
+	if (!character) {
+		return false;
+	}
+	auto rows = db.QueryDatabase(fmt::format(
+		"SELECT EXISTS(SELECT 1 FROM underfoot_hatchlings_attendance a "
+		"JOIN completed_shared_tasks s ON s.id=a.shared_task_id AND s.task_id=a.task_id "
+		"JOIN completed_shared_task_members m ON m.shared_task_id=s.id AND m.character_id=a.character_id "
+		"WHERE a.character_id={} AND a.task_id={} AND s.completion_time>0)", character, KillTheHatchlings));
+	return rows.Success() && rows.RowCount() == 1 && SharedTaskAdmission::Number(rows.begin()[0]) == 1;
 }
 
 } // namespace UnderfootProgression

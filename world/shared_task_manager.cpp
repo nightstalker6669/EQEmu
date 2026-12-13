@@ -271,6 +271,11 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			tpl->second.zone_version != mission->version ||
 			(UnderfootProgression::Tier8(mission->zone) && RuleB(Underfoot, EnableTier8Progression) &&
 			 UnderfootProgression::Mask(*m_database, requested_character_id) != UnderfootProgression::Complete) ||
+			(mission->task == UnderfootProgression::KillTheHatchlings &&
+			 ((RuleB(Underfoot, EnableTier8Progression) &&
+			   UnderfootProgression::Mask(*m_database, requested_character_id) != UnderfootProgression::Complete) ||
+			  (RuleB(Underfoot, EnableTier9Progression) &&
+			   UnderfootProgression::Tier8Mask(*m_database, requested_character_id) != UnderfootProgression::CompleteTier8))) ||
 			!UnderfootProgression::MayRequest(*m_database, requested_character_id, *mission)) {
 			return;
 		}
@@ -2448,8 +2453,10 @@ std::optional<int64_t> SharedTaskManager::RecordSharedTaskCompletion(SharedTask 
 	const auto *tier67_mission = UnderfootProgression::FindTier67(t.task_id);
 	const auto *tier8_mission = UnderfootProgression::FindTier8Victory(t.task_id);
 	const bool tier8 = tier8_mission && RuleB(Underfoot, EnableTier9Progression);
-	if (tier8 || (tier67_mission && RuleB(Underfoot, EnableTier8Progression))) {
-		const auto victory = tier8 ? *tier8_mission : UnderfootProgression::Victory{
+	const bool hatchlings = t.task_id == UnderfootProgression::KillTheHatchlings;
+	if (hatchlings || tier8 || (tier67_mission && RuleB(Underfoot, EnableTier8Progression))) {
+		const auto victory = hatchlings ? UnderfootProgression::HatchlingsVictory :
+			tier8 ? *tier8_mission : UnderfootProgression::Victory{
 			tier67_mission->task, tier67_mission->zone, tier67_mission->version, tier67_mission->title
 		};
 		auto prior = m_database->QueryDatabase(fmt::format(
@@ -2467,7 +2474,9 @@ std::optional<int64_t> SharedTaskManager::RecordSharedTaskCompletion(SharedTask 
 		if (!dz || !dz->IsValid() || dz->IsExpired() || dz->GetType() != DynamicZoneType::Mission ||
 			dz->GetZoneID() != victory.zone || dz->GetZoneVersion() != victory.version ||
 			dz->GetName() != victory.title) return std::nullopt;
-		SharedTaskCompletion::UnderfootAttendance attendance{dz->GetInstanceID(), {}, tier8};
+		const auto tier = hatchlings ? SharedTaskCompletion::UnderfootTier::Hatchlings :
+			tier8 ? SharedTaskCompletion::UnderfootTier::Tier8 : SharedTaskCompletion::UnderfootTier::Tier67;
+		SharedTaskCompletion::UnderfootAttendance attendance{dz->GetInstanceID(), {}, tier};
 		for (const auto &member : members) {
 			const auto *client = ClientList::Instance()->FindCLEByCharacterID(member.character_id);
 			if (client && client->GetOnline() == CLE_Status::InZone && client->Server() &&

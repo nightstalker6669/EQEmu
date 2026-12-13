@@ -120,7 +120,7 @@ bool Client::CanEnterUnderfootPublicZone(uint32 zone_id)
 	return GetUnderfootTier67Mask() == UnderfootProgression::Complete &&
 		GetUnderfootTier8Mask() == UnderfootProgression::CompleteTier8 &&
 		(zone_id != UnderfootProgression::Convorteum ||
-		 UnderfootProgression::EarnedTask(database, CharacterID(), UnderfootProgression::KillTheHatchlings, true));
+		 UnderfootProgression::HasHatchlingsVictory(database, CharacterID()));
 }
 
 bool Client::CanRequestUnderfootMission(uint32 task_id, const NPC *giver)

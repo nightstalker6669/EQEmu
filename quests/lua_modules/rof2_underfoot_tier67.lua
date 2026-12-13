@@ -193,7 +193,15 @@ local function gatekeeper(e)
     local phrase = words(e)
     if phrase=="hail" then
         npc:Say("Say " .. eq.say_link("enter") .. " to check your group progression, or "
-            .. eq.say_link("volska") .. " to ask about Volska's Husk.")
+            .. eq.say_link("volska") .. " for Volska's Husk, or " .. eq.say_link("convorteum") .. " for the Convorteum.")
+        return
+    end
+    if phrase=="convorteum" then
+        if c:CanEnterUnderfootPublicZone(491) then
+            npc:Say("Use the southern disc in Volska's Husk to enter the Convorteum.")
+        else
+            npc:Say("Earn passage to Volska's Husk, then join a winning Hatchlings mission. Speak with Gihbra Artinguard to learn how to request it.")
+        end
         return
     end
     if phrase=="volska" then

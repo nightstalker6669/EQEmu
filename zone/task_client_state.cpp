@@ -1914,8 +1914,9 @@ bool ClientTaskState::RewardTask(
 			if (item_id > 0) {
 				std::unique_ptr<EQ::ItemInstance> inst(database.CreateItem(item_id, charges));
 				if (inst && inst->GetItem()) {
-					if (ti->type == TaskType::Shared && client_task.task_id >= 920275 &&
-					    client_task.task_id <= 920278 &&
+					if (ti->type == TaskType::Shared &&
+					    (client_task.task_id == 920166 ||
+					     (client_task.task_id >= 920275 && client_task.task_id <= 920278)) &&
 					    (!(inst->GetItem()->Classes & GetPlayerClassBit(c->GetBaseClass())) ||
 					     c->CheckLoreConflict(inst->GetItem()))) {
 						continue;

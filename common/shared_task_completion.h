@@ -23,10 +23,12 @@ struct Member {
 	bool is_leader;
 };
 
+enum class UnderfootTier { Tier67, Tier8, Hatchlings };
+
 struct UnderfootAttendance {
 	uint32_t instance_id;
 	std::vector<uint32_t> characters;
-	bool tier8 = false;
+	UnderfootTier tier = UnderfootTier::Tier67;
 };
 
 struct Activity {
@@ -159,7 +161,12 @@ inline std::optional<int64_t> Archive(
 			witnesses.emplace_back(fmt::format("({}, {}, {}, {})",
 				task.id, task.task_id, character, attendance->instance_id));
 		}
-		const char *attendance_table = attendance->tier8 ? "underfoot_tier8_attendance" : "underfoot_tier67_attendance";
+		const char *attendance_table = "underfoot_tier67_attendance";
+		switch (attendance->tier) {
+		case UnderfootTier::Tier67: break;
+		case UnderfootTier::Tier8: attendance_table = "underfoot_tier8_attendance"; break;
+		case UnderfootTier::Hatchlings: attendance_table = "underfoot_hatchlings_attendance"; break;
+		}
 		// The committed first completion is authoritative. A later archive replay
 		// cannot extend the original physical roster.
 		if (!already_archived &&
