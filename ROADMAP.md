@@ -535,6 +535,17 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Underfoot Tier 9 group progression in r67</summary>
+
+Adds five requester tasks, Kill the Hatchlings, individual attendance credit, and the earned Convorteum access check. Native testing covered denial before eligibility, mission completion, ordinary entry and return, and persistence after relog.
+
+The Fibros dialogue consumes one stock globule for the taste step. The other four are delivered natively. Both Clockwork summons and the scoped NPC and disguise appearances were verified in the client. Cleanup behavior was tested offline. Native QA used assisted travel and combat.
+
+[Server r67](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r67-a1-a4d97ab9a819) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-13-underfoot-t9) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/a9a6ad2ced363d89d4b8ba42422a0ed1c47637bf/releases/peq-rof2-2026-12-13-underfoot-t9/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>Underfoot Tier 8 group progression in r66</summary>
 
 Adds four Tier 8 shared missions and persistent attendance credit for eligible participants. Native testing covered denied Volska access before earning four wins and a successful entry and return after completion. Convorteum also requires Kill the Hatchlings.
