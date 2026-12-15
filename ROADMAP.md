@@ -535,6 +535,17 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Emblem of Brell raid progression in r69</summary>
+
+Adds Masked Invaders, Wrath of Brath, the Guardians, and the Queen to Emblem of Brell progression. Assisted native testing confirmed four victories, opened caches, and Emblem use. The original Wrath of Brath expedition completed after assisted recovery from an underfloor summon. A separate isolated RoF2 retest verified that the revised summon landed on the third deck and that the character could walk afterward.
+
+Borga denied entry while one group member had yet to use their Emblem. Admission and return passed after that member used it. Native testing of A Cunning Plan covered access.
+
+[Server r69](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r69-a1-2ac0f1c20089) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-15-underfoot-emblem) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/86d07b3e4fc6792ba7423da0eb70baf75f5653f0/releases/peq-rof2-2026-12-15-underfoot-emblem/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>Coin of Brell raid progression in r68</summary>
 
 Adds Fippy’s Revenge, The Unburrowing, and The Beast Below, with individual raid wins and Coin of Brell progression. Native testing used travel and combat assistance. The Unburrowing completed in its original expedition after private checkpoint recovery for the barrel. The published update includes the permanent callback fix.
