@@ -535,6 +535,17 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Amulet of Brell raid progression in r70</summary>
+
+Adds The Fungal Corruption, Trial of Deconstruction, Trial of Creation, and A Cunning Plan. Assisted native QA verified individual wins and Amulet redemption for the three eligible attendees.
+
+Fungal harvest uses targeted dialogue with the equipped tool. Creation uses manual Experiment. A focused RoF2 public-forge check confirmed that auto-combine refused Trial Bracers with no ingredients loaded. An isolated compiled test covered all six recipes and neighboring controls. A separate native check verified the corrected Rusted Skitterer appearance. Native testing of An Audience with Brell Serilis covered admission, re-entry after relog, and return.
+
+[Server r70](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r70-a1-7ad7d428ba3e) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-15-underfoot-amulet) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/7a338a241d7406c0b48899e46ad895c73f8cbd4e/releases/peq-rof2-2026-12-15-underfoot-amulet/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>Emblem of Brell raid progression in r69</summary>
 
 Adds Masked Invaders, Wrath of Brath, the Guardians, and the Queen to Emblem of Brell progression. Assisted native testing confirmed four victories, opened caches, and Emblem use. The original Wrath of Brath expedition completed after assisted recovery from an underfloor summon. A separate isolated RoF2 retest verified that the revised summon landed on the third deck and that the character could walk afterward.
