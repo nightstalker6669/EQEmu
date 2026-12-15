@@ -824,9 +824,9 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
-	if (!GetGM() && target_zone_id == UnderfootBrellRaid::Foundation &&
+	if (!GetGM() && UnderfootBrellRaid::KeyedRaid(target_zone_id) &&
 		target_instance_version == UnderfootBrellRaid::Version &&
-		!CanEnterMaskedInvaders(target_instance_id)) {
+		!CanEnterUnderfootBrellRaid(target_zone_id, target_instance_id)) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
@@ -1982,8 +1982,9 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 		return false;
 	}
 
-	if (!GetGM() && zone_short_name.empty() && z->zoneidnumber == UnderfootBrellRaid::Foundation &&
-		requested_version == UnderfootBrellRaid::Version && !CanEnterMaskedInvaders(zone->GetInstanceID())) {
+	if (!GetGM() && zone_short_name.empty() && UnderfootBrellRaid::KeyedRaid(z->zoneidnumber) &&
+		requested_version == UnderfootBrellRaid::Version &&
+		!CanEnterUnderfootBrellRaid(z->zoneidnumber, zone->GetInstanceID())) {
 		return false;
 	}
 

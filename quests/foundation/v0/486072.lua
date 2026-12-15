@@ -1,4 +1,5 @@
-local coin = require("rof2_underfoot_coin_admission")
+local emblem=require("rof2_underfoot_emblem_admission")
 function event_say(e)
-    if coin.public_say(e, "masked") then return end
- end
+    if emblem.say(e,"masked") then return end
+
+end

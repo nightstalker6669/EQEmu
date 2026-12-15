@@ -1739,9 +1739,9 @@ public:
 	int GetSodTaskCompletionState(uint32 task_id);
 	SodProgression::Evidence ReadSodProgression();
 	uint32 GetSodVoidZone();
-	bool MarkUnderfootBrellCoin(const Corpse &corpse, EQ::ItemInstance &coin);
-	bool RedeemUnderfootBrellCoin(int32 slot);
-	bool CanEnterMaskedInvaders(uint32 instance);
+	bool MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key);
+	bool RedeemUnderfootBrellKey(int32 slot, int effect);
+	bool CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance);
 	int GetUnderfootTier67Mask();
 	int GetUnderfootTier8Mask();
 	bool CanEnterUnderfootPublicZone(uint32 zone_id);

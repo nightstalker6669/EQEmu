@@ -2471,6 +2471,14 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 	if (spell_id == 0)
 		spell_id = SPELL_UNKNOWN;
 
+	if (damage > 0 && zone && zone->GetZoneID() == UnderfootBrellRaid::Foundation &&
+		zone->GetInstanceVersion() == UnderfootBrellRaid::Version && zone->GetInstanceID() &&
+		GetNPCTypeID() == UnderfootBrellRaid::MaskedGreken && !GetEntityVariable("dodh_raid:occurrence").empty() &&
+		IsValidSpell(spell_id) && GetSpellResistType(spell_id) == RESIST_FIRE) {
+		SetHP(std::min(GetMaxHP(), GetHP() + GetMaxHP() / 25));
+		damage = -5;
+	}
+
 	//handle EVENT_ATTACK. Resets after we have not been attacked for 12 seconds
 	if (attacked_timer.Check()) {
 		parse->EventMercNPC(EVENT_ATTACK, this, other);
