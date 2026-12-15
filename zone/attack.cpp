@@ -1,3 +1,4 @@
+#include "underfoot_brell_raid.h"
 #include "dodh_longshadow_source.h"
 #include "common/rof_group_missions.h"
 #include "common/hot_group_missions.h"
@@ -2460,6 +2461,12 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 	if (RofGroupMissions::FindChest(GetNPCTypeID()) ||
 		HouseOfThuleGroup::FindChest(GetNPCTypeID()) || BoundDestructibles::IsBlocked(this)) {
 		return;
+	}
+	if (zone && zone->GetZoneID() == 480 && zone->GetInstanceVersion() == UnderfootBrellRaid::Version &&
+		zone->GetInstanceID() && GetNPCTypeID() == UnderfootBrellRaid::Undying &&
+		GetEntityVariable(UnderfootBrellRaid::UndyingRune) == "1" && damage > 0) {
+		// Keep melee swings eligible for their real proc while the raid rune absorbs damage.
+		damage = -5;
 	}
 	if (spell_id == 0)
 		spell_id = SPELL_UNKNOWN;

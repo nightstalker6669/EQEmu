@@ -1,3 +1,4 @@
+#include "underfoot_brell_raid.h"
 #include "common/underfoot_progression.h"
 #include "tss_ashengate.h"
 #include "zone/dynamic_zone.h"
@@ -820,6 +821,12 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
 		SodProgression::RequiresZoneAccessCheck(target_zone_id, target_instance_version) &&
 		!CanEnterSodProgressionZone(target_zone_id, target_instance_version, target_instance_id)) {
+		zoning_message = ZoningMessage::ZoneNoExperience;
+	}
+
+	if (!GetGM() && target_zone_id == UnderfootBrellRaid::Foundation &&
+		target_instance_version == UnderfootBrellRaid::Version &&
+		!CanEnterMaskedInvaders(target_instance_id)) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
@@ -1972,6 +1979,11 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 	);
 
 	if (!z) {
+		return false;
+	}
+
+	if (!GetGM() && zone_short_name.empty() && z->zoneidnumber == UnderfootBrellRaid::Foundation &&
+		requested_version == UnderfootBrellRaid::Version && !CanEnterMaskedInvaders(zone->GetInstanceID())) {
 		return false;
 	}
 

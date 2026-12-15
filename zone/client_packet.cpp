@@ -1,3 +1,4 @@
+#include "underfoot_brell_raid.h"
 #include "bazaar_offline_parcel.h"
 #include "tss_ashengate.h"
 #include "vergalid_mission_lua.h"
@@ -4953,6 +4954,10 @@ void Client::Handle_OP_CastSpell(const EQApplicationPacket *app)
 
 	LogSpells("OP CastSpell: slot [{}] spell [{}] target [{}] inv [{}]", castspell->slot, castspell->spell_id, castspell->target_id, (unsigned long)castspell->inventoryslot);
 	CastingSlot slot = static_cast<CastingSlot>(castspell->slot);
+	if (slot == CastingSlot::Item && castspell->spell_id == UnderfootBrellRaid::CoinEffect &&
+		RedeemUnderfootBrellCoin(castspell->inventoryslot)) {
+		return;
+	}
 
 	if (RuleB(Spells, RequireMnemonicRetention)) {
 		if (EQ::ValueWithin(castspell->slot, 8, 11) && GetAA(aaMnemonicRetention) < (castspell->slot - 7)) {
@@ -10142,6 +10147,9 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 	}
 
 	spell_id = item->Click.Effect;
+	if (item->ID == UnderfootBrellRaid::Coin && RedeemUnderfootBrellCoin(slot_id)) {
+		return;
+	}
 	bool is_casting_bard_song = false;
 
 	if (spell_id > 0) {

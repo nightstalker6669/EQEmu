@@ -21,6 +21,9 @@ struct Cache {
 
 	constexpr const char *EventTable() const
 	{
+		if (tier == 6) {
+			return "underfoot_brell_raid_events";
+		}
 		if (sod_void_g) {
 			return "sod_void_g_raid_events";
 		}
@@ -32,6 +35,9 @@ struct Cache {
 
 	constexpr const char *VictoryTable() const
 	{
+		if (tier == 6) {
+			return "underfoot_brell_raid_victories";
+		}
 		if (sod_void_g) {
 			return "sod_void_g_raid_victories";
 		}
@@ -49,7 +55,7 @@ struct Cache {
 
 inline constexpr int ZoneVersion = 31;
 inline constexpr const char *CacheLootEvent = "Victory";
-inline constexpr std::array<Cache, 38> Caches{{
+inline constexpr std::array<Cache, 41> Caches{{
 	{304121103, 921100, 752, "High Priest Syltetzalvek"},
 	{304121123, 921101, 754, "The Madness of King Tormax"},
 	{304121143, 921102, 756, "Danela's Stand"},
@@ -88,6 +94,9 @@ inline constexpr std::array<Cache, 38> Caches{{
 	{304126178, 921197, 471, "Citadel of the Worldslayer", 41, 304127027, "Sacrifice Victory", 0, false, false, true},
 	{304126183, 921197, 471, "Citadel of the Worldslayer", 41, 304127028, "Overlord Muram Victory", 0, false, false, true},
 	{304126188, 921197, 471, "Citadel of the Worldslayer", 41, 304127029, "Edge of Destruction Victory", 0, false, false, true},
+	{304131104, 921210, 480, "Fippy's Revenge", 31, 304131001, "Victory", 6},
+	{304131118, 921211, 488, "The Unburrowing", 31, 304131002, "Victory", 6},
+	{304131123, 921212, 483, "The Beast Below", 31, 304131003, "Victory", 6},
 }};
 
 inline const Cache *FindHigherTierEvent(uint32_t event_id, uint8_t tier)

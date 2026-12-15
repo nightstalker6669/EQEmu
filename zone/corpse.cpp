@@ -1,3 +1,4 @@
+#include "underfoot_brell_raid.h"
 #include "dodh_longshadow_source.h"
 #include "zone/sod_orders_loot.h"
 #include "dodh_backflag_loot.h"
@@ -1811,6 +1812,13 @@ void Corpse::LootCorpseItem(Client *c, const EQApplicationPacket *app)
             safe_delete(inst);
             return;
         }
+
+		if (inst->GetID() == UnderfootBrellRaid::Coin && !c->MarkUnderfootBrellCoin(*this, *inst)) {
+			lootitem->auto_loot = -1;
+			c->QueuePacket(app);
+			safe_delete(inst);
+			return;
+		}
 
         PorDeathknellHarp::Transfer harp(*c, *inst, *this);
         if (harp.reserved && !harp.authorized) {
