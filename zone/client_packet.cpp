@@ -4955,7 +4955,7 @@ void Client::Handle_OP_CastSpell(const EQApplicationPacket *app)
 	LogSpells("OP CastSpell: slot [{}] spell [{}] target [{}] inv [{}]", castspell->slot, castspell->spell_id, castspell->target_id, (unsigned long)castspell->inventoryslot);
 	CastingSlot slot = static_cast<CastingSlot>(castspell->slot);
 	if (slot == CastingSlot::Item &&
-		(castspell->spell_id == UnderfootBrellRaid::CoinEffect || castspell->spell_id == UnderfootBrellRaid::EmblemEffect) &&
+		UnderfootBrellRaid::IsKeyEffect(castspell->spell_id) &&
 		RedeemUnderfootBrellKey(castspell->inventoryslot, castspell->spell_id)) {
 		return;
 	}
@@ -10148,7 +10148,7 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 	}
 
 	spell_id = item->Click.Effect;
-	if ((item->ID == UnderfootBrellRaid::Coin || item->ID == UnderfootBrellRaid::Emblem) &&
+	if (UnderfootBrellRaid::IsKey(item->ID) &&
 		RedeemUnderfootBrellKey(slot_id, spell_id)) {
 		return;
 	}

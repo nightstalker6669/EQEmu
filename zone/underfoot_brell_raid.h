@@ -23,13 +23,41 @@ inline constexpr char Brath[] = "The Wrath of Brath";
 inline constexpr char Hive[] = "Cliknar Hive Guardians";
 inline constexpr char Cunning[] = "A Cunning Plan";
 
-inline constexpr const char *KeyedRaid(uint32_t zone)
+inline constexpr uint32_t Amulet = 88393;
+inline constexpr int AmuletEffect = 7653;
+inline constexpr uint32_t FungalForest = 481;
+inline constexpr uint32_t Temple = 490;
+inline constexpr int AudienceVersion = 32;
+inline constexpr char AmuletMarker[] = "underfoot_amulet_victory";
+inline constexpr char Corruption[] = "The Fungal Corruption";
+inline constexpr char Trials[] = "Brell's Trials";
+inline constexpr char Audience[] = "An Audience with Brell Serilis";
+
+inline constexpr bool IsKey(uint32_t item)
 {
+	return item == Coin || item == Emblem || item == Amulet;
+}
+
+inline constexpr bool IsKeyEffect(int effect)
+{
+	return effect == CoinEffect || effect == EmblemEffect || effect == AmuletEffect;
+}
+
+inline constexpr const char *KeyedRaid(uint32_t zone, int version)
+{
+	if (zone == Temple && version == AudienceVersion) {
+		return Audience;
+	}
+	if (version != Version) {
+		return nullptr;
+	}
 	switch (zone) {
 	case Underquarry: return Brath;
 	case Arthicrex: return Hive;
 	case Foundation: return Masked;
 	case LichenCreep: return Cunning;
+	case FungalForest: return Corruption;
+	case Temple: return Trials;
 	default: return nullptr;
 	}
 }

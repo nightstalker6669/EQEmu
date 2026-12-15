@@ -1813,7 +1813,7 @@ void Corpse::LootCorpseItem(Client *c, const EQApplicationPacket *app)
             return;
         }
 
-		if ((inst->GetID() == UnderfootBrellRaid::Coin || inst->GetID() == UnderfootBrellRaid::Emblem) &&
+		if (UnderfootBrellRaid::IsKey(inst->GetID()) &&
 			!c->MarkUnderfootBrellKey(*this, *inst)) {
 			lootitem->auto_loot = -1;
 			c->QueuePacket(app);

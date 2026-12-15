@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r68-a1-556fec57bc0c -->
+<!-- previous-release: rof2-ci-r69-a1-2ac0f1c20089 -->
 
-- Added Emblem of Brell raid progression through Masked Invaders, Wrath of Brath, the Guardians, and the Queen. Assisted native QA recorded four victories and opened all four reward caches.
-- Wrath of Brath completed in the original expedition after assisted recovery from an underfloor summon. A separate isolated RoF2 retest verified that the revised summon landed on the third deck and that the character could walk afterward. The Queen's two retreats were observed in the assisted run.
-- Native testing covered Borga's denial when one group member had yet to use their Emblem, then admission and return after that member used it. The test covered access to A Cunning Plan.
+- Added Amulet of Brell progression through The Fungal Corruption, Trial of Deconstruction, Trial of Creation, and A Cunning Plan. Assisted native QA recorded individual wins and Amulet redemption for three eligible attendees.
+- The Fungal harvest uses targeted dialogue with the equipped tool. Trial of Creation uses manual Experiment. A focused RoF2 public-forge check confirmed that auto-combine refused Trial Bracers with no ingredients loaded. An isolated compiled test covered all six recipes and neighboring controls. The corrected Rusted Skitterer appearance was checked separately in RoF2.
+- Native testing verified An Audience with Brell Serilis admission, re-entry after relog, and return.

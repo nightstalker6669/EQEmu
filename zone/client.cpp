@@ -15911,7 +15911,8 @@ bool Client::MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key)
 	using namespace UnderfootBrellRaid;
 	const auto *cache = RofTierOneRaid::FindCache(corpse.GetNPCTypeID());
 	const bool emblem = key.GetID() == Emblem;
-	if (!cache || cache->tier != (emblem ? 7 : 6)) {
+	const bool amulet = key.GetID() == Amulet;
+	if (!cache || cache->tier != (amulet ? 8 : emblem ? 7 : 6)) {
 		// Only this batch's caches issue our provenance marker.
 		return true;
 	}
@@ -15932,8 +15933,8 @@ bool Client::MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key)
 	if (!result.Success() || result.RowCount() != 1) {
 		return false;
 	}
-	const auto origin = emblem ? fmt::format("{}:{}", dz->GetUUID(), cache->event_id) : dz->GetUUID();
-	const char *marker = emblem ? EmblemMarker : Marker;
+	const auto origin = (emblem || amulet) ? fmt::format("{}:{}", dz->GetUUID(), cache->event_id) : dz->GetUUID();
+	const char *marker = amulet ? AmuletMarker : emblem ? EmblemMarker : Marker;
 	key.SetCustomData(marker, origin);
 	return key.GetCustomData(marker) == origin;
 }
@@ -15947,7 +15948,8 @@ bool Client::RedeemUnderfootBrellKey(int32 slot, int effect)
 	}
 	auto *coin = m_inv.GetItem(slot);
 	const bool emblem = effect == EmblemEffect;
-	if ((!emblem && effect != CoinEffect) || !coin || coin->GetID() != (emblem ? Emblem : Coin)) {
+	const bool amulet = effect == AmuletEffect;
+	if (!IsKeyEffect(effect) || !coin || coin->GetID() != (amulet ? Amulet : emblem ? Emblem : Coin)) {
 		return false;
 	}
 	SendSpellBarEnable(effect);
@@ -15956,9 +15958,9 @@ bool Client::RedeemUnderfootBrellKey(int32 slot, int effect)
 		!FirePersonalOccurrenceSource::NativeInventoryFence::SlotAllowed(&m_inv, slot)) {
 		return true;
 	}
-	const char *name = emblem ? "Emblem of Brell" : "Coin of Brell";
-	const auto origin = coin->GetCustomData(emblem ? EmblemMarker : Marker);
-	if (origin.size() != (emblem ? 46 : 36)) {
+	const char *name = amulet ? "Amulet of Brell" : emblem ? "Emblem of Brell" : "Coin of Brell";
+	const auto origin = coin->GetCustomData(amulet ? AmuletMarker : emblem ? EmblemMarker : Marker);
+	if (origin.size() != ((emblem || amulet) ? 46 : 36)) {
 		Message(Chat::Red, "This %s has no earned raid cache receipt.", name);
 		return true;
 	}
@@ -15970,9 +15972,9 @@ bool Client::RedeemUnderfootBrellKey(int32 slot, int effect)
 		"INSERT INTO {}(character_id,dz_uuid,template_id,event_id,clicked_at) "
 		"SELECT character_id,dz_uuid,template_id,event_id,UNIX_TIMESTAMP() "
 		"FROM {} WHERE character_id={} AND {}='{}'",
-		emblem ? "underfoot_brell_emblem_flags" : "underfoot_brell_coin_flags",
-		emblem ? "underfoot_emblem_raid_victories" : "underfoot_brell_raid_victories",
-		CharacterID(), emblem ? "CONCAT(dz_uuid,':',event_id)" : "dz_uuid", Strings::Escape(origin)), false);
+		amulet ? "underfoot_brell_amulet_flags" : emblem ? "underfoot_brell_emblem_flags" : "underfoot_brell_coin_flags",
+		amulet ? "underfoot_amulet_raid_victories" : emblem ? "underfoot_emblem_raid_victories" : "underfoot_brell_raid_victories",
+		CharacterID(), (emblem || amulet) ? "CONCAT(dz_uuid,':',event_id)" : "dz_uuid", Strings::Escape(origin)), false);
 	if (!claim.Success() || claim.RowsAffected() != 1) {
 		database.TransactionRollbackStrict();
 		Message(Chat::Red, "You already have the %s flag, or this item cannot be verified.", name);
@@ -15989,7 +15991,7 @@ bool Client::RedeemUnderfootBrellKey(int32 slot, int effect)
 	}
 	if (!database.TransactionCommitStrict().Success()) {
 		RejectInventorySessionAdmission();
-		Kick("Coin of Brell commit requires inventory reload");
+		Kick("Underfoot raid key commit requires inventory reload");
 		return true;
 	}
 	DeleteItemInInventory(slot, 0, true, false);
@@ -15997,20 +15999,26 @@ bool Client::RedeemUnderfootBrellKey(int32 slot, int effect)
 	return true;
 }
 
-bool Client::CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance)
+bool Client::CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance, int version)
 {
-	const auto *name = UnderfootBrellRaid::KeyedRaid(destination);
+	using namespace UnderfootBrellRaid;
+	const auto *name = KeyedRaid(destination, version);
 	if (!instance || !name) {
 		return false;
 	}
+	const bool audience = destination == Temple && version == AudienceVersion;
+	const bool requires_emblem = destination == LichenCreep || destination == FungalForest || destination == Temple;
 	const auto result = database.QueryDatabase(fmt::format(
 		"SELECT 1 FROM {} f "
 		"JOIN dynamic_zone_members m ON m.character_id=f.character_id "
 		"JOIN dynamic_zones d ON d.id=m.dynamic_zone_id "
 		"JOIN instance_list i ON i.id=d.instance_id "
 		"WHERE f.character_id={} AND d.instance_id={} AND d.type=1 AND BINARY d.name=BINARY '{}' "
-		"AND i.zone={} AND i.version={} AND (i.never_expires=1 OR i.expire_at>UNIX_TIMESTAMP())",
-		destination == UnderfootBrellRaid::LichenCreep ? "underfoot_brell_emblem_flags" : "underfoot_brell_coin_flags",
-		CharacterID(), instance, name, destination, UnderfootBrellRaid::Version));
+		"AND i.zone={} AND i.version={} AND (i.never_expires=1 OR i.expire_at>UNIX_TIMESTAMP()) {}",
+		audience ? "underfoot_brell_amulet_flags" :
+			requires_emblem ? "underfoot_brell_emblem_flags" : "underfoot_brell_coin_flags",
+		CharacterID(), instance, Strings::Escape(name), destination, version,
+		audience ? "AND (SELECT COUNT(DISTINCT v.event_id) FROM underfoot_amulet_raid_victories v "
+			"WHERE v.character_id=f.character_id AND v.template_id=921218 AND v.event_id IN (304133003,304133004))=2" : ""));
 	return result.Success() && result.RowCount() == 1;
 }

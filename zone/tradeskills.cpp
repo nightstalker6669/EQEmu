@@ -58,6 +58,15 @@ extern WorldServer worldserver;
 
 namespace {
 
+constexpr uint32_t FirstCreationRecipe = 304133720;
+constexpr std::array<uint32_t, 6> CreationStations{
+	304133450, 304133450, 304133451, 304133450, 304133452, 304133453
+};
+
+constexpr bool IsCreationRecipe(uint32_t recipe_id)
+{
+	return recipe_id >= FirstCreationRecipe && recipe_id < FirstCreationRecipe + CreationStations.size();
+}
 
 struct Final300InputTree {
  struct Node {const EQ::ItemInstance* original;uint32_t id;int32_t serial;int16_t charges;std::vector<std::pair<uint8_t,Node>> children;};
@@ -936,6 +945,20 @@ void Object::HandleCombine(Client* user, const NewCombine_Struct* in_combine, Ob
 		return;
 	}
 
+	// Only the actual placed Trial of Creation stations can run these six designs.
+	if (IsCreationRecipe(spec.recipe_id)) {
+		auto *station = user->GetTradeskillObject();
+		if (zone->GetZoneID() != 490 || zone->GetInstanceVersion() != 31 ||
+			!zone->GetInstanceID() || !worldcontainer || !station || station != worldo ||
+			station->user != user || station->GetDBID() != CreationStations[spec.recipe_id - FirstCreationRecipe]) {
+			user->Message(Chat::Red, "Use a matching station inside the Trial of Creation.");
+			auto outapp = new EQApplicationPacket(OP_TradeSkillCombine, 0);
+			user->QueuePacket(outapp);
+			safe_delete(outapp);
+			return;
+		}
+	}
+
 	// final check for any additional quest requirements .. "check_zone" in this case - exported as variable [validate_type]
 	if (parse->PlayerHasQuestSub(EVENT_COMBINE_VALIDATE)) {
 		if (parse->EventPlayer(EVENT_COMBINE_VALIDATE, user, fmt::format("check_zone {}", zone->GetZoneID()), spec.recipe_id) != 0) {
@@ -1068,6 +1091,13 @@ void Object::HandleAutoCombine(Client* user, const RecipeAutoCombine_Struct* rac
 	outp->unknown1 = rac->unknown1;
 	outp->recipe_id = rac->recipe_id;
 	outp->reply_code = 0xFFFFFFF5;	//default fail.
+	if (IsCreationRecipe(rac->recipe_id)) {
+		user->Message(Chat::Red, "Use Experiment at the matching station inside the Trial of Creation.");
+		user->QueuePacket(outapp);
+		safe_delete(outapp);
+		return;
+	}
+
  if (DodhRakbanCombine::Selected(rac->recipe_id)) {
   user->QueuePacket(outapp);
   safe_delete(outapp);

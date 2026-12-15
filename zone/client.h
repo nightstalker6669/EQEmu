@@ -1741,7 +1741,7 @@ public:
 	uint32 GetSodVoidZone();
 	bool MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key);
 	bool RedeemUnderfootBrellKey(int32 slot, int effect);
-	bool CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance);
+	bool CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance, int version);
 	int GetUnderfootTier67Mask();
 	int GetUnderfootTier8Mask();
 	bool CanEnterUnderfootPublicZone(uint32 zone_id);
