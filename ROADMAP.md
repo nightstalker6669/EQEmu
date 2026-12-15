@@ -535,6 +535,17 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Coin of Brell raid progression in r68</summary>
+
+Adds Fippy’s Revenge, The Unburrowing, and The Beast Below, with individual raid wins and Coin of Brell progression. Native testing used travel and combat assistance. The Unburrowing completed in its original expedition after private checkpoint recovery for the barrel. The published update includes the permanent callback fix.
+
+Players right-click the looted Coin of Brell to redeem it. Greph checks eligibility for Masked Invaders. Admission, return, and persistence after relog passed. Masked Invaders encounter completion was outside the test scope.
+
+[Server r68](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r68-a1-556fec57bc0c) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-14-underfoot-coin) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/ff47d5eb12fcf3f23f0d24e7161a64d0746df0b5/releases/peq-rof2-2026-12-14-underfoot-coin/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>Underfoot Tier 9 group progression in r67</summary>
 
 Adds five requester tasks, Kill the Hatchlings, individual attendance credit, and the earned Convorteum access check. Native testing covered denial before eligibility, mission completion, ordinary entry and return, and persistence after relog.
