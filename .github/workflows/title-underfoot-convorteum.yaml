@@ -1,0 +1,29 @@
+name: Set Convorteum r72 release title
+on:
+  push:
+    branches: [release-title-underfoot-convorteum-r72]
+permissions:
+  contents: write
+jobs:
+  title:
+    if: github.repository == 'nightstalker6669/EQEmu' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify release identity and update only title
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=nightstalker6669/EQEmu
+          tag=rof2-ci-r72-a1-c0f8540758fa
+          commit=c0f8540758fa0893586654d3ff1cd539966e88a0
+          old='RoF2 CI runtime r72 (c0f8540758fa)'
+          title='RoF2 r72 — Convorteum Raid Progression'
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$commit"
+          gh api "repos/$repo/releases/latest" > before.json
+          jq -e --arg tag "$tag" --arg commit "$commit" --arg old "$old" '.tag_name==$tag and .target_commitish==$commit and .name==$old and (.assets|length)==10 and (.draft|not) and (.prerelease|not)' before.json
+          id=$(jq -r .id before.json)
+          gh api --method PATCH "repos/$repo/releases/$id" -f name="$title" > updated.json
+          jq -e --arg title "$title" --slurpfile before before.json '.name==$title and .body==$before[0].body and .tag_name==$before[0].tag_name and .target_commitish==$before[0].target_commitish and ([.assets[]|{id,name,digest,size}]==[$before[0].assets[]|{id,name,digest,size}])' updated.json
