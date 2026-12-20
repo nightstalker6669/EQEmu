@@ -535,6 +535,16 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>House of Thule Tier 1 raid progression in r73</summary>
+
+Adds Ritual of Terror and Tick Tock. Native RoF2 QA recorded both clears and six earned player victories with ordinary combat and public travel assistance only. Roots of Evil admission denied a request after one raid win. Once both wins were earned, all three players entered normally and QA verified same-instance relog and ordinary return. The Roots of Evil encounter remains outside this release. NPC visual QA captured eleven paired views and recognized five models.
+
+[Server r73](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r73-a1-d09c2289de18) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-20-hot-tier1) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/1a9017730b5bab03608d4892aca0c57236149ba8/releases/peq-rof2-2026-12-20-hot-tier1/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+
+<details>
 <summary>Convorteum raid progression in r72</summary>
 
 Adds seven original encounters in the existing Convorteum expedition. Three players cleared all seven stages in one native RoF2 expedition with ordinary combat and public travel assistance only. Checks covered same-instance relog and refusal to replay the completed sequence. Prior Audience progression and access were preserved. Visual QA confirmed 13 actor appearances including the escort, with two partial observations and one stale basalt capture.
