@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r71-a1-281f135a25d9 -->
+<!-- previous-release: rof2-ci-r72-a1-c0f8540758fa -->
 
-- Added seven original Convorteum raid encounters to the existing expedition, with saved encounter clears and per-attendee victories.
-- Three players cleared all seven stages in one native RoF2 expedition using ordinary combat. QA assistance was limited to public travel. Checks covered a mid-run relog into the same instance and refusal to replay the completed sequence.
-- Existing Audience progression and access remain valid. Visual QA confirmed 13 of 16 actor appearances, including the escort. Two were partially observed and one basalt actor had a stale capture.
+- Added two House of Thule Tier 1 raids, Ritual of Terror and Tick Tock. Native RoF2 testing recorded both clears and six earned player victories using ordinary combat. QA assistance was limited to public travel.
+- Roots of Evil admission denied a request after one raid win. After both wins, all three players entered through the ordinary route. Testing also verified a same-instance relog and a normal return. The Roots of Evil encounter is outside this release.
+- NPC visual QA captured eleven paired views and recognized five models. The NPC ledger records partial and unverified views.

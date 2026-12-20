@@ -1,4 +1,5 @@
 #include "underfoot_brell_raid.h"
+#include "hot_raid_admission.h"
 #include "common/underfoot_progression.h"
 #include "tss_ashengate.h"
 #include "zone/dynamic_zone.h"
@@ -821,6 +822,11 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 	if (!GetGM() && zone_mode != GMSummon && zone_mode != GMHiddenSummon &&
 		SodProgression::RequiresZoneAccessCheck(target_zone_id, target_instance_version) &&
 		!CanEnterSodProgressionZone(target_zone_id, target_instance_version, target_instance_id)) {
+		zoning_message = ZoningMessage::ZoneNoExperience;
+	}
+
+	if (const auto *route = HouseOfThuleRaid::Find(target_zone_id, target_instance_version);
+		route && !GetGM() && !HouseOfThuleRaid::CanEnter(database, CharacterID(), target_instance_id, *route)) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
 	}
 
@@ -1978,6 +1984,12 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 	);
 
 	if (!z) {
+		return false;
+	}
+
+	if (const auto *route = HouseOfThuleRaid::Find(z->zoneidnumber, requested_version);
+		route && !GetGM() && zone_short_name.empty() &&
+		!HouseOfThuleRaid::CanEnter(database, CharacterID(), zone->GetInstanceID(), *route)) {
 		return false;
 	}
 
