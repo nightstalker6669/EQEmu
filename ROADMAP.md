@@ -535,6 +535,16 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>An Audience with Brell Serilis raid progression in r71</summary>
+
+Adds the Audience encounter and earned entry to the private Convorteum vestibule. Three players cleared Audience in native RoF2 using ordinary combat. QA assistance was limited to public travel. Native checks covered vestibule admission, relog, and return. Convorteum combat and the unqualified outsider denial were outside the native test.
+
+[Server r71](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r71-a1-281f135a25d9) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-20-underfoot-audience) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/c24a15f738c98917f053be9233311a1abac13c91/releases/peq-rof2-2026-12-20-underfoot-audience/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+
+<details>
 <summary>Amulet of Brell raid progression in r70</summary>
 
 Adds The Fungal Corruption, Trial of Deconstruction, Trial of Creation, and A Cunning Plan. Assisted native QA verified individual wins and Amulet redemption for the three eligible attendees.
