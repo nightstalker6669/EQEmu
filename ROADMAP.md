@@ -535,6 +535,16 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Convorteum raid progression in r72</summary>
+
+Adds seven original encounters in the existing Convorteum expedition. Three players cleared all seven stages in one native RoF2 expedition with ordinary combat and public travel assistance only. Checks covered same-instance relog and refusal to replay the completed sequence. Prior Audience progression and access were preserved. Visual QA confirmed 13 actor appearances including the escort, with two partial observations and one stale basalt capture.
+
+[Server r72](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r72-a1-c0f8540758fa) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-20-underfoot-convorteum) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/78db7cd09ce12592ec919b1a15740cb4d3583d03/releases/peq-rof2-2026-12-20-underfoot-convorteum/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+
+<details>
 <summary>An Audience with Brell Serilis raid progression in r71</summary>
 
 Adds the Audience encounter and earned entry to the private Convorteum vestibule. Three players cleared Audience in native RoF2 using ordinary combat. QA assistance was limited to public travel. Native checks covered vestibule admission, relog, and return. Convorteum combat and the unqualified outsider denial were outside the native test.
