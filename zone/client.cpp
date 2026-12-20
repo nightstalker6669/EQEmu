@@ -16006,6 +16006,17 @@ bool Client::CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance, int
 	if (!instance || !name) {
 		return false;
 	}
+	if (destination == Convorteum && version == ConvorteumRaidVersion) {
+		const auto result = database.QueryDatabase(fmt::format(
+			"SELECT 1 FROM dynamic_zone_members m "
+			"JOIN dynamic_zones d ON d.id=m.dynamic_zone_id "
+			"JOIN instance_list i ON i.id=d.instance_id "
+			"WHERE m.character_id={} AND i.id={} AND d.type=1 AND BINARY d.name=BINARY '{}' "
+			"AND i.zone={} AND i.version={} AND (i.never_expires=1 OR i.expire_at>UNIX_TIMESTAMP()) "
+			"AND EXISTS (SELECT 1 FROM underfoot_audience_victories v WHERE v.character_id=m.character_id)",
+			CharacterID(), instance, Strings::Escape(name), destination, version));
+		return result.Success() && result.RowCount() == 1;
+	}
 	const bool audience = destination == Temple && version == AudienceVersion;
 	const bool requires_emblem = destination == LichenCreep || destination == FungalForest || destination == Temple;
 	const auto result = database.QueryDatabase(fmt::format(

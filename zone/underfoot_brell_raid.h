@@ -28,10 +28,13 @@ inline constexpr int AmuletEffect = 7653;
 inline constexpr uint32_t FungalForest = 481;
 inline constexpr uint32_t Temple = 490;
 inline constexpr int AudienceVersion = 32;
+inline constexpr uint32_t Convorteum = 491;
+inline constexpr int ConvorteumRaidVersion = 31;
 inline constexpr char AmuletMarker[] = "underfoot_amulet_victory";
 inline constexpr char Corruption[] = "The Fungal Corruption";
 inline constexpr char Trials[] = "Brell's Trials";
 inline constexpr char Audience[] = "An Audience with Brell Serilis";
+inline constexpr char ConvorteumRaid[] = "Convorteum Raid Vestibule";
 
 inline constexpr bool IsKey(uint32_t item)
 {
@@ -47,6 +50,9 @@ inline constexpr const char *KeyedRaid(uint32_t zone, int version)
 {
 	if (zone == Temple && version == AudienceVersion) {
 		return Audience;
+	}
+	if (zone == Convorteum && version == ConvorteumRaidVersion) {
+		return ConvorteumRaid;
 	}
 	if (version != Version) {
 		return nullptr;

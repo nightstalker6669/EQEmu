@@ -1,4 +1,3 @@
-local raid = require("rof2_underfoot_amulet_raid")
-function event_say(e) raid.say(e,"audience") end
-function event_timer(e) raid.timer(e) end
-function event_trade(e) raid.trade(e) end
+local fight = require("rof2_underfoot_audience")
+function event_say(e) fight.usher(e) end
+function event_timer(e) fight.timer(e) end
