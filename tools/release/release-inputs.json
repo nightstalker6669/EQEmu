@@ -5,13 +5,13 @@
       "Import full.sql into a fresh empty database with the matching runtime."
     ],
     "asset": {
-      "bytes": 38730310,
-      "name": "PEQ-RoF2-full-2026-12-20-underfoot-audience.zip",
-      "sha256": "692c3723e6b14bf4addaaa02b2f582ad737c607d7570afaa2c346a353b425772",
-      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-underfoot-audience/PEQ-RoF2-full-2026-12-20-underfoot-audience.zip.sha256",
-      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-underfoot-audience/PEQ-RoF2-full-2026-12-20-underfoot-audience.zip"
+      "bytes": 38738931,
+      "name": "PEQ-RoF2-full-2026-12-20-underfoot-convorteum.zip",
+      "sha256": "be8a90feaf088e9e446f077efe9b5f786c8a5a4c64fd473b87693bc22687459f",
+      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-underfoot-convorteum/PEQ-RoF2-full-2026-12-20-underfoot-convorteum.zip.sha256",
+      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-underfoot-convorteum/PEQ-RoF2-full-2026-12-20-underfoot-convorteum.zip"
     },
-    "base_database_release_tag": "peq-rof2-2026-12-15-underfoot-amulet",
+    "base_database_release_tag": "peq-rof2-2026-12-20-underfoot-audience",
     "cohort_source_binding": {
       "breeding_ancients_native_source_files": [
         {
@@ -1172,8 +1172,8 @@
           "sha256": "b85ade47947e23f4667a534df7ef198dcae8e33fc8c91b689b7fa693d70aa353"
         }
       ],
-      "preserved_prior_binding": "0c3696fe6d9da788d8d7312146c8b129f1fcb497c69a361ffd233cac61076c20",
-      "quest_projection_sha256": "73f1b5d890f47edcde0714254b49bbee33cde343fcb9feae4f3f0373feafc830",
+      "preserved_prior_binding": "002e8a5c079558631e841932bdcba847e0ccfcc671e55d74dd0c53dd739f1edb",
+      "quest_projection_sha256": "92ef4d583af0d45560eea7238da7cf931f6f395c146fa1ec10578969256c3aca",
       "quest_root": "quests",
       "release_native_source_files": [
         {
@@ -3452,6 +3452,111 @@
           "mode": "100644",
           "path": "convorteum/v31/304134105.lua",
           "sha256": "f778c4f57b2a17f57ea2251a2b88d16b9b9a861ba366cf800f7b57f8c52fc43c"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135100.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135101.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135102.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135103.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135104.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135105.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135106.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135110.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135111.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135112.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 162,
+          "git_blob": "151d1728c15b2026d1a0f75501fc6fd0559f865d",
+          "mode": "100644",
+          "path": "convorteum/v31/304135113.lua",
+          "sha256": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad"
+        },
+        {
+          "bytes": 138,
+          "git_blob": "20aa2628a5ea13e80ce7279bd687e082236b1d34",
+          "mode": "100644",
+          "path": "convorteum/v31/304135120.lua",
+          "sha256": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae"
+        },
+        {
+          "bytes": 138,
+          "git_blob": "20aa2628a5ea13e80ce7279bd687e082236b1d34",
+          "mode": "100644",
+          "path": "convorteum/v31/304135121.lua",
+          "sha256": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae"
+        },
+        {
+          "bytes": 138,
+          "git_blob": "20aa2628a5ea13e80ce7279bd687e082236b1d34",
+          "mode": "100644",
+          "path": "convorteum/v31/304135122.lua",
+          "sha256": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae"
+        },
+        {
+          "bytes": 134,
+          "git_blob": "4ff45653e1e7de56a0e9ffb34caf028871450e37",
+          "mode": "100644",
+          "path": "convorteum/v31/304135130.lua",
+          "sha256": "3e593b645ea1e5a5c8108a1303f427920f03fca0b3c115d521b72484bcecf552"
         },
         {
           "bytes": 102,
@@ -7834,6 +7939,13 @@
           "mode": "100644",
           "path": "lua_modules/rof2_underfoot_coin_raid.lua",
           "sha256": "6258a9bd13638528a6e2d9b8e0ac6d2dd733cf53c68aa33390e139582850dd65"
+        },
+        {
+          "bytes": 13955,
+          "git_blob": "c11537c810456de3368f8283a2dff713dd96258f",
+          "mode": "100644",
+          "path": "lua_modules/rof2_underfoot_convorteum.lua",
+          "sha256": "c214aedc6796bfcd13078864ab5174265d8b1d8c82dcc0df5cbb9e7aff6f1016"
         },
         {
           "bytes": 4127,
@@ -14736,7 +14848,7 @@
           "sha256": "34832b534959adc9367600e39b88f2305c5342cf3cc0be2278f9837e7fd1cbce"
         }
       ],
-      "source_manifest_sha256": "aeed251f1a72d40908cac7828af2247b6e3b4be1096f2eea1fd7ac3352ff703b",
+      "source_manifest_sha256": "16c2a6b00dc814899f0d09215da8878d27091cc61f75d771dbdaf438437c7de0",
       "underfoot_amulet_native_source_files": [
         {
           "bytes": 528223,
@@ -14869,6 +14981,7 @@
           "sha256": "34832b534959adc9367600e39b88f2305c5342cf3cc0be2278f9837e7fd1cbce"
         }
       ],
+      "underfoot_convorteum_native_source_files": [],
       "underfoot_emblem_native_source_files": [
         {
           "bytes": 253130,
@@ -15221,10 +15334,10 @@
       ]
     },
     "database_repository": "nightstalker6669/EQEmu-Database",
-    "database_source_capture_commit": "7a338a241d7406c0b48899e46ad895c73f8cbd4e",
+    "database_source_capture_commit": "c24a15f738c98917f053be9233311a1abac13c91",
     "existing_volume_upgrade": {
       "delivery": "Separate two-phase upgrade bundle. Run its receipt schema preparation before its guarded catalog migration.",
-      "from_release_tag": "peq-rof2-2026-12-15-underfoot-amulet",
+      "from_release_tag": "peq-rof2-2026-12-20-underfoot-audience",
       "full_seed_replay": false,
       "supported": true
     },
@@ -15234,7 +15347,7 @@
       "assembled_with": "10.11.19",
       "base_tables": 504,
       "bots_version": 0,
-      "composition": "Published r70 seed followed by the receipt schema and guarded Audience catalog.",
+      "composition": "Published r71 seed followed by the receipt schema and guarded Convorteum catalog.",
       "custom_version": 0,
       "empty_private_player_and_operation_tables_preserved": true,
       "full_dump_replaces_tables": true,
@@ -15249,31 +15362,31 @@
       "views": 1
     },
     "future_update_policy": "A futurematchedDBversion requires a separately validatedwholecohort sanitizedrelease and explicitcommitted source/tag/assetdigest pin; never silently mutableLatest/latestDB, partialrank/itemexports, or old945-only pin for newcohort. ActualCIfailure corrections gather allvisible errors in one batch.",
-    "matched_server_integration_parent": "b841c09d177e0cfc37be312c2590b62fdd9434e2",
+    "matched_server_integration_parent": "e2db73c1eb57a613a06219ad102f166c5979a69c",
     "native_acceptance_scope": {
       "implementation_limits": [
-        "Native evidence covers the encounter and vestibule admission, relog and return; it does not establish Convorteum fights or outsider denial."
+        "Native testing does not establish the two partially observed or one stale actor appearances."
       ],
       "native": {
-        "coverage": "Three ordinary characters defeated the original Audience encounter and earned individual victory records. They entered the private Convorteum vestibule, relogged and returned. No Convorteum encounter was tested.",
-        "limits": "The assigned outsider denial was not exercised natively. Public staging support was used; the encounter used ordinary player combat."
+        "appearance": "Thirteen of sixteen reviewed actor appearances were confirmed; two were partial and one capture was stale.",
+        "coverage": "Three ordinary players completed seven ordered original challenges in one expedition and earned 21 individual wins. A same-instance relog and return were observed. Incidental public travel assistance was used."
       },
       "predecessor_qualifications": {
-        "sha256": "10fb99584a7e9a2207e5f1fd8dca3c62c45c577fda836bcf8046b6112bf3ca0d",
-        "tag": "peq-rof2-2026-12-15-underfoot-amulet"
+        "sha256": "82d059b34649406ab0007459fbf59f49280e3b82b389f69cc1b701162e231e22",
+        "tag": "peq-rof2-2026-12-20-underfoot-audience"
       },
-      "release": "Original Audience of Brell and Convorteum vestibule"
+      "release": "Seven original Convorteum challenges"
     },
-    "native_gameplay_acceptance": "Three ordinary characters earned Audience victory and verified private Convorteum vestibule admission, relog and return; outsider denial and Convorteum fights were not tested. See NATIVE-QUALIFICATIONS.json.",
+    "native_gameplay_acceptance": "Three ordinary players completed seven original Convorteum challenges in one expedition; same-instance relog was observed and actor appearance limitations are documented. See NATIVE-QUALIFICATIONS.json.",
     "payload_inventory": {
       "all_member_sha256_file": "SHA256SUMS",
-      "full_sql_bytes": 313407071,
+      "full_sql_bytes": 313470064,
       "housing_json_member_count": 331,
       "housing_json_prefix": "housing-runtime-content/",
       "housing_profile_bindings": "housing-runtime-content/PROFILE-BINDINGS.json",
       "housing_profile_bindings_sha256": "4d6c3533a882ce79ef790caa08a781a1994d56ac3d9c58a8459bb9e1ac9b73b2",
       "identical_SQL_and_Housing_bytes_required": true,
-      "payload_member_count": 592
+      "payload_member_count": 594
     },
     "preserved_mercenary_cohort_source_binding": {
       "SQL_sha256": "6ad8f950c178e9c1d84658387c521dc33695572fd8926c30a711aff44e50790f",
@@ -15284,15 +15397,15 @@
       "manifest_sha256": "78710b4716455c626cc62189cca8eacd252d2ce796adc018c0b4dd18657aace9",
       "source_base_commit": "c642eb178b8a0a9881812c2b3d3f188acb1217d8"
     },
-    "publication_parent_database_commit": "7a338a241d7406c0b48899e46ad895c73f8cbd4e",
+    "publication_parent_database_commit": "c24a15f738c98917f053be9233311a1abac13c91",
     "qualification_documents": [
       "NATIVE-QUALIFICATIONS.json",
       "CHANGELOG.md",
       "SOURCE-MANIFEST.json"
     ],
-    "release_tag": "peq-rof2-2026-12-20-underfoot-audience",
+    "release_tag": "peq-rof2-2026-12-20-underfoot-convorteum",
     "required_code_boundary": {
-      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source. Preserve all 605 canonical quest pins, the Evantil native source postimages and the r52 public-zone correction. Preserve all 613 canonical quest pins, the Grelleth native source postimages and the r52 public-zone correction. Preserve all 626 canonical quest pins, the Chapterhouse native source postimages and the r52 public-zone correction. Preserve all 655 canonical quest pins, final May source postimages and the r52 public-zone correction. Preserve all 830 canonical quest pins, May Mercenary source postimages and the r52 public-zone correction. Preserve all 849 canonical quest pins, Tier 1 raid source postimages and the r52 public-zone correction. Preserve all 884 canonical quest pins, Tier 2 raid source postimages and the r52 public-zone correction. Preserve all 895 canonical quest pins, Tier 3 raid source postimages and the r52 public-zone correction. Preserve all 953 canonical quest pins, Corrupted ToV raid source postimages and the r52 public-zone correction. Preserve all 978 canonical quest pins, Void F source postimages and the r52 public-zone correction. Preserve all 1027 canonical quest pins, Void G source postimages and the r52 public-zone correction. Preserve all 1092 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1139 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1163 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1226 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1281 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1357 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1366 canonical quest pins, Underfoot source postimages and the r52 public-zone correction.",
+      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source. Preserve all 605 canonical quest pins, the Evantil native source postimages and the r52 public-zone correction. Preserve all 613 canonical quest pins, the Grelleth native source postimages and the r52 public-zone correction. Preserve all 626 canonical quest pins, the Chapterhouse native source postimages and the r52 public-zone correction. Preserve all 655 canonical quest pins, final May source postimages and the r52 public-zone correction. Preserve all 830 canonical quest pins, May Mercenary source postimages and the r52 public-zone correction. Preserve all 849 canonical quest pins, Tier 1 raid source postimages and the r52 public-zone correction. Preserve all 884 canonical quest pins, Tier 2 raid source postimages and the r52 public-zone correction. Preserve all 895 canonical quest pins, Tier 3 raid source postimages and the r52 public-zone correction. Preserve all 953 canonical quest pins, Corrupted ToV raid source postimages and the r52 public-zone correction. Preserve all 978 canonical quest pins, Void F source postimages and the r52 public-zone correction. Preserve all 1027 canonical quest pins, Void G source postimages and the r52 public-zone correction. Preserve all 1092 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1139 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1163 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1226 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1281 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1357 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1366 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1382 canonical quest pins, Underfoot source postimages and the r52 public-zone correction.",
       "completed_actor_source_commit": "3ed26770e83e0881efadcfa93e382aff9fc626b9",
       "completed_mercenary_feature_commit": "5178edd73a4204f863b298fa9328e19205da5f56",
       "external_operator_resources": "Authenticated original RoF2 archives/maps and matching server quests/opcodes; generate fresh target shared memory normally."
@@ -15373,24 +15486,24 @@
       "BASE-VERGALID-R2-README.md": "3be6fe0bc5c6ba6a4608a43ea830b52d050aae69f89386dd57996df7c46aa2f0",
       "BASE-VERGALID-R2-SOURCE-CONTENT-BINDING.json": "5843bfb561555ee2906b79ec8a36575ddc1e345c5be6ed5f6d882ee256754f51",
       "BASE-VERGALID-R2-SOURCE-MANIFEST.json": "41bbe1aa648bc432a6f287fdb8171df78ac70684fd6c753f25b479f1d0d99b07",
-      "CANONICAL-SEED-COMPOSITION.json": "49b3c7c842c3f333577aefd465d1111ff9daa781d373643be1a832921bd9048f",
-      "CHANGELOG.md": "2fa8cfe24074578f9b0da3effa5fd4ccea5677bd1dcf5467c4deec7ed5c00822",
+      "CANONICAL-SEED-COMPOSITION.json": "ad06bc9da34a19fc0cd0d43dafc8cace479e0d8d43e0690830ade2739748d02f",
+      "CHANGELOG.md": "7878d59cbd37597098d1e2337672a98ac69cdbac41821ceb16744224e1d4d22d",
       "COMPLETED-RECIPE-UPDATES.json": "fdf459a6bef7e90351d3db5c983e30920205876a990aa144b5779a4c242d25e0",
-      "FRESH-INSTALL-VERIFICATION.json": "23002fd80aad8d0bc7f49c059096404b94da0a2cb63b25c2812fc409f1a8cb13",
+      "FRESH-INSTALL-VERIFICATION.json": "604562b22424a665199f79288fd9c42f05b2809c8a8120eb1cdcd270a4ff0953",
       "KITHICOR-STATIC-CONTENT.json": "5b043982b23b74f4f857724b6baf1ff0611bb88ce348f32f15f3f6230462ffc5",
       "MERCENARY86-100-CONTENT.json": "27a9d180e6a66320ae9877cd763341f6579d0a1a8a66ac6fc23c26fb9dc15c16",
-      "NATIVE-QUALIFICATIONS.json": "82d059b34649406ab0007459fbf59f49280e3b82b389f69cc1b701162e231e22",
-      "README.md": "72186819503d076b26f09851781b0edeb4264840200f8259c5f417ec6e0f0ab7",
-      "SHA256SUMS": "35274dd309d8a9f1692fcaa50cd8a447b07e36e28c35681ee966a9fadf22637e",
+      "NATIVE-QUALIFICATIONS.json": "53a45ee5d356e676c0cd328b84d13f8687272bfcfc476bb123bb57cfef87d54b",
+      "README.md": "29a7f904c85e38b30174629229c47a46a119935b9ae3a4a039da253f86f2bcef",
+      "SHA256SUMS": "d87a6b11732fefea97b6107c705e22ee367fbd06495624408e4ff517c50c3d77",
       "SOD-OCEANGREEN-CONTENT.json": "5a5757e1c4631af375b87b6c69794d9e72ebc8cc91c832144d8359bb2b5454c2",
-      "SOURCE-CONTENT-BINDING.json": "002e8a5c079558631e841932bdcba847e0ccfcc671e55d74dd0c53dd739f1edb",
-      "SOURCE-MANIFEST.json": "aeed251f1a72d40908cac7828af2247b6e3b4be1096f2eea1fd7ac3352ff703b",
+      "SOURCE-CONTENT-BINDING.json": "4825e602e340430f77b601441f6c6f1cfc351b510e67dc08348f4125076defb3",
+      "SOURCE-MANIFEST.json": "16c2a6b00dc814899f0d09215da8878d27091cc61f75d771dbdaf438437c7de0",
       "TABLE-INVENTORY.json": "4b6bf5895d88556b7ce4ecb2bf44a55deef3b766782c5c93304ff688204ec36e",
       "VALIDATION.json": "f9da8bf1f8bc7ab959ca0bee13e9b4aaa47a530b3f6a46e5e429d85b3d522ff2",
       "VICTUAL-CLASS-FEATURE-DELTA.json": "1220253988a07ff5ef833759b947c33b4bcc56cad20195f94366cd510df7ffaf",
       "client-data/rof2/dbstr_us.append.txt": "71f93726675b66a45496e61f42994a691ab6663a326f92497627d37f6f42dfec",
       "client-data/rof2/spells_us.append.txt": "428a6b92ba8887c8d117746c2f9bc192a6429b7fd2c6c46438005442b351b7d6",
-      "full.sql": "26da43fc631b61f0929b3a6dce161942d8ccab5a5b4b2056e7dc0fa2194fa0ee",
+      "full.sql": "28a28510ab287386fd2ad9764487d6993ed4642463280531b74f2e1be617c702",
       "migrations/001_offline_parcel_checkout.sql": "b330b22ed6971346f120d205fd93b4a3f67e5eb5a0ffc6cd5c85aa9a3f2a754a",
       "migrations/002_offline_trader_restart.sql": "84ba2b96fe0878056039bf3a1e08b79ad9bd5a887c77582c2024064e47414843",
       "migrations/10-MAY-SLAYER-CORE-ENABLE.sql": "09c1c0fd5a81e718d3d206e19d5d245de12ba777e22ffaa3bbb10a268d20c657",
@@ -15551,6 +15664,8 @@
       "migrations/underfoot-audience/UNDERFOOT-AUDIENCE-R70-RECEIPT-SCHEMA.sql": "30623834845929f9a3c39b116f6d1b0959ca54b06187be973e92d67e021006a5",
       "migrations/underfoot-coin/UNDERFOOT-COIN-R67-CATALOG.sql": "0fd6053978439219024dc7709c69ac560847fd9a3615e922b4fbe69cfb96d896",
       "migrations/underfoot-coin/UNDERFOOT-COIN-R67-RECEIPT-SCHEMA.sql": "75d464670c062618551a4977431125a3ba4280c32f576b58de9a9e99965cab25",
+      "migrations/underfoot-convorteum/UNDERFOOT-CONVORTEUM-R71-CATALOG.sql": "0d7403b794df05cb7cb4430383c22dba63e4894b6698d696e4b6dfe9b1378898",
+      "migrations/underfoot-convorteum/UNDERFOOT-CONVORTEUM-R71-RECEIPT-SCHEMA.sql": "2ba4c057d768df0b0c1069224daf9cacf6187a24b81db6b7025aa09cbb00a307",
       "migrations/underfoot-emblem/UNDERFOOT-EMBLEM-R68-CATALOG.sql": "d7e369393253c82c915c63054fdaba1abacb5cabea6c374b1d7f59b6201f342c",
       "migrations/underfoot-emblem/UNDERFOOT-EMBLEM-R68-RECEIPT-SCHEMA.sql": "a52fcb3b9f4e0f8e0e0234415c91223c03be660e67a31f29dbc28512c74561eb",
       "migrations/underfoot-t67/UNDERFOOT-R64-ATTENDANCE-SCHEMA.sql": "34f973d5d6431a595a5321a9b5e222deae1b39f7f5b2d58e8c9452b526d872d2",
@@ -15618,18 +15733,18 @@
         }
       }
     },
-    "source_commit": "c24a15f738c98917f053be9233311a1abac13c91",
+    "source_commit": "78db7cd09ce12592ec919b1a15740cb4d3583d03",
     "source_commit_role": "Exact public PEQ database release commit. The server integration parent and CI checkout are pinned separately.",
     "source_repository": "nightstalker6669/EQEmu",
     "verification_basis": {
-      "base_full_sql_sha256": "e6dc7b5363b08aca88423424548c4cc8a1df0bc790af90cdb8679199113943c7",
-      "full_sql_sha256": "26da43fc631b61f0929b3a6dce161942d8ccab5a5b4b2056e7dc0fa2194fa0ee",
+      "base_full_sql_sha256": "26da43fc631b61f0929b3a6dce161942d8ccab5a5b4b2056e7dc0fa2194fa0ee",
+      "full_sql_sha256": "28a28510ab287386fd2ad9764487d6993ed4642463280531b74f2e1be617c702",
       "migration_member_count": 2,
-      "public_qualification_sha256": "82d059b34649406ab0007459fbf59f49280e3b82b389f69cc1b701162e231e22",
-      "status": "Published r70 seed plus the verified receipt schema and guarded Audience catalog."
+      "public_qualification_sha256": "53a45ee5d356e676c0cd328b84d13f8687272bfcfc476bb123bb57cfef87d54b",
+      "status": "Published r71 seed plus the verified receipt schema and guarded Convorteum catalog."
     }
   },
-  "database_contract_sha256": "d8ad1b9bf6d515a892fa5ff7d2c2de44ea48ca5f6e8355646102a3ce29f0f00d",
+  "database_contract_sha256": "b5d00cae33c9f7eb5ddc4602af6b528c891bb3328debc24dce380ecba50a2373",
   "format": "eqemu-ci-runtime-release-inputs-v1",
   "future_updates": "Change these explicit committed source/asset/hash pins only after owner-reviewed sanitized releases/portable content are ready; never discover mutable Latest as an input.",
   "geometry_catalogs": [
@@ -15890,6 +16005,21 @@
       "chelsithreborn/v31/player.lua": "edc7b5d68d0a09d1df531605fbb9c2aa72457d632e04e051b61a2de5b853bae0",
       "convorteum/v0/player.lua": "eb54071e37f56e55afb9878777d15b54e2665c81862bb6fa2cca37e71c9192f4",
       "convorteum/v31/304134105.lua": "f778c4f57b2a17f57ea2251a2b88d16b9b9a861ba366cf800f7b57f8c52fc43c",
+      "convorteum/v31/304135100.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135101.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135102.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135103.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135104.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135105.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135106.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135110.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135111.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135112.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135113.lua": "32bdb9a602579f5c1897ab8f3bf539d66790050ce64e029aa3e6c236147b3cad",
+      "convorteum/v31/304135120.lua": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae",
+      "convorteum/v31/304135121.lua": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae",
+      "convorteum/v31/304135122.lua": "2a5079c32e22d769283323faa704cdff78e64604c441d56710a910470f9d58ae",
+      "convorteum/v31/304135130.lua": "3e593b645ea1e5a5c8108a1303f427920f03fca0b3c115d521b72484bcecf552",
       "convorteum/v31/player.lua": "b742971c3100c2e8214ac9ea0e9651efd847082a12c2d428bb062086a962ebcb",
       "coolingchamber/483056.lua": "d000fbf5d7ce2120d3678339d857d4bfb321817108ee255bb57110f4fcf9118c",
       "coolingchamber/v0/483054.lua": "de7817c7f51c48de204549a6fa985ebe233c0cd72987b00f1869da7b0d9f72bd",
@@ -16516,6 +16646,7 @@
       "lua_modules/rof2_underfoot_coin_admission.lua": "2ffcfb057923c435f6f087413596219844436c1c6a9cc589f13adebfcef965ac",
       "lua_modules/rof2_underfoot_coin_data.lua": "2fe91212a844beea7a58aae4a817f95a3414310c6bbc02be93825a4dd01bb37d",
       "lua_modules/rof2_underfoot_coin_raid.lua": "6258a9bd13638528a6e2d9b8e0ac6d2dd733cf53c68aa33390e139582850dd65",
+      "lua_modules/rof2_underfoot_convorteum.lua": "c214aedc6796bfcd13078864ab5174265d8b1d8c82dcc0df5cbb9e7aff6f1016",
       "lua_modules/rof2_underfoot_emblem_admission.lua": "b9711ba025939a243d398f9f7ebd509736cecfed657552d8a913dcadd17f2fec",
       "lua_modules/rof2_underfoot_emblem_data.lua": "3ec54dccc56ad140de709358b3e1f7c283a828e0aa5cd99e2e0e702120c101c6",
       "lua_modules/rof2_underfoot_emblem_raid.lua": "997e270e574e4243dcd3aa41eb26473d0a61eba2e118e1b062bcd8ab6921ed0f",
