@@ -1,4 +1,6 @@
 #include "underfoot_brell_raid.h"
+#include "hot_raid_admission.h"
+#include "hot_late_raid.h"
 #include "bazaar_offline_parcel.h"
 #include "tss_ashengate.h"
 #include "vergalid_mission_lua.h"
@@ -4954,6 +4956,13 @@ void Client::Handle_OP_CastSpell(const EQApplicationPacket *app)
 
 	LogSpells("OP CastSpell: slot [{}] spell [{}] target [{}] inv [{}]", castspell->slot, castspell->spell_id, castspell->target_id, (unsigned long)castspell->inventoryslot);
 	CastingSlot slot = static_cast<CastingSlot>(castspell->slot);
+	if (slot == CastingSlot::Item && RedeemHotLateRaidKey(castspell->inventoryslot, castspell->spell_id)) {
+		return;
+	}
+	if (slot == CastingSlot::Item && RedeemHotRustyGateKey(castspell->inventoryslot, castspell->spell_id)) {
+		return;
+	}
+
 	if (slot == CastingSlot::Item &&
 		UnderfootBrellRaid::IsKeyEffect(castspell->spell_id) &&
 		RedeemUnderfootBrellKey(castspell->inventoryslot, castspell->spell_id)) {
@@ -10148,6 +10157,12 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 	}
 
 	spell_id = item->Click.Effect;
+	if (HouseOfThuleLateRaid::IsKey(item->ID) && RedeemHotLateRaidKey(slot_id, spell_id)) {
+		return;
+	}
+	if (item->ID == HouseOfThuleRaid::RustyGateKey && RedeemHotRustyGateKey(slot_id, spell_id)) {
+		return;
+	}
 	if (UnderfootBrellRaid::IsKey(item->ID) &&
 		RedeemUnderfootBrellKey(slot_id, spell_id)) {
 		return;

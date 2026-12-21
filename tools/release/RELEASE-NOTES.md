@@ -1,5 +1,5 @@
-<!-- previous-release: rof2-ci-r72-a1-c0f8540758fa -->
+<!-- previous-release: rof2-ci-r73-a1-d09c2289de18 -->
 
-- Added two House of Thule Tier 1 raids, Ritual of Terror and Tick Tock. Native RoF2 testing recorded both clears and six earned player victories using ordinary combat. QA assistance was limited to public travel.
-- Roots of Evil admission denied a request after one raid win. After both wins, all three players entered through the ordinary route. Testing also verified a same-instance relog and a normal return. The Roots of Evil encounter is outside this release.
-- NPC visual QA captured eleven paired views and recognized five models. The NPC ledger records partial and unverified views.
+- Added four House of Thule Tier 2 raids, five Tier 3 raids, and seven ordered Tier 4 encounters in the Sanctum expedition, with saved victories, earned key progression, and scoped raid achievements.
+- The Awakening uses Twereus in place of the absent Melbur. The two later requesters check ten installed group mission archives and earned keys and raid progression because the historical local tasks are absent.
+- Native RoF2 QA exercised admission, combat, the ordered Sanctum stages, and same-instance relog. Guardian used ordinary equipment. A QA mallet accelerated the other eleven late encounters. Travel assistance was limited to public staging.

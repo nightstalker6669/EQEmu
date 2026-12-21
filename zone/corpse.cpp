@@ -1,4 +1,6 @@
 #include "underfoot_brell_raid.h"
+#include "hot_raid_admission.h"
+#include "hot_late_raid.h"
 #include "dodh_longshadow_source.h"
 #include "zone/sod_orders_loot.h"
 #include "dodh_backflag_loot.h"
@@ -1812,6 +1814,20 @@ void Corpse::LootCorpseItem(Client *c, const EQApplicationPacket *app)
             safe_delete(inst);
             return;
         }
+
+		if (HouseOfThuleLateRaid::IsKey(inst->GetID()) && !c->MarkHotLateRaidKey(*this, *inst)) {
+			lootitem->auto_loot = -1;
+			c->QueuePacket(app);
+			safe_delete(inst);
+			return;
+		}
+
+		if (inst->GetID() == HouseOfThuleRaid::RustyGateKey && !c->MarkHotRustyGateKey(*this, *inst)) {
+			lootitem->auto_loot = -1;
+			c->QueuePacket(app);
+			safe_delete(inst);
+			return;
+		}
 
 		if (UnderfootBrellRaid::IsKey(inst->GetID()) &&
 			!c->MarkUnderfootBrellKey(*this, *inst)) {

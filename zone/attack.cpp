@@ -1,4 +1,6 @@
 #include "underfoot_brell_raid.h"
+#include "hot_raid_admission.h"
+#include "hot_late_raid.h"
 #include "dodh_longshadow_source.h"
 #include "common/rof_group_missions.h"
 #include "common/hot_group_missions.h"
@@ -2459,7 +2461,9 @@ bool NPC::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 
 void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType attack_skill, bool avoidable, int8 buffslot, bool iBuffTic, eSpecialAttacks special) {
 	if (RofGroupMissions::FindChest(GetNPCTypeID()) ||
-		HouseOfThuleGroup::FindChest(GetNPCTypeID()) || BoundDestructibles::IsBlocked(this)) {
+		HouseOfThuleGroup::FindChest(GetNPCTypeID()) || HouseOfThuleRaid::FindCache(GetNPCTypeID()) ||
+		HouseOfThuleLateRaid::FindCache(GetNPCTypeID()) ||
+		BoundDestructibles::IsBlocked(this)) {
 		return;
 	}
 	if (zone && zone->GetZoneID() == 480 && zone->GetInstanceVersion() == UnderfootBrellRaid::Version &&
@@ -2515,7 +2519,8 @@ void NPC::Damage(Mob* other, int64 damage, int32 spell_id, EQ::skills::SkillType
 bool NPC::Death(Mob* killer_mob, int64 damage, int32 spell, EQ::skills::SkillType attack_skill, KilledByTypes killed_by, bool is_buff_tic)
 {
 	if ((RofGroupMissions::FindChest(GetNPCTypeID()) || HouseOfThuleGroup::FindChest(GetNPCTypeID()) ||
-		 RofTierOneRaid::FindCache(GetNPCTypeID())) &&
+		 RofTierOneRaid::FindCache(GetNPCTypeID()) || HouseOfThuleRaid::FindCache(GetNPCTypeID()) ||
+		HouseOfThuleLateRaid::FindCache(GetNPCTypeID())) &&
 		!DodhCocoonOpen::ScopedOpen::Matches(this, killer_mob)) {
 		return false;
 	}

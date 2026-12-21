@@ -1,4 +1,6 @@
 #include "underfoot_brell_raid.h"
+#include "hot_raid_admission.h"
+#include "hot_late_raid.h"
 #include "vergalid_mission_lua.h"
 #include "dodh_longshadow_source.h"
 #include "zone/sod_progression.h"
@@ -5825,6 +5827,43 @@ void Client::SendRespawnBinds()
 
 void Client::HandleLDoNOpen(NPC *target)
 {
+	const auto *hot_late_cache = target ? HouseOfThuleLateRaid::FindCache(target->GetNPCTypeID()) : nullptr;
+	if (hot_late_cache) {
+		const auto &route = HouseOfThuleLateRaid::Routes[hot_late_cache->route_index];
+		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+		if (!dz || dz->GetType() != DynamicZoneType::Expedition || dz->IsExpired() || GetGM() ||
+			dz->GetZoneID() != route.zone || dz->GetZoneVersion() != HouseOfThuleLateRaid::Version ||
+			dz->GetName() != route.name || dz->GetInstanceID() != zone->GetInstanceID() ||
+			!dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
+			target->GetEntityVariable("dodh_raid:occurrence") != dz->GetUUID()) {
+			return;
+		}
+		const auto win = database.QueryDatabase(fmt::format(
+			"SELECT 1 FROM hot_late_raid_events e JOIN hot_late_raid_victories v USING(dz_uuid,event_id) "
+			"WHERE e.dz_uuid='{}' AND e.event_id={} AND e.instance_id={} AND v.character_id={}",
+			Strings::Escape(dz->GetUUID()), hot_late_cache->event, dz->GetInstanceID(), CharacterID()), false);
+		if (!win.Success() || win.RowCount() != 1) {
+			return;
+		}
+	}
+	const auto *hot_raid_cache = target ? HouseOfThuleRaid::FindCache(target->GetNPCTypeID()) : nullptr;
+	if (const auto *cache = hot_raid_cache) {
+		auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+		if (!dz || dz->GetType() != DynamicZoneType::Expedition || dz->IsExpired() || GetGM() ||
+			dz->GetZoneID() != cache->zone || dz->GetZoneVersion() != HouseOfThuleRaid::InstanceVersion ||
+			dz->GetName() != cache->name || dz->GetInstanceID() != zone->GetInstanceID() ||
+			!dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) ||
+			target->GetEntityVariable("dodh_raid:occurrence") != dz->GetUUID()) {
+			return;
+		}
+		const auto win = database.QueryDatabase(fmt::format(
+			"SELECT 1 FROM hot_tier2_raid_events e JOIN hot_tier2_raid_victories v USING(dz_uuid,event_id) "
+			"WHERE e.dz_uuid='{}' AND e.event_id={} AND e.instance_id={} AND v.character_id={}",
+			Strings::Escape(dz->GetUUID()), cache->event, dz->GetInstanceID(), CharacterID()), false);
+		if (!win.Success() || win.RowCount() != 1) {
+			return;
+		}
+	}
 	const auto *hot_chest = target ? HouseOfThuleGroup::FindChest(target->GetNPCTypeID()) : nullptr;
 	const auto *rof_chest = target ? RofGroupMissions::FindChest(target->GetNPCTypeID()) : nullptr;
 	const auto *rof_raid_cache = target ? RofTierOneRaid::FindCache(target->GetNPCTypeID()) : nullptr;
@@ -6010,7 +6049,7 @@ void Client::HandleLDoNOpen(NPC *target)
                     target->GetNPCTypeID() == 356901)) &&
                 !target->GetEntityVariable("rof2_dodh_scene_actor").empty();
             const DodhCocoonOpen::ScopedOpen opened(
-                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || rof_chest || rof_raid_cache)
+                (dodh_cocoon || dodh_plea_chest || dodh_traitor_chest || notebook_chest || dodh_widdlethorpe_chest || bellfast_hive || hot_chest || hot_raid_cache || hot_late_cache || rof_chest || rof_raid_cache)
                     ? target : nullptr, this);
             if (dodh_demi_chest) {
                 target->SetEntityVariable("dodh_demi:opened", std::to_string(CharacterID()));
@@ -15905,6 +15944,191 @@ bool NativeRunTerminalSource::AuthorizeActualCorpse(Client& c,Corpse& corpse) {
 } // namespace FireRunActionSource
 
 #include "fungal_item_source_impl.inc"
+
+bool Client::MarkHotLateRaidKey(const Corpse &corpse, EQ::ItemInstance &key)
+{
+	using namespace HouseOfThuleLateRaid;
+	const auto *cache = FindCache(corpse.GetNPCTypeID());
+	if (!cache) {
+		return true;
+	}
+	const auto &route = Routes[cache->route_index];
+	auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+	if (key.GetID() != cache->key || !corpse.IsNPCCorpse() || !dz ||
+		dz->GetType() != DynamicZoneType::Expedition || dz->GetInstanceID() != zone->GetInstanceID() ||
+		dz->GetZoneID() != route.zone || dz->GetZoneVersion() != Version || dz->GetName() != route.name ||
+		dz->IsExpired() || !dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) || GetGM()) {
+		return false;
+	}
+	const auto proof = database.QueryDatabase(fmt::format(
+		"SELECT 1 FROM hot_late_raid_events e JOIN hot_late_raid_victories v USING(dz_uuid,event_id) "
+		"WHERE e.dz_uuid='{}' AND e.event_id={} AND e.instance_id={} AND v.character_id={} "
+		"AND NOT EXISTS(SELECT 1 FROM hot_late_gate_flags f WHERE f.character_id=v.character_id AND f.key_item={}) "
+		"AND NOT EXISTS(SELECT 1 FROM inventory i WHERE i.character_id=v.character_id AND i.item_id={})",
+		Strings::Escape(dz->GetUUID()), cache->event, dz->GetInstanceID(), CharacterID(), cache->key, cache->key), false);
+	if (!proof.Success() || proof.RowCount() != 1) {
+		Message(Chat::Red, "Only a winner who still needs this key may loot it.");
+		return false;
+	}
+	const auto origin = fmt::format("{}:{}", dz->GetUUID(), cache->event);
+	key.SetCustomData(KeyOrigin, origin);
+	return key.GetCharges() == 1 && key.GetCustomData(KeyOrigin) == origin;
+}
+
+bool Client::RedeemHotLateRaidKey(int32 slot, int effect)
+{
+	using namespace HouseOfThuleLateRaid;
+	if (effect != KeyEffect || slot < EQ::invslot::GENERAL_BEGIN ||
+		slot > EQ::invbag::GENERAL_BAGS_END || !m_inv.SupportsClickCasting(slot)) {
+		return false;
+	}
+	auto *key = m_inv.GetItem(slot);
+	if (!key || !IsKey(key->GetID())) {
+		return false;
+	}
+	SendSpellBarEnable(effect);
+	if (GetGM() || !ClientDataLoaded() || IsDead() || IsZoning() || IsStunned() ||
+		IsMezzed() || IsFeared() || IsCasting() || key->GetCharges() != 1 ||
+		!FirePersonalOccurrenceSource::NativeInventoryFence::SlotAllowed(&m_inv, slot)) {
+		return true;
+	}
+	const auto id = key->GetID();
+	const auto origin = key->GetCustomData(KeyOrigin);
+	if (origin.size() != 46) {
+		Message(Chat::Red, "This key has no eligible raid cache receipt.");
+		return true;
+	}
+	const bool tremulous = id == Tremulous;
+	const uint32_t source_first = tremulous ? 304138001 : 304138004;
+	const uint32_t source_last = tremulous ? 304138003 : 304138005;
+	const int required = tremulous ? 3 : 5;
+	if (!database.TransactionBeginStrict().Success()) {
+		Message(Chat::Red, "The raid key could not be used. Try again.");
+		return true;
+	}
+	const auto claim = database.QueryDatabase(fmt::format(
+		"INSERT INTO hot_late_gate_flags(character_id,key_item,dz_uuid,event_id,clicked_at) "
+		"SELECT v.character_id,{},v.dz_uuid,v.event_id,UNIX_TIMESTAMP() FROM hot_late_raid_victories v "
+		"WHERE v.character_id={} AND BINARY CONCAT(v.dz_uuid,':',v.event_id)=BINARY '{}' "
+		"AND v.event_id BETWEEN {} AND {} "
+		"AND (SELECT COUNT(DISTINCT w.event_id) FROM hot_late_raid_victories w "
+		"WHERE w.character_id=v.character_id AND w.event_id BETWEEN 304138001 AND {})={} "
+		"AND EXISTS(SELECT 1 FROM hot_tier2_rusty_gate_flags f WHERE f.character_id=v.character_id) {}",
+		id, CharacterID(), Strings::Escape(origin), source_first, source_last, source_last, required,
+		tremulous ? "" :
+			"AND EXISTS(SELECT 1 FROM hot_late_gate_flags f WHERE f.character_id=v.character_id AND f.key_item=56723)"), false);
+	if (!claim.Success() || claim.RowsAffected() != 1) {
+		database.TransactionRollbackStrict();
+		Message(Chat::Red, "The required personal raid victories and predecessor key must be earned before this key can be used.");
+		return true;
+	}
+	const auto consumed = database.QueryDatabase(fmt::format(
+		"DELETE FROM inventory WHERE character_id={} AND slot_id={} AND item_id={} AND charges=1 "
+		"AND BINARY custom_data=BINARY '{}'",
+		CharacterID(), slot, id, Strings::Escape(key->GetCustomDataString())), false);
+	if (!consumed.Success() || consumed.RowsAffected() != 1) {
+		database.TransactionRollbackStrict();
+		Message(Chat::Red, "The raid key could not be used. Move it to an ordinary inventory slot and retry.");
+		return true;
+	}
+	if (!database.TransactionCommitStrict().Success()) {
+		RejectInventorySessionAdmission();
+		Kick("House of Thule raid key commit requires inventory reload");
+		return true;
+	}
+	DeleteItemInInventory(slot, 0, true, false);
+	const uint32_t achievement = tremulous ? 1800046 : 1800047;
+	SetAchievementProgress(achievement, 1, achievement, 1, false);
+	Message(Chat::Yellow, tremulous ? "The Tremulous Key attunes you to the Fear Itself raid." :
+		"The Sanctum Key attunes you to Sanctum Somnium raids.");
+	return true;
+}
+
+bool Client::MarkHotRustyGateKey(const Corpse &corpse, EQ::ItemInstance &key)
+{
+	using namespace HouseOfThuleRaid;
+	const auto *route = FindCache(corpse.GetNPCTypeID());
+	if (!route) {
+		return true;
+	}
+	auto *dz = zone ? zone->GetDynamicZone() : nullptr;
+	if (!corpse.IsNPCCorpse() || !dz || dz->GetType() != DynamicZoneType::Expedition ||
+		dz->GetInstanceID() != zone->GetInstanceID() || dz->GetZoneID() != route->zone ||
+		dz->GetZoneVersion() != InstanceVersion || dz->GetName() != route->name ||
+		dz->IsExpired() || !dz->HasMember(CharacterID()) || !dz->HasDatabaseMember(CharacterID()) || GetGM()) {
+		return false;
+	}
+	const auto proof = database.QueryDatabase(fmt::format(
+		"SELECT 1 FROM hot_tier2_raid_events e JOIN hot_tier2_raid_victories v USING(dz_uuid,event_id) "
+		"WHERE e.dz_uuid='{}' AND e.event_id={} AND e.instance_id={} AND v.character_id={} "
+		"AND NOT EXISTS (SELECT 1 FROM hot_tier2_rusty_gate_flags f WHERE f.character_id=v.character_id) "
+		"AND NOT EXISTS (SELECT 1 FROM inventory i WHERE i.character_id=v.character_id AND i.item_id={})",
+		Strings::Escape(dz->GetUUID()), route->event, dz->GetInstanceID(), CharacterID(), RustyGateKey), false);
+	if (!proof.Success() || proof.RowCount() != 1) {
+		Message(Chat::Red, "Only a winner who still needs the Rusty Gate Key may loot it.");
+		return false;
+	}
+	const auto origin = fmt::format("{}:{}", dz->GetUUID(), route->event);
+	key.SetCustomData(KeyOrigin, origin);
+	return key.GetCharges() == 1 && key.GetCustomData(KeyOrigin) == origin;
+}
+
+bool Client::RedeemHotRustyGateKey(int32 slot, int effect)
+{
+	using namespace HouseOfThuleRaid;
+	if (effect != RustyGateKeyEffect || slot < EQ::invslot::GENERAL_BEGIN ||
+		slot > EQ::invbag::GENERAL_BAGS_END || !m_inv.SupportsClickCasting(slot)) {
+		return false;
+	}
+	auto *key = m_inv.GetItem(slot);
+	if (!key || key->GetID() != RustyGateKey) {
+		return false;
+	}
+	SendSpellBarEnable(effect);
+	if (GetGM() || !ClientDataLoaded() || IsDead() || IsZoning() || IsStunned() ||
+		IsMezzed() || IsFeared() || IsCasting() || key->GetCharges() != 1 ||
+		!FirePersonalOccurrenceSource::NativeInventoryFence::SlotAllowed(&m_inv, slot)) {
+		return true;
+	}
+	const auto origin = key->GetCustomData(KeyOrigin);
+	if (origin.size() != 46) {
+		Message(Chat::Red, "This Rusty Gate Key has no earned raid receipt.");
+		return true;
+	}
+	if (!database.TransactionBeginStrict().Success()) {
+		Message(Chat::Red, "The Rusty Gate Key could not be used. Try again.");
+		return true;
+	}
+	const auto claim = database.QueryDatabase(fmt::format(
+		"INSERT INTO hot_tier2_rusty_gate_flags(character_id,dz_uuid,event_id,clicked_at) "
+		"SELECT v.character_id,v.dz_uuid,v.event_id,UNIX_TIMESTAMP() FROM hot_tier2_raid_victories v "
+		"WHERE v.character_id={} AND BINARY CONCAT(v.dz_uuid,':',v.event_id)=BINARY '{}' "
+		"AND (SELECT COUNT(DISTINCT t.event_id) FROM hot_tier2_raid_victories t "
+		"WHERE t.character_id=v.character_id AND t.event_id BETWEEN 304137001 AND 304137004)=4",
+		CharacterID(), Strings::Escape(origin)), false);
+	if (!claim.Success() || claim.RowsAffected() != 1) {
+		database.TransactionRollbackStrict();
+		Message(Chat::Red, "All four Tier 2 personal victories and an unused earned key are required.");
+		return true;
+	}
+	const auto consumed = database.QueryDatabase(fmt::format(
+		"DELETE FROM inventory WHERE character_id={} AND slot_id={} AND item_id={} AND charges=1 "
+		"AND BINARY custom_data=BINARY '{}'",
+		CharacterID(), slot, RustyGateKey, Strings::Escape(key->GetCustomDataString())), false);
+	if (!consumed.Success() || consumed.RowsAffected() != 1) {
+		database.TransactionRollbackStrict();
+		Message(Chat::Red, "The Rusty Gate Key could not be used. Move it to an inventory slot and retry.");
+		return true;
+	}
+	if (!database.TransactionCommitStrict().Success()) {
+		RejectInventorySessionAdmission();
+		Kick("Rusty Gate Key commit requires inventory reload");
+		return true;
+	}
+	DeleteItemInInventory(slot, 0, true, false);
+	Message(Chat::Yellow, "Your accepted Rusty Gate Key attunes you to Upper House raids.");
+	return true;
+}
 
 bool Client::MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key)
 {

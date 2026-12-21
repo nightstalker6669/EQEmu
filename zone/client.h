@@ -1740,6 +1740,10 @@ public:
 	SodProgression::Evidence ReadSodProgression();
 	uint32 GetSodVoidZone();
 	bool MarkUnderfootBrellKey(const Corpse &corpse, EQ::ItemInstance &key);
+	bool MarkHotRustyGateKey(const Corpse &corpse, EQ::ItemInstance &key);
+	bool RedeemHotRustyGateKey(int32 slot, int effect);
+	bool MarkHotLateRaidKey(const Corpse &corpse, EQ::ItemInstance &key);
+	bool RedeemHotLateRaidKey(int32 slot, int effect);
 	bool RedeemUnderfootBrellKey(int32 slot, int effect);
 	bool CanEnterUnderfootBrellRaid(uint32 destination, uint32 instance, int version);
 	int GetUnderfootTier67Mask();

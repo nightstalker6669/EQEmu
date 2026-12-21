@@ -5,13 +5,13 @@
       "Import full.sql into a fresh empty database with the matching runtime."
     ],
     "asset": {
-      "bytes": 38751788,
-      "name": "PEQ-RoF2-full-2026-12-20-hot-tier1.zip",
-      "sha256": "3f2c02cd2b7e033fdea5905965af9132fed5ab291f31971ab90de2aab5a502a9",
-      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-hot-tier1/PEQ-RoF2-full-2026-12-20-hot-tier1.zip.sha256",
-      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-hot-tier1/PEQ-RoF2-full-2026-12-20-hot-tier1.zip"
+      "bytes": 38802450,
+      "name": "PEQ-RoF2-full-2026-12-20-hot-tier2-through-tier4.zip",
+      "sha256": "fb44318ed22c5d4954dc5e3ad30062a3391908fd6e361d03f9606ce551c1f801",
+      "sha256_sidecar_url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-hot-tier2-through-tier4/PEQ-RoF2-full-2026-12-20-hot-tier2-through-tier4.zip.sha256",
+      "url": "https://github.com/nightstalker6669/EQEmu-Database/releases/download/peq-rof2-2026-12-20-hot-tier2-through-tier4/PEQ-RoF2-full-2026-12-20-hot-tier2-through-tier4.zip"
     },
-    "base_database_release_tag": "peq-rof2-2026-12-20-underfoot-convorteum",
+    "base_database_release_tag": "peq-rof2-2026-12-20-hot-tier1",
     "cohort_source_binding": {
       "breeding_ancients_native_source_files": [
         {
@@ -29,18 +29,18 @@
           "sha256": "41a2e56e1b086c76ab23057552bdd707453bf2607779662c13874f043bca2d8f"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
           "bytes": 161369,
@@ -110,11 +110,11 @@
           "sha256": "c56ec2319ed8e1a67cff8d3fa37a769d58a9e7032f1f0df7e00b0ce2271f9fd8"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 115394,
@@ -124,27 +124,27 @@
           "sha256": "fafca300e343ae26eb6bf8ef536f20156b294a950143fdffc6a6d506b4100dfb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         }
       ],
       "corrupted_tov_native_source_files": [
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 200063,
@@ -379,11 +379,11 @@
           "sha256": "6c95224581e134ed153c4044b22864918133dfb7606aff9d2e671338dbb01fe5"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
           "bytes": 25591,
@@ -542,25 +542,25 @@
           "sha256": "9c3539ed753a609249a16c4495d658dfb040c7244d5ecf5bbeb9a6e9d8c99ffa"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 115394,
@@ -668,36 +668,94 @@
           "sha256": "f5997d5544bb7e1b784c62357e03031834a191a29d450c9522e5fb179ceed08e"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
+        }
+      ],
+      "hot_raids_tier2_to_tier4_native_source_files": [
+        {
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
+          "mode": "100644",
+          "path": "zone/attack.cpp",
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
+        },
+        {
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
+          "mode": "100644",
+          "path": "zone/client.cpp",
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
+        },
+        {
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
+          "mode": "100644",
+          "path": "zone/client.h",
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
+        },
+        {
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
+          "mode": "100644",
+          "path": "zone/client_packet.cpp",
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
+        },
+        {
+          "bytes": 76123,
+          "git_blob": "9f9f2682cc6de7355002925da816a6f324e27f65",
+          "mode": "100644",
+          "path": "zone/corpse.cpp",
+          "sha256": "d0a7a5566ff89887b261e035ffa0882d55c95ff5f7508e8a26ae472249b52e1f"
+        },
+        {
+          "bytes": 3384,
+          "git_blob": "f67d22849b65f26a2c1e32af3b30a79a38c25ee7",
+          "mode": "100644",
+          "path": "zone/hot_late_raid.h",
+          "sha256": "fca66684de73702216c1f7c1d7cf124056e996a722062e8f540c76bc2ba760a1"
+        },
+        {
+          "bytes": 2484,
+          "git_blob": "ef16802f67740a8814561a6945b8932d65171586",
+          "mode": "100644",
+          "path": "zone/hot_raid_admission.h",
+          "sha256": "3073067932bfc90560f9175569215e1d0fde482891e1d5597d5ba1fcda0cbbb4"
+        },
+        {
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
+          "mode": "100644",
+          "path": "zone/zoning.cpp",
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "hot_tier1_native_source_files": [
         {
-          "bytes": 1568,
-          "git_blob": "37a569aeaf54cf16b04c14e7651af46e90c0619c",
+          "bytes": 2484,
+          "git_blob": "ef16802f67740a8814561a6945b8932d65171586",
           "mode": "100644",
           "path": "zone/hot_raid_admission.h",
-          "sha256": "67b551d7c5deb6cab827f6e792344be5780ed4f9bb80b07bb93d5482e82d6006"
+          "sha256": "3073067932bfc90560f9175569215e1d0fde482891e1d5597d5ba1fcda0cbbb4"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "may_collections_native_source_files": [
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 115394,
@@ -788,25 +846,25 @@
       ],
       "may_tier1_raids_native_source_files": [
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 51932,
@@ -839,18 +897,18 @@
       ],
       "may_tier2_raids_native_source_files": [
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 51932,
@@ -883,18 +941,18 @@
       ],
       "may_tier3_raids_native_source_files": [
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 51932,
@@ -976,25 +1034,25 @@
           "sha256": "01135799f1b86a7d8b05dce27b4e6bbf691332b0fe9ab8d3e44313c7116fa127"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
           "bytes": 74436,
@@ -1139,25 +1197,25 @@
           "sha256": "b9ddb72ea81c85f5e401d1b8476566cda12f196bffd76c26841e5fa082330b47"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
           "bytes": 74436,
@@ -1188,8 +1246,8 @@
           "sha256": "b85ade47947e23f4667a534df7ef198dcae8e33fc8c91b689b7fa693d70aa353"
         }
       ],
-      "preserved_prior_binding": "4825e602e340430f77b601441f6c6f1cfc351b510e67dc08348f4125076defb3",
-      "quest_projection_sha256": "7ec1681219e1403c506bde3f4c543d6b583c3a3e3d4dd3609fabfaec787fbd10",
+      "preserved_prior_binding": "81c44bef2a677b0fc323cf89b5129ae4877ad60d5089e6354a0eeeb8ddf165b4",
+      "quest_projection_sha256": "105c06969fe6dda7bc325f14b1d9d193d10d3722b535ed42847ccd00538d9fb0",
       "quest_root": "quests",
       "release_native_source_files": [
         {
@@ -1494,11 +1552,11 @@
           "sha256": "9c3539ed753a609249a16c4495d658dfb040c7244d5ecf5bbeb9a6e9d8c99ffa"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
           "bytes": 16748,
@@ -1529,18 +1587,18 @@
           "sha256": "b9ddb72ea81c85f5e401d1b8476566cda12f196bffd76c26841e5fa082330b47"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 115394,
@@ -1564,11 +1622,11 @@
           "sha256": "6c95224581e134ed153c4044b22864918133dfb7606aff9d2e671338dbb01fe5"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
           "bytes": 25591,
@@ -1781,11 +1839,11 @@
           "sha256": "7697aacbcd08416be5ea2c25a012fc4d236cef27d02305cc7fc9e34224b0fa0d"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "required_quest_files": [
@@ -1811,11 +1869,11 @@
           "sha256": "2b25efe29cdbfddfdaa6b1ea8515def7b79773ef4803da076527128907c179ee"
         },
         {
-          "bytes": 97,
-          "git_blob": "c77224a49c11332d260ff4faf58b06fae2395406",
+          "bytes": 413,
+          "git_blob": "d039a87bb914ca2080eb32aa39439d169375695a",
           "mode": "100644",
           "path": "alkabormare/v0/709089.lua",
-          "sha256": "c3b4801280f3d059a07760bf213e52d7f93d46e27f6ecc338b879855848d394c"
+          "sha256": "80d01d7242fb39480a5aea52849ab37146492688db4948949649d06cd1f8ee33"
         },
         {
           "bytes": 101,
@@ -1823,6 +1881,55 @@
           "mode": "100644",
           "path": "alkabormare/v20/304102037.lua",
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138120.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138121.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138122.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138123.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138124.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138125.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 140,
+          "git_blob": "59aa3dd387fc0a1901cb76434facea5ad539f190",
+          "mode": "100644",
+          "path": "alkabormare/v31/304138301.lua",
+          "sha256": "461f6743c79f127a54ddf369e36a4166f41397afd9d3831d28c7b08b4c3b2f14"
         },
         {
           "bytes": 870,
@@ -5339,11 +5446,11 @@
           "sha256": "9a0fa58f8c76dbb4132c131ae3d1a8b2d48f278d22c5ca0076ec67cf93f3f58e"
         },
         {
-          "bytes": 108,
-          "git_blob": "8cb27ed301ee7927c2a89642043091f14d149ec7",
+          "bytes": 250,
+          "git_blob": "a8cc32f4d951fa57bfc3fd24924c9f31cbb7f4e0",
           "mode": "100644",
           "path": "fallen/v0/706048.lua",
-          "sha256": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d"
+          "sha256": "0d4acc82ad0a49ecca6673f07dd2dacd5231eb0e7d6a6e56059c76dafd7fc5b2"
         },
         {
           "bytes": 101,
@@ -5351,6 +5458,48 @@
           "mode": "100644",
           "path": "fallen/v20/304102027.lua",
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
+        },
+        {
+          "bytes": 150,
+          "git_blob": "ac2e68ced6d3e94a7b7b4f59f3e1f48fa3031ff1",
+          "mode": "100644",
+          "path": "fallen/v31/304137130.lua",
+          "sha256": "93c34d0f6c66a576e783e86d7b2260b111adea5284f0dadf5a6de599e880b69b"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "fallen/v31/304137131.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "fallen/v31/304137132.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "fallen/v31/304137133.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "fallen/v31/304137134.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "fallen/v31/304137135.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
         },
         {
           "bytes": 2009,
@@ -6277,11 +6426,39 @@
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
         },
         {
-          "bytes": 103,
-          "git_blob": "eb9963cbe7ddd627e681dbd564adda0d5d8f77e6",
+          "bytes": 149,
+          "git_blob": "e6501cd7937e94eca493745556fdfeb1716b0b3f",
           "mode": "100644",
           "path": "housegarden/v31/304136120.lua",
-          "sha256": "45acec71de72c0dabdabb4560d4a2d2e47547aa45106ddf6f00686c88908a5c4"
+          "sha256": "97d5099ea2b6f8add27a795bf2a5d18f1ebd348e109cc5daba28da9b7d8fc4ae"
+        },
+        {
+          "bytes": 169,
+          "git_blob": "f9036529dfbce8a30590572b6cd9b20cfd048ee7",
+          "mode": "100644",
+          "path": "housegarden/v31/304137100.lua",
+          "sha256": "f76a14b35c6bce54122b5da8ce10cf25907e03587a68f26d7fdbed7395cd2d95"
+        },
+        {
+          "bytes": 169,
+          "git_blob": "f9036529dfbce8a30590572b6cd9b20cfd048ee7",
+          "mode": "100644",
+          "path": "housegarden/v31/304137101.lua",
+          "sha256": "f76a14b35c6bce54122b5da8ce10cf25907e03587a68f26d7fdbed7395cd2d95"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "housegarden/v31/304137102.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "housegarden/v31/304137103.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
         },
         {
           "bytes": 114,
@@ -7579,6 +7756,34 @@
           "sha256": "1bcd3963f00202f67b24b03a74de4b8b9fb968984b7fd3065f22599e828ce104"
         },
         {
+          "bytes": 3313,
+          "git_blob": "c0688b9da6ddf5a5c7620186735b09eea6cacc22",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_late_raid_achievements.lua",
+          "sha256": "0763984d74241c577c9bca4e2cf559dc441818b7a2558ac267d12f8ced2996c4"
+        },
+        {
+          "bytes": 4417,
+          "git_blob": "7e6188596592b09256d95a6953e9a04df54296bb",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_late_raid_admission.lua",
+          "sha256": "7bba94bea6c59eaaef73ed4716faa0fa2a88c205b8ed2424a8b50edd45a86e0a"
+        },
+        {
+          "bytes": 18239,
+          "git_blob": "05489714bf6fcedb7504187dcca7a5df989ada6a",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_late_raid_data.lua",
+          "sha256": "17cdd0eedf93ac199746c798ed46b4237fd0e18f4bd70448fa79f51d0c26695e"
+        },
+        {
+          "bytes": 19656,
+          "git_blob": "1d047b7376147a7235fd863a0005c05b310ebfba",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_late_raid_encounters.lua",
+          "sha256": "37139ee4d9eebfbe639796d717cc36464c0af30e700e91915c3075b0b52e627e"
+        },
+        {
           "bytes": 3111,
           "git_blob": "d948431d1242ec5be8e87762d11b3644227b7003",
           "mode": "100644",
@@ -7598,6 +7803,27 @@
           "mode": "100644",
           "path": "lua_modules/rof2_hot_tier1_raids.lua",
           "sha256": "cec6335dd9bee202e1091a7b3bff55d6972c025c7ee4d5f1374f9466745b1460"
+        },
+        {
+          "bytes": 3530,
+          "git_blob": "27b4c275693c376d4cf16af14f0ce4cc7a5c0098",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_tier2_admission.lua",
+          "sha256": "e069c71cc2ed4ead80a528086f661651b2e04c2b45fbb4625d1d43d8d405bae8"
+        },
+        {
+          "bytes": 2595,
+          "git_blob": "e330feb1b763c9587b6febe4a6e126cfa32b19e5",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_tier2_data.lua",
+          "sha256": "14015dc2877c7f66d2ceead7360b411ba156f697971dad25ebbc0008218dceb6"
+        },
+        {
+          "bytes": 14248,
+          "git_blob": "26df926fb2902e8620df5d0ba6384e4834c51bcf",
+          "mode": "100644",
+          "path": "lua_modules/rof2_hot_tier2_raids.lua",
+          "sha256": "f5686a7ffc2240d4d2a54982778ef7378ac4ac162eea3fa2f8b72dbe25404c3c"
         },
         {
           "bytes": 7161,
@@ -8223,11 +8449,109 @@
           "sha256": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d"
         },
         {
+          "bytes": 182,
+          "git_blob": "db163731d4d398d67afebb123eaf6112bedebe16",
+          "mode": "100644",
+          "path": "miragulmare/v0/710079.lua",
+          "sha256": "d6f8b244c01a1a54362a9e74eafaa3b8cd9be8277a3dc0b82fc92bc53c296cf1"
+        },
+        {
           "bytes": 101,
           "git_blob": "935f664fd8c926009bf6697dbb33d88b7edfab93",
           "mode": "100644",
           "path": "miragulmare/v20/304102042.lua",
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "miragulmare/v31/304138110.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "miragulmare/v31/304138111.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "miragulmare/v31/304138114.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "miragulmare/v31/304138115.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 140,
+          "git_blob": "663c421c0ca1a797b644c5251f463778ecb2771f",
+          "mode": "100644",
+          "path": "miragulmare/v31/304138300.lua",
+          "sha256": "b6029f7be0e56c35329765aa0827e2f7ef61fa8f79a0b321a4c9737281532992"
+        },
+        {
+          "bytes": 186,
+          "git_blob": "573ab3380fe3635fae9e872f9508f6827a4aeaf5",
+          "mode": "100644",
+          "path": "morellcastle/v0/707001.lua",
+          "sha256": "0b1811b8382666512527718a731fd716c3d3496c612b468e9497c7c303cba538"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138140.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138141.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138142.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138143.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138144.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138145.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 144,
+          "git_blob": "a6666d9a229a8207f0d67b0dd6215b0ea8b0b887",
+          "mode": "100644",
+          "path": "morellcastle/v31/304138303.lua",
+          "sha256": "e22019d7a137644f0fddab51eb677cc746036fc47b5b57f98525a4230aa2e2e7"
         },
         {
           "bytes": 105,
@@ -9469,6 +9793,258 @@
           "sha256": "810f7ec47ece16be80c8e448815465d44c0e4167afc2707514280dd7f5248acd"
         },
         {
+          "bytes": 184,
+          "git_blob": "46cc15e1747ba38db7fb22dd21338f57309b2823",
+          "mode": "100644",
+          "path": "somnium/v0/708026.lua",
+          "sha256": "4979b20713dd34a79b02b47f26a6d446b3dd36e1ca80eb520ccd93fede865aaa"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138150.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138151.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138152.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138155.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138160.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138161.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138163.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138164.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138165.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138170.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138173.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138174.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138175.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138180.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138181.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138182.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138183.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138184.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138185.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138190.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138191.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138192.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138193.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138194.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138200.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138201.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138203.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138205.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138210.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138211.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "somnium/v31/304138212.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138213.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138214.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "somnium/v31/304138215.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 142,
+          "git_blob": "edc16a8fbaae8e29bfd8f3948fd43e9634d83a08",
+          "mode": "100644",
+          "path": "somnium/v31/304138304.lua",
+          "sha256": "fff563d36ddf0041bd4c58ea76c8b0a0c441a75d9353de6b5878ec52214621fd"
+        },
+        {
           "bytes": 791,
           "git_blob": "9f4019612e73eaa9c04ba3261843e1aa94a10987",
           "mode": "100644",
@@ -10365,6 +10941,13 @@
           "sha256": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d"
         },
         {
+          "bytes": 182,
+          "git_blob": "9db8bb196c53593465e31c6b5120242c71d16923",
+          "mode": "100644",
+          "path": "thuledream/v0/711072.lua",
+          "sha256": "76f567fd1778bbc070bbea6e69c35cd3296ef4f041a89e83c073af3a3467b35b"
+        },
+        {
           "bytes": 99,
           "git_blob": "32f7e311a9960b39d69b29adf4816a13ab02bcb0",
           "mode": "100644",
@@ -10379,6 +10962,48 @@
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
         },
         {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "thuledream/v31/304138130.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "thuledream/v31/304138131.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "thuledream/v31/304138133.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "thuledream/v31/304138134.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "thuledream/v31/304138135.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 140,
+          "git_blob": "d1a14033fd79636bc3216b05d7a05f0b952c5bc2",
+          "mode": "100644",
+          "path": "thuledream/v31/304138302.lua",
+          "sha256": "be0eba77f34ca2e1ec9cb6054b7682242f74604f80a64d1e197cd97c178ac964"
+        },
+        {
           "bytes": 157,
           "git_blob": "fc86734569217c31bc3d7ee8d6e1285fba75ca34",
           "mode": "100644",
@@ -10391,6 +11016,13 @@
           "mode": "100644",
           "path": "thulehouse1/v0/701022.lua",
           "sha256": "e19f7606ccb784f5f70b2eaabf90e2e4ff939b1180503569faf9de7510b87ce9"
+        },
+        {
+          "bytes": 156,
+          "git_blob": "dde04cd4cfe8e3b6bac5839c87f98d4bcea9cd2b",
+          "mode": "100644",
+          "path": "thulehouse1/v0/701023.lua",
+          "sha256": "332995ef0450a2f02d2c0426658d98ca5b0479d2cc1e5d093f68dba7189bb802"
         },
         {
           "bytes": 101,
@@ -10435,11 +11067,11 @@
           "sha256": "e8def5910c09117fd24cc9ce90ad39ceab9b50ae112c72d1b1a0223ba46b5973"
         },
         {
-          "bytes": 99,
-          "git_blob": "32f7e311a9960b39d69b29adf4816a13ab02bcb0",
+          "bytes": 239,
+          "git_blob": "1482ad692c0334e48161ca7b6fd8874272b1fa08",
           "mode": "100644",
           "path": "thulehouse2/v0/702000.lua",
-          "sha256": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889"
+          "sha256": "b84d7ed83d9e2014e433d699b23f60279842df54fdd81fdc40d51b62e6104c85"
         },
         {
           "bytes": 108,
@@ -10463,6 +11095,48 @@
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
         },
         {
+          "bytes": 143,
+          "git_blob": "05dbc85d2ec4e3545d4833b9d1aa33c84cbf15e0",
+          "mode": "100644",
+          "path": "thulehouse2/v31/304137140.lua",
+          "sha256": "62c85046a44991b3d43c34a529b35bf6b837da97340c8b7d150748964619e15d"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "thulehouse2/v31/304138100.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "thulehouse2/v31/304138101.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 160,
+          "git_blob": "e1cd5985f9fa7e5a8b27217036fa526ea8c83bac",
+          "mode": "100644",
+          "path": "thulehouse2/v31/304138102.lua",
+          "sha256": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac"
+        },
+        {
+          "bytes": 94,
+          "git_blob": "3dbd19cd85e2007664eefccaa26278b7fee1cedd",
+          "mode": "100644",
+          "path": "thulehouse2/v31/304138105.lua",
+          "sha256": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73"
+        },
+        {
+          "bytes": 305,
+          "git_blob": "e6bb39bfd7b6b956ed101b534f6eb31b197d8c74",
+          "mode": "100644",
+          "path": "thulehouse2/v31/player.lua",
+          "sha256": "a3a13b7e187dc6f95755534709d34cac010b832ffa6ff1e731a99829332c5362"
+        },
+        {
           "bytes": 204,
           "git_blob": "d89d29abd4a91fbc98285dad39c6190e64bba979",
           "mode": "100644",
@@ -10475,6 +11149,48 @@
           "mode": "100644",
           "path": "thulelibrary/v20/304102022.lua",
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
+        },
+        {
+          "bytes": 151,
+          "git_blob": "bfbaa5f9d19787caaf21d2bb72b4e6bb0b14f96a",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137120.lua",
+          "sha256": "1e03d40e9fa364f2c4f0e7425e56d08760ddba124a4b307d09cfd9b4f47e59c7"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137121.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137122.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137123.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137124.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
+        },
+        {
+          "bytes": 97,
+          "git_blob": "ee59b7eedb2b4432028aceabe8abdee49041ba7d",
+          "mode": "100644",
+          "path": "thulelibrary/v31/304137125.lua",
+          "sha256": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118"
         },
         {
           "bytes": 176,
@@ -10848,11 +11564,39 @@
           "sha256": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889"
         },
         {
+          "bytes": 153,
+          "git_blob": "ae96092663d1fe3e3b82419aef041dd2c4554db0",
+          "mode": "100644",
+          "path": "well/v0/705005.lua",
+          "sha256": "0cbce9d282666fc6f08b4cc16615ea601d5ca80845945a471f28b4f9694c3f63"
+        },
+        {
           "bytes": 101,
           "git_blob": "935f664fd8c926009bf6697dbb33d88b7edfab93",
           "mode": "100644",
           "path": "well/v20/304102017.lua",
           "sha256": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503"
+        },
+        {
+          "bytes": 148,
+          "git_blob": "151cd2627ca270c097ba9fa6d10b3d69290b6241",
+          "mode": "100644",
+          "path": "well/v31/304137110.lua",
+          "sha256": "4c838d4404b412de5ae817726b02703ca857898133d2a085d74e205ca02c932b"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "well/v31/304137111.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
+        },
+        {
+          "bytes": 297,
+          "git_blob": "c9df18a90af8ea2a12111bdceb54ec4d5204b4bd",
+          "mode": "100644",
+          "path": "well/v31/304137112.lua",
+          "sha256": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871"
         },
         {
           "bytes": 112,
@@ -14219,28 +14963,28 @@
           "sha256": "dfc4216e5770bf44e97b979f3daf4048c89e60b444b02d3c096de38bc7b3898c"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 115394,
@@ -14251,12 +14995,12 @@
           "sha256": "fafca300e343ae26eb6bf8ef536f20156b294a950143fdffc6a6d506b4100dfb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
           "bytes": 74436,
@@ -14283,12 +15027,12 @@
           "sha256": "76a0f78f4427b4e4b83024ffc0e2d484c566d69e08a6b7f9f6fc9f0e165a3374"
         },
         {
-          "bytes": 75692,
-          "git_blob": "ea32982fb66134f11f5ea2cde6c5ad831e7193a7",
+          "bytes": 76123,
+          "git_blob": "9f9f2682cc6de7355002925da816a6f324e27f65",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/corpse.cpp",
-          "sha256": "135ccea94bd0ec509451a5728e43c3ff73b1222ab0670345bdab056c6d17fbbc"
+          "sha256": "d0a7a5566ff89887b261e035ffa0882d55c95ff5f7508e8a26ae472249b52e1f"
         },
         {
           "bytes": 11006,
@@ -14787,12 +15531,12 @@
           "sha256": "39e864185c692449e1207fe3fcc8daed9e02b1e0b465f587389ce0e1cfd1e8d3"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "kind": "native_source",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "rivervale_native_source_files": [
@@ -14818,18 +15562,18 @@
           "sha256": "41a2e56e1b086c76ab23057552bdd707453bf2607779662c13874f043bca2d8f"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
           "bytes": 161369,
@@ -14890,11 +15634,11 @@
           "sha256": "3bf8b349fb0da41d77088ed2f954af1c62c8ee443218b489204f49c78c96f8ec"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "sod_void_g_native_source_files": [
@@ -14927,11 +15671,11 @@
           "sha256": "26888dee894396acd68d3db80bf79518bc0b142dd622d2c61ff7b432be8311ee"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 200063,
@@ -14962,42 +15706,42 @@
           "sha256": "3bf8b349fb0da41d77088ed2f954af1c62c8ee443218b489204f49c78c96f8ec"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
-      "source_manifest_sha256": "39c8b990040e5dd04b31c5f01459d0e0b3835e4b60ad6e4e04530df5cb49d243",
+      "source_manifest_sha256": "a1da5725934ba4a052f0f360ad609aa4a400a1e206dfb68094e10c1f3dbcabd6",
       "underfoot_amulet_native_source_files": [
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
-          "bytes": 75692,
-          "git_blob": "ea32982fb66134f11f5ea2cde6c5ad831e7193a7",
+          "bytes": 76123,
+          "git_blob": "9f9f2682cc6de7355002925da816a6f324e27f65",
           "mode": "100644",
           "path": "zone/corpse.cpp",
-          "sha256": "135ccea94bd0ec509451a5728e43c3ff73b1222ab0670345bdab056c6d17fbbc"
+          "sha256": "d0a7a5566ff89887b261e035ffa0882d55c95ff5f7508e8a26ae472249b52e1f"
         },
         {
           "bytes": 7080,
@@ -15021,20 +15765,20 @@
           "sha256": "5e1074c5af32c931c08d1e907a4a3056151228d6a43a6bf8f11cf64ce030894f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "underfoot_audience_native_source_files": [
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
           "bytes": 2378,
@@ -15046,39 +15790,39 @@
       ],
       "underfoot_coin_native_source_files": [
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
-          "bytes": 75692,
-          "git_blob": "ea32982fb66134f11f5ea2cde6c5ad831e7193a7",
+          "bytes": 76123,
+          "git_blob": "9f9f2682cc6de7355002925da816a6f324e27f65",
           "mode": "100644",
           "path": "zone/corpse.cpp",
-          "sha256": "135ccea94bd0ec509451a5728e43c3ff73b1222ab0670345bdab056c6d17fbbc"
+          "sha256": "d0a7a5566ff89887b261e035ffa0882d55c95ff5f7508e8a26ae472249b52e1f"
         },
         {
           "bytes": 7080,
@@ -15095,49 +15839,49 @@
           "sha256": "5e1074c5af32c931c08d1e907a4a3056151228d6a43a6bf8f11cf64ce030894f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "underfoot_convorteum_native_source_files": [],
       "underfoot_emblem_native_source_files": [
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
-          "bytes": 572932,
-          "git_blob": "dddfac7c2e3b4f461cd9171b73ca33716e990176",
+          "bytes": 573439,
+          "git_blob": "521e3fac4d1c79c1f5333885224c5c0dea99db0f",
           "mode": "100644",
           "path": "zone/client_packet.cpp",
-          "sha256": "5bfd457a9027ff48224d485a6753ddba3477b0afc9ab0ede74f9a942400985df"
+          "sha256": "4705640186f619867707671fcd6259f7daaae2153ce42380fe374cab49e9cb96"
         },
         {
-          "bytes": 75692,
-          "git_blob": "ea32982fb66134f11f5ea2cde6c5ad831e7193a7",
+          "bytes": 76123,
+          "git_blob": "9f9f2682cc6de7355002925da816a6f324e27f65",
           "mode": "100644",
           "path": "zone/corpse.cpp",
-          "sha256": "135ccea94bd0ec509451a5728e43c3ff73b1222ab0670345bdab056c6d17fbbc"
+          "sha256": "d0a7a5566ff89887b261e035ffa0882d55c95ff5f7508e8a26ae472249b52e1f"
         },
         {
           "bytes": 7080,
@@ -15154,11 +15898,11 @@
           "sha256": "5e1074c5af32c931c08d1e907a4a3056151228d6a43a6bf8f11cf64ce030894f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "underfoot_t67_native_source_files": [
@@ -15219,11 +15963,11 @@
           "sha256": "de99313deab1988aa0a7c818b75119e0a894c12bf04deeec6454e0ca14f2a864"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 200063,
@@ -15247,11 +15991,11 @@
           "sha256": "0b2b75dbce1b1425ce569215fe897a33c846d449b35523a100096e5da210890f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "underfoot_t8_native_source_files": [
@@ -15291,18 +16035,18 @@
           "sha256": "4cb9ec81f163998c6b32539cf5627423a68ff467a98adb7210dbca8f2c689ee3"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
-          "bytes": 124333,
-          "git_blob": "ec37b86434e5bee554aee31eefae89c51b791c69",
+          "bytes": 124581,
+          "git_blob": "ca0369d5532717a1beb504c53d2724b4e37728a5",
           "mode": "100644",
           "path": "zone/client.h",
-          "sha256": "f221bbb0df01f035d617cd6b4a5a0a08d8983a02af5e7124a3d62b7e8e705542"
+          "sha256": "03ac6899c5bde37597290641affb8de1280a9b8f93bc995c8a1f472f78de6ccb"
         },
         {
           "bytes": 21729,
@@ -15347,11 +16091,11 @@
           "sha256": "0b2b75dbce1b1425ce569215fe897a33c846d449b35523a100096e5da210890f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "underfoot_t9_native_source_files": [
@@ -15384,11 +16128,11 @@
           "sha256": "0b2b75dbce1b1425ce569215fe897a33c846d449b35523a100096e5da210890f"
         },
         {
-          "bytes": 73648,
-          "git_blob": "67ddd7902d65529eaa9414a519fa5e43967d7227",
+          "bytes": 74188,
+          "git_blob": "2b409919b82191d9f152b52672a5fd794205f323",
           "mode": "100644",
           "path": "zone/zoning.cpp",
-          "sha256": "df66f687c861d2192e67746f977e8c6f05d6655a7319478b8df7f45c41d8ee95"
+          "sha256": "2933ee492a541202a7bf8a45b8c77a4065d35d6daeee6cf97bc1d2811c1fe9ab"
         }
       ],
       "xorbb_hero_native_source_files": [
@@ -15425,18 +16169,18 @@
           "sha256": "41a2e56e1b086c76ab23057552bdd707453bf2607779662c13874f043bca2d8f"
         },
         {
-          "bytes": 253130,
-          "git_blob": "befc1aa17d209499c0bdee3c9e79dd38d2d4d3a4",
+          "bytes": 253391,
+          "git_blob": "dfc5f6a0bf455b60248a434160b8b969df7cf5d5",
           "mode": "100644",
           "path": "zone/attack.cpp",
-          "sha256": "350e3428949c6bc201a0e7d8f9948c1bf9255093f546bb1178d815ca25e24f0c"
+          "sha256": "6280dc99b03683348cab3b226206d943f31187c3b457c7b821fe7832efe9a087"
         },
         {
-          "bytes": 528223,
-          "git_blob": "b97d75c6b7528da74cccd19d7c860426ef707ddd",
+          "bytes": 539419,
+          "git_blob": "e60bdc36ae3360f51f01bf3f4439a499759c4084",
           "mode": "100644",
           "path": "zone/client.cpp",
-          "sha256": "422f449979ad03e1e5f12abc2d438adb64f597751192b9d439df0f4c9beb9c12"
+          "sha256": "df53f7fb364fd5fa4011352c6b9012dd9b090d1f4efe8b7b1843f3a6703258b4"
         },
         {
           "bytes": 161369,
@@ -15455,10 +16199,10 @@
       ]
     },
     "database_repository": "nightstalker6669/EQEmu-Database",
-    "database_source_capture_commit": "78db7cd09ce12592ec919b1a15740cb4d3583d03",
+    "database_source_capture_commit": "1a9017730b5bab03608d4892aca0c57236149ba8",
     "existing_volume_upgrade": {
       "delivery": "Separate two-phase upgrade bundle. Run its receipt schema preparation before its guarded catalog migration.",
-      "from_release_tag": "peq-rof2-2026-12-20-underfoot-convorteum",
+      "from_release_tag": "peq-rof2-2026-12-20-hot-tier1",
       "full_seed_replay": false,
       "supported": true
     },
@@ -15468,7 +16212,7 @@
       "assembled_with": "10.11.19",
       "base_tables": 504,
       "bots_version": 0,
-      "composition": "Published r72 seed followed by the receipt schema and guarded House of Thule Tier 1 catalog.",
+      "composition": "Published r73 seed followed by five verified Tier 2 and late HoT schema, catalog and achievement members.",
       "custom_version": 0,
       "empty_private_player_and_operation_tables_preserved": true,
       "full_dump_replaces_tables": true,
@@ -15483,31 +16227,31 @@
       "views": 1
     },
     "future_update_policy": "A futurematchedDBversion requires a separately validatedwholecohort sanitizedrelease and explicitcommitted source/tag/assetdigest pin; never silently mutableLatest/latestDB, partialrank/itemexports, or old945-only pin for newcohort. ActualCIfailure corrections gather allvisible errors in one batch.",
-    "matched_server_integration_parent": "fc4f4337a373de42b842603167bf8ed12e454b49",
+    "matched_server_integration_parent": "38d684c35c40791cee8844cec932ebbe9e592b7e",
     "native_acceptance_scope": {
       "implementation_limits": [
-        "Roots of Evil combat was not tested."
+        "Original encounters use stock assets; QA mallet acceleration was used in the late-raid run."
       ],
       "native": {
         "appearance": "Appearance evidence is qualified in the reviewed native footage.",
-        "coverage": "Three ordinary players completed both original raids and earned six individual wins. Roots of Evil admission followed both wins, with a same-instance relog and return. Public travel assistance was used."
+        "coverage": "Three ordinary players completed four original Tier 2 raids and twelve original Tier 3 and Tier 4 encounters. Ordinary key use and Sanctum same-instance relog were observed. QA mallet acceleration and public travel assistance were used."
       },
       "predecessor_qualifications": {
-        "sha256": "53a45ee5d356e676c0cd328b84d13f8687272bfcfc476bb123bb57cfef87d54b",
-        "tag": "peq-rof2-2026-12-20-underfoot-convorteum"
+        "sha256": "2f6571049f180509b8af94b263cb5f4e6c1efdbb1827bce219cf99cb1bbdf529",
+        "tag": "peq-rof2-2026-12-20-hot-tier1"
       },
-      "release": "House of Thule Tier 1 raids"
+      "release": "House of Thule Tier 2 through Tier 4 raids"
     },
-    "native_gameplay_acceptance": "Three ordinary players completed both original Tier 1 raids; Roots of Evil admission and same-instance relog were observed. See NATIVE-QUALIFICATIONS.json.",
+    "native_gameplay_acceptance": "Three ordinary players completed the original Tier 2 through Tier 4 raids; key progression and same-instance relog were observed, with QA mallet acceleration in the late-raid run. See NATIVE-QUALIFICATIONS.json.",
     "payload_inventory": {
       "all_member_sha256_file": "SHA256SUMS",
-      "full_sql_bytes": 313537009,
+      "full_sql_bytes": 314009378,
       "housing_json_member_count": 331,
       "housing_json_prefix": "housing-runtime-content/",
       "housing_profile_bindings": "housing-runtime-content/PROFILE-BINDINGS.json",
       "housing_profile_bindings_sha256": "4d6c3533a882ce79ef790caa08a781a1994d56ac3d9c58a8459bb9e1ac9b73b2",
       "identical_SQL_and_Housing_bytes_required": true,
-      "payload_member_count": 596
+      "payload_member_count": 601
     },
     "preserved_mercenary_cohort_source_binding": {
       "SQL_sha256": "6ad8f950c178e9c1d84658387c521dc33695572fd8926c30a711aff44e50790f",
@@ -15518,15 +16262,15 @@
       "manifest_sha256": "78710b4716455c626cc62189cca8eacd252d2ce796adc018c0b4dd18657aace9",
       "source_base_commit": "c642eb178b8a0a9881812c2b3d3f188acb1217d8"
     },
-    "publication_parent_database_commit": "78db7cd09ce12592ec919b1a15740cb4d3583d03",
+    "publication_parent_database_commit": "1a9017730b5bab03608d4892aca0c57236149ba8",
     "qualification_documents": [
       "NATIVE-QUALIFICATIONS.json",
       "CHANGELOG.md",
       "SOURCE-MANIFEST.json"
     ],
-    "release_tag": "peq-rof2-2026-12-20-hot-tier1",
+    "release_tag": "peq-rof2-2026-12-20-hot-tier2-through-tier4",
     "required_code_boundary": {
-      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source. Preserve all 605 canonical quest pins, the Evantil native source postimages and the r52 public-zone correction. Preserve all 613 canonical quest pins, the Grelleth native source postimages and the r52 public-zone correction. Preserve all 626 canonical quest pins, the Chapterhouse native source postimages and the r52 public-zone correction. Preserve all 655 canonical quest pins, final May source postimages and the r52 public-zone correction. Preserve all 830 canonical quest pins, May Mercenary source postimages and the r52 public-zone correction. Preserve all 849 canonical quest pins, Tier 1 raid source postimages and the r52 public-zone correction. Preserve all 884 canonical quest pins, Tier 2 raid source postimages and the r52 public-zone correction. Preserve all 895 canonical quest pins, Tier 3 raid source postimages and the r52 public-zone correction. Preserve all 953 canonical quest pins, Corrupted ToV raid source postimages and the r52 public-zone correction. Preserve all 978 canonical quest pins, Void F source postimages and the r52 public-zone correction. Preserve all 1027 canonical quest pins, Void G source postimages and the r52 public-zone correction. Preserve all 1092 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1139 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1163 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1226 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1281 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1357 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1366 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1382 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1397 canonical quest pins, House of Thule source postimages and the r52 public-zone correction.",
+      "compatible_descendants_must_preserve": "Completed RRC310 property-preserving recharge and RRC312-r2 full32 actor contracts plus matching integrated housing/reward/schema/quest/opcode contracts. Build pins exact server revision separately. Accepted ten-task Oceangreen native postimages, measured interrupt writer fix,15 final quests and existing base character-selection fix4b must all remain matched. Kithicor final r11 exact37native/18quests,all publicclass1correction/4private-schemas/custody/deathEXP/faction fixes and qualified r8 native behavior/explicit r11 limits must remain matched. Field of Scale exact72native/19ownedquests, compiled85457627 cohort and all qualified native acceptance limits; physical27columns/recipe_outbox/immutable decisions/message selectors/item cache alias definitions must remain matched. Rathe World/Zone composition and eight quest paths, including earned Void E, native all-four-group Korafax gate and Journeyman V. Preserve the accepted Darkhollow native and quest bindings. Preserve the matched Deathknell compiled source and canonical 353 quest pins, including the accepted Daosheen ledge postimage. Preserve the native Tower, Vertigo and Harp code and 375 canonical Tower quest pins. Preserve the native Tunare custody code and matched canonical Tunare and public route quest pins. Preserve the matched Vergalid native code and 451 canonical quest pins. Preserve the matched Ashengate native code and 467 canonical quest pins. Preserve the matched Offline Bazaar native source and RoF2 opcode binding. Preserve native RoF2 Collections registration and item serialization. Preserve the matched May Collections pool, entitlement, and native registration bindings. Preserve matched Guild Banners persistence, May RoF2 opcode mapping, and the 470 canonical quest pins. Preserve matched May House of Thule earned admission, Hunter and Slayer runtime, Banestrike data, 527 canonical quest overlays, and the effective RoF2 opcode map. Preserve matched offline Bazaar parcel checkout, its listing generation and durable quote receipts. Preserve matched offline Bazaar stall persistence, instance epochs, local delivery and durable receipts. Preserve all 587 canonical quest pins and the matched Xorbb Partisan, note and shelter postimages. Preserve all 593 canonical quest pins and the six Breeding Ancients native source postimages. Preserve all 594 canonical quest pins and the six Zalikor native source postimages. Preserve all 595 canonical quest pins and the seven Rivervale native source postimages. Preserve all 598 canonical quest pins and the Xorbb Hero native source postimage. Preserve all 598 canonical quest pins and the predecessor gameplay source. Preserve all 605 canonical quest pins, the Evantil native source postimages and the r52 public-zone correction. Preserve all 613 canonical quest pins, the Grelleth native source postimages and the r52 public-zone correction. Preserve all 626 canonical quest pins, the Chapterhouse native source postimages and the r52 public-zone correction. Preserve all 655 canonical quest pins, final May source postimages and the r52 public-zone correction. Preserve all 830 canonical quest pins, May Mercenary source postimages and the r52 public-zone correction. Preserve all 849 canonical quest pins, Tier 1 raid source postimages and the r52 public-zone correction. Preserve all 884 canonical quest pins, Tier 2 raid source postimages and the r52 public-zone correction. Preserve all 895 canonical quest pins, Tier 3 raid source postimages and the r52 public-zone correction. Preserve all 953 canonical quest pins, Corrupted ToV raid source postimages and the r52 public-zone correction. Preserve all 978 canonical quest pins, Void F source postimages and the r52 public-zone correction. Preserve all 1027 canonical quest pins, Void G source postimages and the r52 public-zone correction. Preserve all 1092 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1139 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1163 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1226 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1281 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1357 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1366 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1382 canonical quest pins, Underfoot source postimages and the r52 public-zone correction. Preserve all 1397 canonical quest pins, House of Thule source postimages and the r52 public-zone correction. Preserve all 1495 canonical quest pins, House of Thule source postimages and the r52 public-zone correction.",
       "completed_actor_source_commit": "3ed26770e83e0881efadcfa93e382aff9fc626b9",
       "completed_mercenary_feature_commit": "5178edd73a4204f863b298fa9328e19205da5f56",
       "external_operator_resources": "Authenticated original RoF2 archives/maps and matching server quests/opcodes; generate fresh target shared memory normally."
@@ -15607,24 +16351,24 @@
       "BASE-VERGALID-R2-README.md": "3be6fe0bc5c6ba6a4608a43ea830b52d050aae69f89386dd57996df7c46aa2f0",
       "BASE-VERGALID-R2-SOURCE-CONTENT-BINDING.json": "5843bfb561555ee2906b79ec8a36575ddc1e345c5be6ed5f6d882ee256754f51",
       "BASE-VERGALID-R2-SOURCE-MANIFEST.json": "41bbe1aa648bc432a6f287fdb8171df78ac70684fd6c753f25b479f1d0d99b07",
-      "CANONICAL-SEED-COMPOSITION.json": "b7a31bbe055f995fc57fb537bf4dfb955854fdd0959609bcb8981eb6e7d8952b",
-      "CHANGELOG.md": "9717266ec472d136e72e39deeea8d826ccd1e0a2b3385a7e119c23a7323a40e0",
+      "CANONICAL-SEED-COMPOSITION.json": "66b41e638bdc9bddd25549727927f44b55dde76d007b5bf5787b807a8f5e36c4",
+      "CHANGELOG.md": "069d9de691664eef1b9006a647f04f658d63b122b3aada1f19878489e05ea6a2",
       "COMPLETED-RECIPE-UPDATES.json": "fdf459a6bef7e90351d3db5c983e30920205876a990aa144b5779a4c242d25e0",
-      "FRESH-INSTALL-VERIFICATION.json": "c20a3651aafc8a548faf401d27b36329095c78553f74c2cb813e426c9294fb10",
+      "FRESH-INSTALL-VERIFICATION.json": "207e115d62bab9e53c968e993681fd8ac28b657cbd91eaee99cf6fa34ffeef93",
       "KITHICOR-STATIC-CONTENT.json": "5b043982b23b74f4f857724b6baf1ff0611bb88ce348f32f15f3f6230462ffc5",
       "MERCENARY86-100-CONTENT.json": "27a9d180e6a66320ae9877cd763341f6579d0a1a8a66ac6fc23c26fb9dc15c16",
-      "NATIVE-QUALIFICATIONS.json": "2f6571049f180509b8af94b263cb5f4e6c1efdbb1827bce219cf99cb1bbdf529",
-      "README.md": "31b2a7549caaacddb9de679b413017fa773003830ccd143753be1c28f1ba0984",
-      "SHA256SUMS": "8ca465555183fc6d9e6d13e1f35c02cd8877db9f2a6c5146fdb7907b8344f155",
+      "NATIVE-QUALIFICATIONS.json": "ae562c03fd96720b11deb2f58b25f37cd4b128f035978cce1cb1d24697fc9235",
+      "README.md": "9e31867e15ae95bf49a9193483bfe94e9bc5c839712b919d1b723e3af0b1693c",
+      "SHA256SUMS": "7d45fbf145af282208f26149cba56ae13b32221b0e59bea98a660adfb4d90737",
       "SOD-OCEANGREEN-CONTENT.json": "5a5757e1c4631af375b87b6c69794d9e72ebc8cc91c832144d8359bb2b5454c2",
-      "SOURCE-CONTENT-BINDING.json": "81c44bef2a677b0fc323cf89b5129ae4877ad60d5089e6354a0eeeb8ddf165b4",
-      "SOURCE-MANIFEST.json": "39c8b990040e5dd04b31c5f01459d0e0b3835e4b60ad6e4e04530df5cb49d243",
+      "SOURCE-CONTENT-BINDING.json": "a1b46ccfa33efb4e8f6d356ff1c7771ddfcb765c693c2b5593678203d7362fa3",
+      "SOURCE-MANIFEST.json": "a1da5725934ba4a052f0f360ad609aa4a400a1e206dfb68094e10c1f3dbcabd6",
       "TABLE-INVENTORY.json": "4b6bf5895d88556b7ce4ecb2bf44a55deef3b766782c5c93304ff688204ec36e",
       "VALIDATION.json": "f9da8bf1f8bc7ab959ca0bee13e9b4aaa47a530b3f6a46e5e429d85b3d522ff2",
       "VICTUAL-CLASS-FEATURE-DELTA.json": "1220253988a07ff5ef833759b947c33b4bcc56cad20195f94366cd510df7ffaf",
       "client-data/rof2/dbstr_us.append.txt": "71f93726675b66a45496e61f42994a691ab6663a326f92497627d37f6f42dfec",
       "client-data/rof2/spells_us.append.txt": "428a6b92ba8887c8d117746c2f9bc192a6429b7fd2c6c46438005442b351b7d6",
-      "full.sql": "1ce5694003b06ba37fc100fbed2dce28015e207450a21cf8cca4e33abe32f90a",
+      "full.sql": "4ec968e9bbd18d32fc759a7eb478f7d94f4b401ee507b5f1a5c420379d3e8bf9",
       "migrations/001_offline_parcel_checkout.sql": "b330b22ed6971346f120d205fd93b4a3f67e5eb5a0ffc6cd5c85aa9a3f2a754a",
       "migrations/002_offline_trader_restart.sql": "84ba2b96fe0878056039bf3a1e08b79ad9bd5a887c77582c2024064e47414843",
       "migrations/10-MAY-SLAYER-CORE-ENABLE.sql": "09c1c0fd5a81e718d3d206e19d5d245de12ba777e22ffaa3bbb10a268d20c657",
@@ -15706,6 +16450,11 @@
       "migrations/field-of-scale/UPGRADE-CONTRACT.json": "e7fe69a508d383b25b3185d5764ca7fba87ed87634efee4cb3be66bbee447362",
       "migrations/hot-tier1/HOT-TIER1-R72-CATALOG.sql": "d074dd04e443f3a1d5738226b53e077a028ce1d87d74a3f1464f6191a9e5d200",
       "migrations/hot-tier1/HOT-TIER1-R72-RECEIPT-SCHEMA.sql": "26b19938aa1048aef4a36b28def29a7615e70330d819b665437fc149faf16c58",
+      "migrations/hot-tier2-through-tier4/HOT-LATE-R73-ACHIEVEMENTS.sql": "52461de7682a58ab3adcf2e103d193754b03fc1fa41c9668efc89f68d0c8d5cd",
+      "migrations/hot-tier2-through-tier4/HOT-LATE-R73-CATALOG.sql": "c30d51caabdce52de2fd4522ec7dee014a6a68f159fcab33ba8f13c27fe98a5e",
+      "migrations/hot-tier2-through-tier4/HOT-LATE-R73-RECEIPT-SCHEMA.sql": "93d8d977e8685db6a19f70a664e22567f238973fe00d9e4708488005713cc3b2",
+      "migrations/hot-tier2-through-tier4/HOT-TIER2-R73-CATALOG.sql": "793a989a443321ea9798a06b11e4065fc775cbcce01c4fcea3290fe8e39e4c60",
+      "migrations/hot-tier2-through-tier4/HOT-TIER2-R73-RECEIPT-SCHEMA.sql": "ea0744de9274f12fce78d0667573200aafe7a3a7e4abb41ed59879bdf3222301",
       "migrations/kithicor/001_kithicor_required.sql": "cd4971ef8a325ca4991af9dce9cddc6ca76fdd63694019d24f44ebebf3692135",
       "migrations/kithicor/002_everforge_accept_seed.sql": "15fcd9997ecc6e12f631c23e26501d141d98d1194c61095c9029232777e2d7af",
       "migrations/kithicor/003_repeatable_victual_class.sql.inc": "1d202d25790112cc21da2e6815b31e37f5d80badc8c5ae559e5e17e0487d29cf",
@@ -15856,18 +16605,18 @@
         }
       }
     },
-    "source_commit": "1a9017730b5bab03608d4892aca0c57236149ba8",
+    "source_commit": "43528f04124fba5e390563e0f3b7fc0fd5642655",
     "source_commit_role": "Exact public PEQ database release commit. The server integration parent and CI checkout are pinned separately.",
     "source_repository": "nightstalker6669/EQEmu",
     "verification_basis": {
-      "base_full_sql_sha256": "28a28510ab287386fd2ad9764487d6993ed4642463280531b74f2e1be617c702",
-      "full_sql_sha256": "1ce5694003b06ba37fc100fbed2dce28015e207450a21cf8cca4e33abe32f90a",
-      "migration_member_count": 2,
-      "public_qualification_sha256": "2f6571049f180509b8af94b263cb5f4e6c1efdbb1827bce219cf99cb1bbdf529",
-      "status": "Published r72 seed plus the verified receipt schema and guarded House of Thule Tier 1 catalog."
+      "base_full_sql_sha256": "1ce5694003b06ba37fc100fbed2dce28015e207450a21cf8cca4e33abe32f90a",
+      "full_sql_sha256": "4ec968e9bbd18d32fc759a7eb478f7d94f4b401ee507b5f1a5c420379d3e8bf9",
+      "migration_member_count": 5,
+      "public_qualification_sha256": "ae562c03fd96720b11deb2f58b25f37cd4b128f035978cce1cb1d24697fc9235",
+      "status": "Published r73 seed plus the five verified Tier 2 and late HoT schema, catalog and achievement members."
     }
   },
-  "database_contract_sha256": "cae2a3da25d2b9d1fdf67178e33d746bd2968e164f26adc7d295855dde9fdc66",
+  "database_contract_sha256": "6939edf011a993c6ea2f3e80b77a6f615364d6889859ea7962c820c5c81c505e",
   "format": "eqemu-ci-runtime-release-inputs-v1",
   "future_updates": "Change these explicit committed source/asset/hash pins only after owner-reviewed sanitized releases/portable content are ready; never discover mutable Latest as an input.",
   "geometry_catalogs": [
@@ -15891,8 +16640,15 @@
       "alkabormare/v0/709002.lua": "2b25efe29cdbfddfdaa6b1ea8515def7b79773ef4803da076527128907c179ee",
       "alkabormare/v0/709036.lua": "2b25efe29cdbfddfdaa6b1ea8515def7b79773ef4803da076527128907c179ee",
       "alkabormare/v0/709076.lua": "2b25efe29cdbfddfdaa6b1ea8515def7b79773ef4803da076527128907c179ee",
-      "alkabormare/v0/709089.lua": "c3b4801280f3d059a07760bf213e52d7f93d46e27f6ecc338b879855848d394c",
+      "alkabormare/v0/709089.lua": "80d01d7242fb39480a5aea52849ab37146492688db4948949649d06cd1f8ee33",
       "alkabormare/v20/304102037.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "alkabormare/v31/304138120.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "alkabormare/v31/304138121.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "alkabormare/v31/304138122.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "alkabormare/v31/304138123.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "alkabormare/v31/304138124.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "alkabormare/v31/304138125.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "alkabormare/v31/304138301.lua": "461f6743c79f127a54ddf369e36a4166f41397afd9d3831d28c7b08b4c3b2f14",
       "arcstone/v0/369004.lua": "95b5a9b7b3059c8e93327d2a408687c07eb9e6750088e941dd9403f24a68b711",
       "arcstone/v0/369011.lua": "6371055b3be491e8722a154c9e631251f8859c41a2184baffd45fb45aad56c6f",
       "arcstone/v0/369067.lua": "7793325c8fcd92ad098ff66d7ccbf72bda173411862706204ec072aa4e12bfc7",
@@ -16395,8 +17151,14 @@
       "eviltree/v31/player.lua": "bd35ddfbc19fed7d47635d07eee050e2c6643acfc9f2e75ffc89b35046251454",
       "fallen/v0/706010.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "fallen/v0/706047.lua": "9a0fa58f8c76dbb4132c131ae3d1a8b2d48f278d22c5ca0076ec67cf93f3f58e",
-      "fallen/v0/706048.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
+      "fallen/v0/706048.lua": "0d4acc82ad0a49ecca6673f07dd2dacd5231eb0e7d6a6e56059c76dafd7fc5b2",
       "fallen/v20/304102027.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "fallen/v31/304137130.lua": "93c34d0f6c66a576e783e86d7b2260b111adea5284f0dadf5a6de599e880b69b",
+      "fallen/v31/304137131.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "fallen/v31/304137132.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "fallen/v31/304137133.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
+      "fallen/v31/304137134.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
+      "fallen/v31/304137135.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
       "feerrott2/700075.lua": "be58d5b03633635c741253b05be6869cd2b87f552eec75544892d095fc257791",
       "feerrott2/player.lua": "91265cf079dba1484333992ee9e787d55eee9d86e6aa4b7087af38d18a383785",
       "feerrott2/v0/700112.lua": "34d5a30d654e24257f328d9786d416a57de5c7366cf47e15f54ab4832675c76c",
@@ -16529,7 +17291,11 @@
       "housegarden/v0/703038.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "housegarden/v0/703044.lua": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889",
       "housegarden/v20/304101932.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
-      "housegarden/v31/304136120.lua": "45acec71de72c0dabdabb4560d4a2d2e47547aa45106ddf6f00686c88908a5c4",
+      "housegarden/v31/304136120.lua": "97d5099ea2b6f8add27a795bf2a5d18f1ebd348e109cc5daba28da9b7d8fc4ae",
+      "housegarden/v31/304137100.lua": "f76a14b35c6bce54122b5da8ce10cf25907e03587a68f26d7fdbed7395cd2d95",
+      "housegarden/v31/304137101.lua": "f76a14b35c6bce54122b5da8ce10cf25907e03587a68f26d7fdbed7395cd2d95",
+      "housegarden/v31/304137102.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
+      "housegarden/v31/304137103.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
       "illsalin/v0/player.lua": "7b663a8b0a1a7b89e3a00e09666e20bbd4eec1af5700f228471c360b15f35193",
       "illsalina/v1/348005.lua": "1d541b3dfc5c70acae50dd297b3930578657051f19edf0cc23f843ceb3841ef6",
       "illsalina/v1/348900.lua": "00006e4a39cb5f7aeb4bc3cce0a16cc810c94fdae4661d87ead896a5d71a7170",
@@ -16715,9 +17481,16 @@
       "lua_modules/rof2_dodh_xill_loot.lua": "95b367932ebb3065a64582c09474df98b8f1088680ff04501072a64bcf20c9ff",
       "lua_modules/rof2_dodh_xill_loot_data.lua": "dcac3fe241dc796431e406974fa0c38218d58a379252fa73c46da796ec754fc5",
       "lua_modules/rof2_hot_expedition.lua": "1bcd3963f00202f67b24b03a74de4b8b9fb968984b7fd3065f22599e828ce104",
+      "lua_modules/rof2_hot_late_raid_achievements.lua": "0763984d74241c577c9bca4e2cf559dc441818b7a2558ac267d12f8ced2996c4",
+      "lua_modules/rof2_hot_late_raid_admission.lua": "7bba94bea6c59eaaef73ed4716faa0fa2a88c205b8ed2424a8b50edd45a86e0a",
+      "lua_modules/rof2_hot_late_raid_data.lua": "17cdd0eedf93ac199746c798ed46b4237fd0e18f4bd70448fa79f51d0c26695e",
+      "lua_modules/rof2_hot_late_raid_encounters.lua": "37139ee4d9eebfbe639796d717cc36464c0af30e700e91915c3075b0b52e627e",
       "lua_modules/rof2_hot_raid_admission.lua": "f485f6da90bf2269719cf6bd8f85ffc7016b22af9b4b5e93421ea7eb05fcd6ec",
       "lua_modules/rof2_hot_raid_data.lua": "ac43de05a1258f7030973bc2863c7b4641c2fd57d7595e42a6d3cbab18f00d95",
       "lua_modules/rof2_hot_tier1_raids.lua": "cec6335dd9bee202e1091a7b3bff55d6972c025c7ee4d5f1374f9466745b1460",
+      "lua_modules/rof2_hot_tier2_admission.lua": "e069c71cc2ed4ead80a528086f661651b2e04c2b45fbb4625d1d43d8d405bae8",
+      "lua_modules/rof2_hot_tier2_data.lua": "14015dc2877c7f66d2ceead7360b411ba156f697971dad25ebbc0008218dceb6",
+      "lua_modules/rof2_hot_tier2_raids.lua": "f5686a7ffc2240d4d2a54982778ef7378ac4ac162eea3fa2f8b72dbe25404c3c",
       "lua_modules/rof2_por_daosheen.lua": "daa0d76dd189ea720fe7f52d868004442d7ef0a4c0e7288f67b4c1e3f7be17a4",
       "lua_modules/rof2_por_deathknell.lua": "23b98d98407aa627ef9a0980c3ce3bae82a40f1d384cf0947b4fb9bc82607b0f",
       "lua_modules/rof2_por_deathknell_contacts.lua": "4b41c9699adbe99f0b307ee59683dd9c7b83e4ef68243871669248c8a3fad12b",
@@ -16807,7 +17580,21 @@
       "miragulmare/v0/710047.lua": "9a0fa58f8c76dbb4132c131ae3d1a8b2d48f278d22c5ca0076ec67cf93f3f58e",
       "miragulmare/v0/710068.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "miragulmare/v0/710071.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
+      "miragulmare/v0/710079.lua": "d6f8b244c01a1a54362a9e74eafaa3b8cd9be8277a3dc0b82fc92bc53c296cf1",
       "miragulmare/v20/304102042.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "miragulmare/v31/304138110.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "miragulmare/v31/304138111.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "miragulmare/v31/304138114.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "miragulmare/v31/304138115.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "miragulmare/v31/304138300.lua": "b6029f7be0e56c35329765aa0827e2f7ef61fa8f79a0b321a4c9737281532992",
+      "morellcastle/v0/707001.lua": "0b1811b8382666512527718a731fd716c3d3496c612b468e9497c7c303cba538",
+      "morellcastle/v31/304138140.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "morellcastle/v31/304138141.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "morellcastle/v31/304138142.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "morellcastle/v31/304138143.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "morellcastle/v31/304138144.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "morellcastle/v31/304138145.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "morellcastle/v31/304138303.lua": "e22019d7a137644f0fddab51eb677cc746036fc47b5b57f98525a4230aa2e2e7",
       "nektulos/v0/25920.lua": "ea6a5651daa74bd47d3b0fd9617fa8ce4611fe9389b796c5f00d2d1a0b90fd3d",
       "nektulos/v1/25414.lua": "ea6a5651daa74bd47d3b0fd9617fa8ce4611fe9389b796c5f00d2d1a0b90fd3d",
       "northro/player.lua": "bb476f493282d64486a9ca7b9c7b4f4004fed6f6077f523a9924180091f9e659",
@@ -16985,6 +17772,42 @@
       "skylance/v20/371944.lua": "6537134a21d8da311663232ce046a418cc70c4f3096babf2fa66ab009bf81728",
       "skylance/v20/player.lua": "70f9fc51d7723277ecdf96570c8886988a0c21429b4478ba697be046fccd25f3",
       "skylance/v20/zone.lua": "810f7ec47ece16be80c8e448815465d44c0e4167afc2707514280dd7f5248acd",
+      "somnium/v0/708026.lua": "4979b20713dd34a79b02b47f26a6d446b3dd36e1ca80eb520ccd93fede865aaa",
+      "somnium/v31/304138150.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138151.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138152.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138155.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138160.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138161.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138163.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138164.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138165.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138170.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138173.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138174.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138175.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138180.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138181.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138182.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138183.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138184.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138185.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138190.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138191.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138192.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138193.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138194.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138200.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138201.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138203.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138205.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138210.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138211.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138212.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "somnium/v31/304138213.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138214.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138215.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "somnium/v31/304138304.lua": "fff563d36ddf0041bd4c58ea76c8b0a0c441a75d9353de6b5878ec52214621fd",
       "southro/player.lua": "a718679a14d68e4e671fde16f05f140e0ea5bbf8f9380c26ac61367324d0ead7",
       "stonesnake/v0/304130107.lua": "7124cd2dbc9e0f94c963a3293ad0afff2420118df17f9038fb3b2d55996a327b",
       "stonesnake/v0/304130108.lua": "a669324ad9540785a18a228cb3dbbad30e76cb7700418b6f118404776ffc5b70",
@@ -17113,22 +17936,42 @@
       "thevoide/v0/463000.lua": "0aa9b7319c4594b461b7bd263dda09cccba0d9bfc04bed616787c9baf2a739e5",
       "thuledream/v0/711009.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "thuledream/v0/711012.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
+      "thuledream/v0/711072.lua": "76f567fd1778bbc070bbea6e69c35cd3296ef4f041a89e83c073af3a3467b35b",
       "thuledream/v0/711084.lua": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889",
       "thuledream/v20/304102047.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "thuledream/v31/304138130.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "thuledream/v31/304138131.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "thuledream/v31/304138133.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "thuledream/v31/304138134.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "thuledream/v31/304138135.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "thuledream/v31/304138302.lua": "be0eba77f34ca2e1ec9cb6054b7682242f74604f80a64d1e197cd97c178ac964",
       "thulehouse1/v0/701000.lua": "de20b98edb40846cc6ccb0e135648bef96b1bbb987ef169f1e4fd9f345b4002e",
       "thulehouse1/v0/701022.lua": "e19f7606ccb784f5f70b2eaabf90e2e4ff939b1180503569faf9de7510b87ce9",
+      "thulehouse1/v0/701023.lua": "332995ef0450a2f02d2c0426658d98ca5b0479d2cc1e5d093f68dba7189bb802",
       "thulehouse1/v20/304101881.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
       "thulehouse1/v31/304136110.lua": "82a066781dd29f2acb251681eea02bde0fa95e31c6d34ca89610254e51676f8b",
       "thulehouse1/v31/304136111.lua": "49f3818dd382c727a8c49ae055d94799cdf1acb373d1ecb8a9953c243e0f2884",
       "thulehouse1/v31/304136112.lua": "49f3818dd382c727a8c49ae055d94799cdf1acb373d1ecb8a9953c243e0f2884",
       "thulehouse1/v31/304136113.lua": "e8def5910c09117fd24cc9ce90ad39ceab9b50ae112c72d1b1a0223ba46b5973",
       "thulehouse1/v31/304136114.lua": "e8def5910c09117fd24cc9ce90ad39ceab9b50ae112c72d1b1a0223ba46b5973",
-      "thulehouse2/v0/702000.lua": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889",
+      "thulehouse2/v0/702000.lua": "b84d7ed83d9e2014e433d699b23f60279842df54fdd81fdc40d51b62e6104c85",
       "thulehouse2/v0/702012.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "thulehouse2/v0/702051.lua": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889",
       "thulehouse2/v20/304102032.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "thulehouse2/v31/304137140.lua": "62c85046a44991b3d43c34a529b35bf6b837da97340c8b7d150748964619e15d",
+      "thulehouse2/v31/304138100.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "thulehouse2/v31/304138101.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "thulehouse2/v31/304138102.lua": "ca4fc9fd666d00ae056978dbcfe272ec5e47f5a65e282c8e45e662769e5697ac",
+      "thulehouse2/v31/304138105.lua": "4f67deebaec1d653798b3dd4d7c0b2b0ee00b29b87477ab4817327c756cb9f73",
+      "thulehouse2/v31/player.lua": "a3a13b7e187dc6f95755534709d34cac010b832ffa6ff1e731a99829332c5362",
       "thulelibrary/v0/704000.lua": "9a0fa58f8c76dbb4132c131ae3d1a8b2d48f278d22c5ca0076ec67cf93f3f58e",
       "thulelibrary/v20/304102022.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "thulelibrary/v31/304137120.lua": "1e03d40e9fa364f2c4f0e7425e56d08760ddba124a4b307d09cfd9b4f47e59c7",
+      "thulelibrary/v31/304137121.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "thulelibrary/v31/304137122.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "thulelibrary/v31/304137123.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "thulelibrary/v31/304137124.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
+      "thulelibrary/v31/304137125.lua": "69c191f2d02520031ba77cafa882c37ac3576f199a96bd32dc89aa1f412ed118",
       "underquarry/482189.lua": "136666090a07bf490d2e77a11e0c57687a75844fe091cd5d71f1cddcd2fcf773",
       "underquarry/v0/482005.lua": "1f74bbc19592e0903a47b0136babf4e4b7312b2639e53e75f66b00b5b48f0bcd",
       "underquarry/v0/482023.lua": "1f74bbc19592e0903a47b0136babf4e4b7312b2639e53e75f66b00b5b48f0bcd",
@@ -17182,7 +18025,11 @@
       "vergalid/v21/zone.lua": "b65d2156cb7f15c479c5c891f07bad873a2b5d9a68ee0a23fb2141ed260f04c1",
       "well/v0/705003.lua": "65bb2fd20f6933229f14942f66f3d5275233bcc087ee0832efb7a13e1ba5db6d",
       "well/v0/705004.lua": "fd85f91522b86eb83c4a66e37a712957fb7cdcc5cdf7dc15da1a9be8dd05c889",
+      "well/v0/705005.lua": "0cbce9d282666fc6f08b4cc16615ea601d5ca80845945a471f28b4f9694c3f63",
       "well/v20/304102017.lua": "0c15e738d44eee150f70e72e43ddd0e5b725e1ce8a5b65620953976f3eaf2503",
+      "well/v31/304137110.lua": "4c838d4404b412de5ae817726b02703ca857898133d2a085d74e205ca02c932b",
+      "well/v31/304137111.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
+      "well/v31/304137112.lua": "3a1f6db1efcabfa0381e0f188257686657628167068a7ff1b8292ae58f260871",
       "westkorlach/v0/358020.lua": "a46c81258bf82c6642b3af7bcb60aa979e45db1a66406ea724fd3fcf086ed2f0",
       "westkorlach/v0/358031.lua": "1de6930dca0faa519c85fe0684a04cfaf690ad982c22c7f2bf017e2778afc951",
       "westkorlach/v0/358051.lua": "745276da038894ec8fe31b3b5c945f083e3652507dab48cbee6819e25b99d6ef",
