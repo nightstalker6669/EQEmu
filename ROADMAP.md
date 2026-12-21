@@ -535,6 +535,16 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>House of Thule Tier 2–4 raid progression in r74</summary>
+
+Adds four Tier 2 raids, five Tier 3 raids, and seven ordered Sanctum encounters, with genuine key progression and saved raid achievement credit. The Awakening uses Twereus in place of Melbur. The later two requesters use installed group mission archives and earned keys and raid progression. Native QA included same-instance relog. Guardian used ordinary equipment, and a QA mallet accelerated the other eleven late encounters. Travel assistance was limited to public staging.
+
+[Server r74](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r74-a1-4826ea8ed285) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-20-hot-tier2-through-tier4) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/43528f04124fba5e390563e0f3b7fc0fd5642655/releases/peq-rof2-2026-12-20-hot-tier2-through-tier4/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+
+<details>
 <summary>House of Thule Tier 1 raid progression in r73</summary>
 
 Adds Ritual of Terror and Tick Tock. Native RoF2 QA recorded both clears and six earned player victories with ordinary combat and public travel assistance only. Roots of Evil admission denied a request after one raid win. Once both wins were earned, all three players entered normally and QA verified same-instance relog and ordinary return. The Roots of Evil encounter remains outside this release. NPC visual QA captured eleven paired views and recognized five models.
