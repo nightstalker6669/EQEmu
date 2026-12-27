@@ -535,6 +535,15 @@ Native QA used assisted combat and temporary prior access for five helpers. Thos
 ### Underfoot
 
 <details>
+<summary>Argath progression in r75</summary>
+
+Adds six personal tasks, two group missions, and Bastion Muster. Native QA covered earned Alaran, five scoped achievements, and first Record credit with replay protection. QA used public travel staging and a mallet. NPC appearance checks covered sampled views.
+
+[Server r75](https://github.com/nightstalker6669/EQEmu/releases/tag/rof2-ci-r75-a1-38d1b053c099) · [Matching PEQ release](https://github.com/nightstalker6669/EQEmu-Database/releases/tag/peq-rof2-2026-12-26-voa-argath) · [Native qualifications](https://github.com/nightstalker6669/EQEmu-Database/blob/66daebeac7d86f99d1bc1465cf58f62c509cc513/releases/peq-rof2-2026-12-26-voa-argath/NATIVE-QUALIFICATIONS.json) · [PEQ Database Upgrades](https://github.com/nightstalker6669/EQEmu/wiki/PEQ-Database-Upgrades)
+
+</details>
+
+<details>
 <summary>House of Thule Tier 2–4 raid progression in r74</summary>
 
 Adds four Tier 2 raids, five Tier 3 raids, and seven ordered Sanctum encounters, with genuine key progression and saved raid achievement credit. The Awakening uses Twereus in place of Melbur. The later two requesters use installed group mission archives and earned keys and raid progression. Native QA included same-instance relog. Guardian used ordinary equipment, and a QA mallet accelerated the other eleven late encounters. Travel assistance was limited to public staging.
