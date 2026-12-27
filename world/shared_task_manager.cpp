@@ -1,3 +1,4 @@
+#include "common/voa_argath_admission.h"
 #include "common/underfoot_progression.h"
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_admission.h"
@@ -372,6 +373,20 @@ void SharedTaskManager::AttemptSharedTaskCreation(
 			request.group_type != SharedTaskRequestGroupType::Group ||
 			request.members.size() < 3 || request.members.size() > 6 ||
 			!RofGroupMissions::HasEarnedRequest(*m_database, requested_task_id, requested_character_id)) {
+			return;
+		}
+	}
+	if (const auto *argath = VoaArgath::Find(requested_task_id)) {
+		const auto *leader = ClientList::Instance()->FindCLEByCharacterID(requested_character_id);
+		const auto &templates = dynamic_zone_manager.GetTemplates();
+		const auto tpl = templates.find(argath->template_id);
+		if (!argath->template_id || !leader || !leader->Server() ||
+			leader->Server()->GetZoneID() != VoaArgath::Zone || leader->Server()->GetInstanceID() != 0 ||
+			task.id != requested_task_id || task.type != TASK_TYPE_SHARED || task.dz_template_id != argath->template_id ||
+			requested_character_id != request.leader_id || request.group_type != SharedTaskRequestGroupType::Group ||
+			request.members.size() < 3 || request.members.size() > 6 ||
+			tpl == templates.end() || tpl->second.zone_id != VoaArgath::Zone || tpl->second.zone_version != argath->version ||
+			!VoaArgath::Earned(*m_database, requested_task_id, requested_character_id)) {
 			return;
 		}
 	}

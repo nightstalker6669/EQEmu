@@ -1,3 +1,4 @@
+#include "common/voa_argath_admission.h"
 #include "common/underfoot_progression.h"
 #include "common/dodh_bellfast_admission.h"
 #include "common/dodh_longshadow_travel.h"
@@ -3996,6 +3997,21 @@ void ClientTaskState::AcceptNewTask(
             return;
         }
     }
+
+	if (const auto *request = VoaArgath::Find(task_id); request && !client->m_requesting_shared_task) {
+		auto *giver = entity_list.GetNPCByID(npc_entity_id);
+		const auto type = request->template_id ? TaskType::Shared : TaskType::Quest;
+		if (!zone || !giver || giver->GetDepop() || giver->GetHP() <= 0 || client->GetGM() ||
+			zone->GetZoneID() != VoaArgath::Zone || zone->GetInstanceID() != 0 || zone->GetInstanceVersion() != 0 ||
+			giver->GetNPCTypeID() != request->npc || giver->GetSpawnPointID() != request->spawn ||
+			task->type != type || !VoaArgath::Earned(database, task_id, client->CharacterID())) {
+			return;
+		}
+		const auto distance = giver->CalculateDistance(client);
+		if (!std::isfinite(distance) || distance > MAX_TASK_SELECT_DISTANCE) {
+			return;
+		}
+	}
 
 	// Shared occurrences are reserved only after world confirms actual
 	// membership; failed requests must not mutate a previous run's identity.
